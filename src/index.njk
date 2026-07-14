@@ -1,0 +1,78 @@
+---
+layout: base.njk
+permalink: /
+---
+<section class="hero">
+  <div class="container hero__inner">
+    <img class="hero__logo" src="/assets/img/logo-mark.svg" alt="Geospatial Data Mesh emblem" width="160" height="160">
+    <h1 class="hero__title">Geospatial&nbsp;Data&nbsp;Mesh <span>&amp; Domain-Driven Architecture</span></h1>
+    <p class="hero__tagline">{{ site.tagline }}</p>
+
+    <div class="hero__lede">
+      <p>Enterprise spatial estates are buckling under centralized, monolithic GIS. This is a practitioner's resource for the alternative: a <strong>federated geospatial data mesh</strong> where domains own their spatial products end-to-end, governed by contracts instead of bottlenecks.</p>
+      <p>You'll find production-oriented guidance on <strong>domain-driven boundaries</strong>, <strong>product thinking for datasets</strong>, <strong>policy-driven routing</strong>, <strong>idempotent Python orchestration</strong>, <strong>SLA tracking</strong>, and <strong>compliance</strong> — written for data architects, platform engineers, and GIS data stewards.</p>
+      <p>Start with the conceptual foundations, then move into the routing and ownership patterns that make the mesh resilient at enterprise scale.</p>
+    </div>
+
+    <div class="hero__cta">
+      <a class="cta cta--teal" href="{{ site.url }}/geospatial-data-mesh-fundamentals/">
+        <span class="cta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        </span>
+        <span class="cta__text"><strong>Data Mesh Fundamentals</strong><small>Boundaries, products &amp; governance</small></span>
+      </a>
+      <a class="cta cta--green" href="{{ site.url }}/federated-ownership-routing-architecture/">
+        <span class="cta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.2 11 16M16.5 7.2 13 16M8 6h8"/></svg>
+        </span>
+        <span class="cta__text"><strong>Federated Routing</strong><small>Ownership, contracts &amp; resilience</small></span>
+      </a>
+      <a class="cta cta--amber" href="{{ site.url }}/spatial-pipeline-orchestration-observability/">
+        <span class="cta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        </span>
+        <span class="cta__text"><strong>Orchestration &amp; Observability</strong><small>Python DAGs, SLAs &amp; tracing</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="container home-intro">
+  <h2 class="section-heading">What you'll find here</h2>
+  <p class="section-heading__lede">The library is organized into three complementary tracks. The fundamentals establish the architectural language; the routing track shows how federated ownership holds together under production load; the orchestration track keeps every spatial product idempotent, observable, and inside its SLA.</p>
+</section>
+
+{% set cardColors = ['teal', 'green', 'amber'] %}
+{% set cardDescs = {
+  '/geospatial-data-mesh-fundamentals/': 'Apply domain-driven design to spatial data: define domain boundaries, treat datasets as products with SLAs and data contracts, catalog raster &amp; vector metadata, govern CRS standards, and manage the full product lifecycle.',
+  '/federated-ownership-routing-architecture/': 'The decentralized control plane: cross-domain routing, API-gateway mapping, schema contracts, async execution for heavy spatial queries, geocoding fallbacks, zero-trust security, rate limiting, and domain sync protocols.',
+  '/spatial-pipeline-orchestration-observability/': 'Keep federated spatial products operable: idempotent Python orchestration with Prefect, Airflow and Dagster, SLA monitoring with Prometheus, autoscaling for tile caches, and distributed tracing across the mesh.'
+} %}
+<section class="container sections">
+  {% for section in nav.sections %}
+  {% set color = cardColors[loop.index0] if loop.index0 < 3 else 'teal' %}
+  <article class="section-card section-card--{{ color }}">
+    <div class="section-card__head">
+      <span class="section-card__icon" aria-hidden="true">
+        {% if loop.first %}
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        {% elif loop.index == 2 %}
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.2 11 16M16.5 7.2 13 16M8 6h8"/></svg>
+        {% else %}
+        <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        {% endif %}
+      </span>
+      <div>
+        <h3 class="section-card__title"><a href="{{ section.url | absUrl(site.url) }}">{{ section.title }}</a></h3>
+        <p class="section-card__desc">{{ cardDescs[section.url] | safe }}</p>
+      </div>
+    </div>
+    <ul class="section-card__topics">
+      {% for topic in section.children %}
+      <li><a href="{{ topic.url | absUrl(site.url) }}">{{ topic.title }}</a></li>
+      {% endfor %}
+    </ul>
+    <a class="section-card__more" href="{{ section.url | absUrl(site.url) }}">Explore {{ section.navLabel }} <span aria-hidden="true">&rarr;</span></a>
+  </article>
+  {% endfor %}
+</section>

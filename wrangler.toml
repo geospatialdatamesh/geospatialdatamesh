@@ -1,0 +1,12 @@
+# Cloudflare Workers — static-assets deployment for geospatialdatamesh.org.
+# The built site in ./_site is served directly by Workers Static Assets
+# (no Worker script needed for a purely static site).
+name = "geospatialdatamesh-org"
+compatibility_date = "2026-05-28"
+
+[assets]
+directory = "./_site"
+# Pretty URLs: "/foo/" serves "/foo/index.html"; "/foo" redirects to "/foo/".
+html_handling = "auto-trailing-slash"
+# Serve the custom 404 page for unmatched routes.
+not_found_handling = "404-page"

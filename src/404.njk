@@ -1,0 +1,37 @@
+---
+layout: base.njk
+permalink: /404.html
+title: Page not found
+description: The page you were looking for could not be found. Explore the Geospatial Data Mesh library instead.
+eleventyExcludeFromCollections: true
+---
+<section class="hero">
+  <div class="container hero__inner">
+    <img class="hero__logo" src="/assets/img/logo-mark.svg" alt="Geospatial Data Mesh emblem" width="140" height="140">
+    <h1 class="hero__title">404 <span>Page not found</span></h1>
+    <p class="hero__tagline">That route didn't resolve to a spatial product.</p>
+    <div class="hero__lede">
+      <p>The page you were looking for may have moved or never existed. Use the links below to get back on the mesh.</p>
+    </div>
+    <div class="hero__cta">
+      <a class="cta cta--teal" href="{{ '/' | absUrl(site.url) }}">
+        <span class="cta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h5v-5h4v5h5v-9"/></svg>
+        </span>
+        <span class="cta__text"><strong>Home</strong><small>Back to the overview</small></span>
+      </a>
+      <a class="cta cta--green" href="{{ site.url }}/geospatial-data-mesh-fundamentals/">
+        <span class="cta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        </span>
+        <span class="cta__text"><strong>Fundamentals</strong><small>Boundaries, products &amp; governance</small></span>
+      </a>
+      <a class="cta cta--amber" href="{{ site.url }}/federated-ownership-routing-architecture/">
+        <span class="cta__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.2 11 16M16.5 7.2 13 16M8 6h8"/></svg>
+        </span>
+        <span class="cta__text"><strong>Federated Routing</strong><small>Ownership, contracts &amp; resilience</small></span>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="{{ site.locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  {% set pageTitle = title or site.name %}
+  {% set metaDesc = description or site.description %}
+  {% set canonical = (page.url | absUrl(site.url)) %}
+  {% set isArticle = nav.map[page.url] %}
+  {% set brandedTitle = pageTitle ~ " · " ~ site.shortName %}
+
+  <title>{% if page.url == "/" %}{{ site.name }}{% elif brandedTitle | length <= 60 %}{{ brandedTitle }}{% else %}{{ pageTitle }}{% endif %}</title>
+  <meta name="description" content="{{ metaDesc }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="theme-color" content="{{ site.themeColor }}">
+  <meta name="color-scheme" content="light">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="{{ 'article' if isArticle else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ metaDesc }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ '/assets/img/og-image.png' | absUrl(site.url) }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ '/assets/img/og-image.png' | absUrl(site.url) }}">
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ metaDesc }}">
+
+  <!-- Icons & PWA -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo-mark.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="{{ site.shortName }}">
+
+  <!-- Styles (all bundled locally) -->
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css?v={{ assets.katex }}">
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ assets.style }}">
+
+  {# JSON-LD structured data #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.name | dump | safe }},
+    "url": {{ site.url | dump | safe }},
+    "description": {{ site.description | dump | safe }}
+  }
+  </script>
+  {% if nav.map[page.url] and nav.map[page.url].trail | length %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem", "position": 1, "name": "Home",
+        "item": {{ ("/" | absUrl(site.url)) | dump | safe }}
+      }{% for c in nav.map[page.url].trail %},
+      {
+        "@type": "ListItem", "position": {{ loop.index + 1 }},
+        "name": {{ c.title | dump | safe }},
+        "item": {{ (c.url | absUrl(site.url)) | dump | safe }}
+      }{% endfor %}
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": {{ pageTitle | dump | safe }},
+    "description": {{ metaDesc | dump | safe }},
+    "url": {{ canonical | dump | safe }},
+    "inLanguage": {{ site.locale | dump | safe }},
+    "isPartOf": { "@type": "WebSite", "name": {{ site.name | dump | safe }}, "url": {{ site.url | dump | safe }} },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ site.author | dump | safe }},
+      "logo": { "@type": "ImageObject", "url": {{ ('/assets/img/logo-mark.svg' | absUrl(site.url)) | dump | safe }} }
+    }
+  }
+  </script>
+  {% endif %}
+</head>
+<body class="{% if page.url == '/' %}is-home{% else %}is-content{% endif %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="{{ '/' | absUrl(site.url) }}" aria-label="{{ site.name }} — home">
+        <img class="brand__mark" src="/assets/img/logo-mark.svg" alt="" width="40" height="40">
+        <span class="brand__text">
+          <span class="brand__name">Geospatial Data Mesh</span>
+          <span class="brand__sub">Domain-Driven Architecture</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul class="primary-nav__list">
+          <li>
+            <a href="{{ '/' | absUrl(site.url) }}" class="nav-link{% if page.url == '/' %} is-active{% endif %}"{% if page.url == '/' %} aria-current="page"{% endif %}>
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h5v-5h4v5h5v-9"/></svg>
+              <span>Home</span>
+            </a>
+          </li>
+          {% for section in nav.sections %}
+          {% set active = page.url.startsWith(section.url) %}
+          <li>
+            <a href="{{ section.url | absUrl(site.url) }}" class="nav-link{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+              {% if loop.first %}
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+              {% elif loop.index == 2 %}
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 7.2 11 16M16.5 7.2 13 16M8 6h8"/></svg>
+              {% else %}
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+              {% endif %}
+              <span>{{ section.navLabel }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="brand__mark" src="/assets/img/logo-mark.svg" alt="" width="44" height="44">
+        <p class="site-footer__tagline">{{ site.name }}.<br>{{ site.tagline }}</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <div class="footer-col">
+          <h2 class="footer-col__title">Site</h2>
+          <ul><li><a href="{{ '/' | absUrl(site.url) }}">Home</a></li></ul>
+        </div>
+        {% for section in nav.sections %}
+        <div class="footer-col">
+          <h2 class="footer-col__title"><a href="{{ section.url | absUrl(site.url) }}">{{ section.title }}</a></h2>
+          <ul>
+            {% for topic in section.children %}
+            <li><a href="{{ topic.url | absUrl(site.url) }}">{{ topic.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </nav>
+    </div>
+    <div class="site-footer__base">
+      <div class="container site-footer__base-inner">
+        <p>&copy; {{ "" | year }} {{ site.name }}. Built as a static, offline-capable progressive web app.</p>
+        <a class="site-footer__social" href="https://github.com/geospatialdatamesh" aria-label="Geospatial Data Mesh on GitHub" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js?v={{ assets.main }}" defer></script>
+</body>
+</html>

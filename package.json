@@ -1,0 +1,32 @@
+{
+  "name": "geospatialdatamesh.org",
+  "version": "1.0.0",
+  "description": "Geospatial Data Mesh & Domain-Driven Architecture — enterprise resource for federated spatial data products.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "icons": "node scripts/generate-icons.js",
+    "qa": "node scripts/check-codeblocks.js",
+    "vendor": "node scripts/copy-vendor.js",
+    "prebuild": "npm run qa && npm run icons && npm run vendor",
+    "build": "eleventy",
+    "start": "npm run icons && npm run vendor && eleventy --serve --quiet",
+    "clean": "rm -rf _site",
+    "deploy:check": "wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "js-yaml": "^4.1.0",
+    "katex": "^0.16.11",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-attrs": "^4.2.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^11.4.1",
+    "png-to-ico": "^2.1.8",
+    "prismjs": "^1.29.0",
+    "sharp": "^0.33.5"
+  }
+}

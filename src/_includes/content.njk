@@ -1,0 +1,81 @@
+---
+layout: base.njk
+---
+{% set meta = nav.map[page.url] %}
+{% set trail = meta.trail if meta else [] %}
+{% set rootUrl = trail[0].url if trail | length else null %}
+{% set rootSection = null %}
+{% for s in nav.sections %}{% if s.url == rootUrl %}{% set rootSection = s %}{% endif %}{% endfor %}
+
+<div class="container content-layout">
+  <article class="prose">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="{{ '/' | absUrl(site.url) }}">Home</a></li>
+        {% for crumb in trail %}
+        <li>
+          {% if loop.last %}
+          <span aria-current="page">{{ crumb.title }}</span>
+          {% else %}
+          <a href="{{ crumb.url | absUrl(site.url) }}">{{ crumb.title }}</a>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </nav>
+
+    {{ content | safe }}
+
+    {% if meta and meta.children | length %}
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title" class="related__title">Dive deeper</h2>
+      <ul class="related__grid">
+        {% for child in meta.children %}
+        <li><a class="related__card" href="{{ child.url | absUrl(site.url) }}">
+          <span class="related__card-title">{{ child.title }}</span>
+          <span class="related__card-arrow" aria-hidden="true">&rarr;</span>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% elif meta and meta.parent %}
+      {% set siblings = nav.map[meta.parent.url].children %}
+      {% if siblings | length > 1 %}
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title" class="related__title">Related in {{ meta.parent.title }}</h2>
+        <ul class="related__grid">
+          {% for sib in siblings %}{% if sib.url != page.url %}
+          <li><a class="related__card" href="{{ sib.url | absUrl(site.url) }}">
+            <span class="related__card-title">{{ sib.title }}</span>
+            <span class="related__card-arrow" aria-hidden="true">&rarr;</span>
+          </a></li>
+          {% endif %}{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    {% endif %}
+  </article>
+
+  {% if rootSection %}
+  <aside class="section-nav" aria-label="In this section">
+    <div class="section-nav__inner">
+      <h2 class="section-nav__title"><a href="{{ rootSection.url | absUrl(site.url) }}">{{ rootSection.title }}</a></h2>
+      <ul class="section-nav__list">
+        {% for topic in rootSection.children %}
+        {% set topicActive = page.url.startsWith(topic.url) %}
+        <li class="{% if topicActive %}is-open{% endif %}">
+          <a href="{{ topic.url | absUrl(site.url) }}" class="{% if page.url == topic.url %}is-current{% endif %}">{{ topic.title }}</a>
+          {% if topic.children | length and topicActive %}
+          <ul>
+            {% for sub in topic.children %}
+            <li><a href="{{ sub.url | absUrl(site.url) }}" class="{% if page.url == sub.url %}is-current{% endif %}">{{ sub.title }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+  {% endif %}
+</div>
