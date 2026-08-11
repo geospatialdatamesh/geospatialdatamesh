@@ -10,8 +10,8 @@ permalink: /
 
     <div class="hero__lede">
       <p>Enterprise spatial estates are buckling under centralized, monolithic GIS. This is a practitioner's resource for the alternative: a <strong>federated geospatial data mesh</strong> where domains own their spatial products end-to-end, governed by contracts instead of bottlenecks.</p>
-      <p>You'll find production-oriented guidance on <strong>domain-driven boundaries</strong>, <strong>product thinking for datasets</strong>, <strong>policy-driven routing</strong>, <strong>idempotent Python orchestration</strong>, <strong>SLA tracking</strong>, and <strong>compliance</strong> — written for data architects, platform engineers, and GIS data stewards.</p>
-      <p>Start with the conceptual foundations, then move into the routing and ownership patterns that make the mesh resilient at enterprise scale.</p>
+      <p>You'll find production-oriented guidance on <strong>domain-driven boundaries</strong>, <strong>product thinking for datasets</strong>, <strong>data quality and validation</strong>, <strong>self-serve platform capabilities</strong>, <strong>policy-driven routing</strong>, <strong>edge caching and tile delivery</strong>, <strong>federated cross-domain queries</strong>, <strong>idempotent Python orchestration</strong>, <strong>SLA and cost observability</strong>, and <strong>compliance</strong> — written for data architects, platform engineers, and GIS data stewards.</p>
+      <p>{{ nav.all | length }} pages across three tracks, every one grounded in runnable configuration rather than diagrams alone. Start with the conceptual foundations, then move into the routing and ownership patterns that make the mesh resilient at enterprise scale.</p>
     </div>
 
     <div class="hero__cta">
@@ -44,9 +44,9 @@ permalink: /
 
 {% set cardColors = ['teal', 'green', 'amber'] %}
 {% set cardDescs = {
-  '/geospatial-data-mesh-fundamentals/': 'Apply domain-driven design to spatial data: define domain boundaries, treat datasets as products with SLAs and data contracts, catalog raster &amp; vector metadata, govern CRS standards, and manage the full product lifecycle.',
-  '/federated-ownership-routing-architecture/': 'The decentralized control plane: cross-domain routing, API-gateway mapping, schema contracts, async execution for heavy spatial queries, geocoding fallbacks, zero-trust security, rate limiting, and domain sync protocols.',
-  '/spatial-pipeline-orchestration-observability/': 'Keep federated spatial products operable: idempotent Python orchestration with Prefect, Airflow and Dagster, SLA monitoring with Prometheus, autoscaling for tile caches, and distributed tracing across the mesh.'
+  '/geospatial-data-mesh-fundamentals/': 'Apply domain-driven design to spatial data: define domain boundaries, treat datasets as products with SLAs and data contracts, publish measured quality and validation standards, run a self-serve platform your domains actually use, catalog raster &amp; vector metadata, govern CRS and datum standards, and manage the full product lifecycle.',
+  '/federated-ownership-routing-architecture/': 'The decentralized control plane: cross-domain routing, API-gateway mapping, schema contracts, edge caching and tile delivery, federated cross-domain spatial joins, async execution for heavy queries, geocoding fallbacks, zero-trust security, rate limiting, and domain sync protocols.',
+  '/spatial-pipeline-orchestration-observability/': 'Keep federated spatial products operable: idempotent Python orchestration with Prefect, Airflow and Dagster, SLA monitoring and error budgets with Prometheus, cost observability attributed to product and consumer, autoscaling for tile caches, and distributed tracing across the mesh.'
 } %}
 <section class="container sections">
   {% for section in nav.sections %}
@@ -75,4 +75,48 @@ permalink: /
     <a class="section-card__more" href="{{ section.url | absUrl(site.url) }}">Explore {{ section.navLabel }} <span aria-hidden="true">&rarr;</span></a>
   </article>
   {% endfor %}
+</section>
+
+<section class="container home-start">
+  <h2 class="section-heading">Where to start</h2>
+  <p class="section-heading__lede">Four routes through the library, depending on what you are trying to decide today.</p>
+  <ul class="related__grid home-start__grid">
+    <li><a class="related__card" href="{{ '/geospatial-data-mesh-fundamentals/' | absUrl(site.url) }}">
+      <span><strong>New to the mesh model</strong><br><small>The four principles, the anti-patterns that recreate the monolith, and a migration order that does not stall</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="related__card" href="{{ '/geospatial-data-mesh-fundamentals/self-serve-platform-capabilities-for-spatial-teams/' | absUrl(site.url) }}">
+      <span><strong>Building the platform</strong><br><small>The capability set, the golden path, and what a domain must be able to do without asking anyone</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="related__card" href="{{ '/federated-ownership-routing-architecture/edge-caching-and-tile-delivery-topology/' | absUrl(site.url) }}">
+      <span><strong>Serving tiles at scale</strong><br><small>Cache keys, staleness bounds, scoped purging, and the addressing decision behind all three</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="related__card" href="{{ '/spatial-pipeline-orchestration-observability/sla-monitoring-for-spatial-data-products/' | absUrl(site.url) }}">
+      <span><strong>Proving it works</strong><br><small>SLOs, error budgets, cost per thousand tiles, and the traces that explain a breach</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+  </ul>
+</section>
+
+<section class="container home-start">
+  <h2 class="section-heading">Recently added</h2>
+  <p class="section-heading__lede">The newest in-depth guides, each a single operation taken end to end with runnable configuration and the failure modes that come with it.</p>
+  <ul class="related__grid home-start__grid">
+    <li><a class="related__card" href="{{ '/geospatial-data-mesh-fundamentals/spatial-data-quality-and-validation-standards/measuring-positional-accuracy-against-control-points/' | absUrl(site.url) }}">
+      <span><strong>Measuring positional accuracy</strong><br><small>RMSE and CE90 against a named control set</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="related__card" href="{{ '/geospatial-data-mesh-fundamentals/crs-governance-and-reprojection-standards/pinning-proj-transformation-pipelines-in-ci/' | absUrl(site.url) }}">
+      <span><strong>Pinning PROJ pipelines in CI</strong><br><small>Stop coordinates depending on which worker ran</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="related__card" href="{{ '/federated-ownership-routing-architecture/federated-query-and-cross-domain-spatial-joins/pushing-spatial-predicates-down-with-postgis-fdw/' | absUrl(site.url) }}">
+      <span><strong>Pushing predicates down with FDW</strong><br><small>One option decides whether a table crosses the boundary</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="related__card" href="{{ '/federated-ownership-routing-architecture/edge-caching-and-tile-delivery-topology/choosing-cache-keys-for-vector-tile-endpoints/' | absUrl(site.url) }}">
+      <span><strong>Choosing vector tile cache keys</strong><br><small>Both failure directions, and how to test for each</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="related__card" href="{{ '/spatial-pipeline-orchestration-observability/cost-observability-for-spatial-workloads/measuring-cost-per-thousand-tiles-in-prometheus/' | absUrl(site.url) }}">
+      <span><strong>Cost per thousand tiles</strong><br><small>The ratio that alerts when a total never would</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="related__card" href="{{ '/geospatial-data-mesh-fundamentals/spatial-product-lifecycle-management/deprecating-a-spatial-data-product-safely/' | absUrl(site.url) }}">
+      <span><strong>Deprecating a product safely</strong><br><small>A window derived from consumer cadence, not a template</small></span>
+      <span class="related__card-arrow" aria-hidden="true">&rarr;</span></a></li>
+  </ul>
 </section>

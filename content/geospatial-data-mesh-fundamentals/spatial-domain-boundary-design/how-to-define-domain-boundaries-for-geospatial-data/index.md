@@ -16,6 +16,7 @@ Boundary leakage in spatial datasets is the primary driver of cross-domain query
       <path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="960" height="360" fill="var(--c-bg)"/>
   <!-- spine: pass path -->
   <g fill="none" stroke="currentColor" stroke-width="1.7">
     <line x1="140" y1="100" x2="166" y2="100" marker-end="url(#adm-arrow)"/>
@@ -27,26 +28,26 @@ Boundary leakage in spatial datasets is the primary driver of cross-domain query
   <!-- payload entry -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="14" y="64" width="126" height="72" rx="10" fill="var(--c-surface-2)" stroke="var(--c-text-soft)" stroke-width="1.6" stroke-dasharray="6 4"/>
-    <text x="77" y="96" font-size="12" font-weight="700">Geometry payload</text>
-    <text x="77" y="114" font-size="8.6" fill="var(--c-text-soft)">x-domain-id · WKT</text>
+    <text x="77" y="96" font-size="12" font-weight="700" text-anchor="middle">Geometry payload</text>
+    <text x="77" y="114" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">x-domain-id · WKT</text>
   </g>
   <!-- gates -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="170" y="64" width="150" height="72" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="245" y="96" font-size="12.5" font-weight="700">CRS check</text>
-    <text x="245" y="114" font-size="9" fill="var(--c-text-soft)">SRID == domain crs</text>
+    <text x="245" y="96" font-size="12.5" font-weight="700" text-anchor="middle">CRS check</text>
+    <text x="245" y="114" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">SRID == domain crs</text>
     <rect x="372" y="64" width="150" height="72" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="447" y="96" font-size="12.5" font-weight="700">Extent containment</text>
-    <text x="447" y="114" font-size="9" fill="var(--c-text-soft)">ST_Within(extent)</text>
+    <text x="447" y="96" font-size="12.5" font-weight="700" text-anchor="middle">Extent containment</text>
+    <text x="447" y="114" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">ST_Within(extent)</text>
     <rect x="574" y="64" width="150" height="72" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="649" y="96" font-size="12.5" font-weight="700">Ownership tag</text>
-    <text x="649" y="114" font-size="9" fill="var(--c-text-soft)">team== match</text>
+    <text x="649" y="96" font-size="12.5" font-weight="700" text-anchor="middle">Ownership tag</text>
+    <text x="649" y="114" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">team== match</text>
   </g>
   <!-- domain store -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="778" y="64" width="166" height="72" rx="10" fill="var(--c-surface-2)" stroke="var(--c-green)" stroke-width="1.9"/>
-    <text x="861" y="96" font-size="12.5" font-weight="700">Domain store</text>
-    <text x="861" y="114" font-size="9" fill="var(--c-text-soft)">GiST-indexed write</text>
+    <text x="861" y="96" font-size="12.5" font-weight="700" text-anchor="middle">Domain store</text>
+    <text x="861" y="114" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">GiST-indexed write</text>
   </g>
   <!-- violation drops + rail -->
   <g fill="none" stroke="var(--c-amber)" stroke-width="1.6">
@@ -55,16 +56,16 @@ Boundary leakage in spatial datasets is the primary driver of cross-domain query
     <line x1="649" y1="136" x2="649" y2="290"/>
     <line x1="245" y1="290" x2="774" y2="290" marker-end="url(#adm-arrow-amber)"/>
   </g>
-  <g font-size="9" fill="#c2410c" font-weight="700" text-anchor="start">
-    <text x="251" y="212">crs_mismatch</text>
-    <text x="453" y="212">extent_overflow</text>
-    <text x="655" y="212">tag_denied</text>
+  <g font-size="9" fill="var(--c-amber-text)" font-weight="700" text-anchor="start">
+    <text x="251" y="212" text-anchor="start">crs_mismatch</text>
+    <text x="453" y="212" text-anchor="start">extent_overflow</text>
+    <text x="655" y="212" text-anchor="start">tag_denied</text>
   </g>
   <!-- reject terminal -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="778" y="254" width="166" height="72" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.9"/>
-    <text x="861" y="284" font-size="12.5" font-weight="700" fill="#c2410c">Reject</text>
-    <text x="861" y="302" font-size="8.4" fill="var(--c-text-soft)">ERR_SPATIAL_EXTENT_OVERFLOW</text>
+    <text x="861" y="284" font-size="12.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">Reject</text>
+    <text x="861" y="302" font-size="8.4" fill="var(--c-text-soft)" text-anchor="middle">ERR_SPATIAL_EXTENT_OVERFLOW</text>
   </g>
 </svg>
 
@@ -147,6 +148,9 @@ kubectl get configmap spatial-boundary-policy \
 
 Boundary rules are only real once the ingress admission webhook evaluates them. Send a compliant request whose geometry sits *inside* the declared `urban_planning_vector` extent.
 
+<svg viewBox="-1.7 -11.7 562.57 332.9" role="img" aria-labelledby="bd-webhook-t bd-webhook-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="bd-webhook-t">What the admission webhook does between kubectl apply and the manifest taking effect</title><desc id="bd-webhook-d">An operator applies a boundary manifest. The API server calls the admission webhook, which reads the current boundary ConfigMap, checks the proposed extents for validity and for overlap with every other domain, and either admits or denies the manifest. An admitted manifest is persisted and the ingress reloads it. A denied one never reaches storage, so an overlapping perimeter is rejected at apply time rather than becoming a routing ambiguity discovered in production.</desc><defs><marker id="bd-webhook-a-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-teal)"/></marker><marker id="bd-webhook-a-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-violet)"/></marker><marker id="bd-webhook-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker><marker id="bd-webhook-a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-green)"/></marker><marker id="bd-webhook-a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-danger)"/></marker></defs><rect x="-1.7" y="-11.7" width="562.57" height="332.9" fill="var(--c-bg)"/><rect x="10" y="0" width="119.79" height="40" rx="8" fill="var(--c-surface-2)" stroke="var(--c-text-soft)" stroke-width="1.7"/><text x="69.9" y="24" font-size="11.2" fill="currentColor" text-anchor="middle" font-weight="700">kubectl apply</text><line x1="69.9" y1="44" x2="69.9" y2="310" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/><rect x="149.79" y="0" width="119.79" height="40" rx="8" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="209.69" y="24" font-size="11.2" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">API server</text><line x1="209.69" y1="44" x2="209.69" y2="310" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/><rect x="289.58" y="0" width="119.79" height="40" rx="8" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="349.48" y="24" font-size="11.2" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Admission webhook</text><line x1="349.48" y1="44" x2="349.48" y2="310" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/><rect x="429.38" y="0" width="119.79" height="40" rx="8" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="489.27" y="24" font-size="11.2" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Ingress</text><line x1="489.27" y1="44" x2="489.27" y2="310" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/><line x1="73.9" y1="62" x2="205.69" y2="62" stroke="var(--c-teal)" stroke-width="1.7" fill="none" marker-end="url(#bd-webhook-a-brand)"/><text x="139.79" y="54" font-size="9.4" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">boundary manifest</text><line x1="213.69" y1="102" x2="345.48" y2="102" stroke="var(--c-violet)" stroke-width="1.7" fill="none" marker-end="url(#bd-webhook-a-accent)"/><text x="279.58" y="94" font-size="9.4" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">AdmissionReview</text><line x1="353.48" y1="142" x2="345.48" y2="142" stroke="var(--c-amber)" stroke-width="1.7" fill="none" marker-end="url(#bd-webhook-a-warn)"/><text x="349.48" y="134" font-size="9.4" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">valid WKT + no overlap?</text><line x1="345.48" y1="182" x2="213.69" y2="182" stroke="var(--c-green)" stroke-width="1.7" fill="none" marker-end="url(#bd-webhook-a-ok)"/><text x="279.58" y="174" font-size="9.4" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">allowed</text><line x1="213.69" y1="222" x2="485.27" y2="222" stroke="var(--c-green)" stroke-width="1.7" fill="none" marker-end="url(#bd-webhook-a-ok)"/><text x="349.48" y="214" font-size="9.4" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">ConfigMap reloaded</text><line x1="345.48" y1="262" x2="73.9" y2="262" stroke="var(--c-danger)" stroke-width="1.7" fill="none" stroke-dasharray="5 4" marker-end="url(#bd-webhook-a-bad)"/><text x="209.69" y="254" font-size="9.4" fill="var(--c-danger)" text-anchor="middle" font-weight="700">denied — overlap named in the message</text></svg>
+
+
 ```bash
 curl -sf -X POST "https://${INGRESS_HOST}/validate" \
   -H "x-domain-id: urban_planning_vector" \
@@ -190,6 +194,9 @@ If the SRID diverges from the manifest `crs` field, reconcile `spatial_ref_sys` 
 ## Common Failure Modes & Fixes
 
 **CRS mismatch in the query planner.** *Symptom:* `EXPLAIN ANALYZE` shows a `Seq Scan` or an `ST_Transform` applied after the index. *Root cause:* the manifest `crs` does not match the table's SRID, so the GiST index is unusable. *Fix:* align the `spatial_ref_sys` SRID with the declared CRS, then rebuild the index concurrently to avoid locking:
+
+<svg viewBox="-11 -11.7 410.38 227.7" role="img" aria-labelledby="bd-modes-t bd-modes-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="bd-modes-t">What strict and audit enforcement each do to a non-conforming payload</title><desc id="bd-modes-d">Four behaviours compared between the two enforcement modes. In strict mode a non-conforming payload is rejected, nothing is written, the violation is logged and the caller receives a diagnostic error. In audit mode the payload is admitted and written, the violation is still logged, and the caller receives success. Audit is the mode for discovering how much existing traffic would fail before turning enforcement on; running it permanently means every violation is recorded and none is prevented, which is the worst of both.</desc><rect x="-11" y="-11.7" width="410.38" height="227.7" fill="var(--c-bg)"/><rect x="120" y="0" width="133.84" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-green)" stroke-width="1.7"/><text x="186.92" y="23" font-size="11.6" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">strict</text><rect x="253.84" y="0" width="133.84" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="320.76" y="23" font-size="11.6" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">audit</text><text x="108" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Payload written</text><line x1="0" y1="85" x2="387.68" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="171.71" y="55" width="30.43" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="186.92" y="69.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">no</text><rect x="302.69" y="55" width="36.14" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="320.76" y="69.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">yes</text><text x="108" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Violation logged</text><line x1="0" y1="125" x2="387.68" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="168.85" y="95" width="36.14" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="186.92" y="109.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">yes</text><rect x="302.69" y="95" width="36.14" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="320.76" y="109.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">yes</text><text x="108" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Caller sees</text><line x1="0" y1="165" x2="387.68" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="186.92" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">diagnostic error</text><text x="320.76" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">success</text><text x="108" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Right use</text><line x1="0" y1="205" x2="387.68" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="186.92" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">production</text><text x="320.76" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">measuring before rollout</text></svg>
+
 
 ```sql
 CREATE INDEX CONCURRENTLY idx_spatial_table_geom_new
@@ -246,6 +253,10 @@ Run `EXPLAIN ANALYZE`. An accepted geometry that still scans slowly almost alway
 
 ### Should I widen a `spatial_extent` when assets fall outside it?
 No. A recurring `ERR_SPATIAL_EXTENT_OVERFLOW` is a signal that ownership is ambiguous, not that the polygon is too small. Route it through the T2/T3 escalation so the boundary change is reviewed, impact-assessed, and committed — silently widening the extent reintroduces the cross-domain leakage the perimeter exists to prevent.
+
+### What should happen to a geometry that legitimately straddles two domain extents?
+
+Do not let both domains store it, which is the tempting answer and the one that fails. Duplicated cross-boundary geometry diverges within an update cycle or two and there is no mechanism that detects the divergence, so the two domains quietly disagree about where a river or a pipeline runs. Pick one of three patterns instead: give one domain custody of the whole feature and have the other consume it through a contract; clip the feature at the boundary and give each domain its portion under a shared identifier; or promote the cross-cutting geometry into its own reference product with its own owner. If you clip, compute the clip once from one authoritative boundary at a pinned precision and publish both halves from there — two domains clipping independently produce edges that differ in the last decimal place, and the resulting slivers pass every validity check while breaking every spatial join.
 
 ## Related
 

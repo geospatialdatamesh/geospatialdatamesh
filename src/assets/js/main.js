@@ -61,6 +61,40 @@
     });
   }
 
+  /* --------------------------------------------------------- Theme toggle */
+  /* The resolved theme is already on <html> from the inline no-flash script in
+     <head>; this only handles the user flipping it and remembering the choice. */
+  function initTheme() {
+    var btn = document.querySelector("[data-theme-toggle]");
+    if (!btn) return;
+    var root = document.documentElement;
+
+    function label() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    }
+    label();
+
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      label();
+      try { localStorage.setItem("theme", next); } catch (e) { /* noop */ }
+    });
+
+    // Follow the OS while the visitor has not made an explicit choice.
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onChange = function (e) {
+      var stored = null;
+      try { stored = localStorage.getItem("theme"); } catch (err) { /* noop */ }
+      if (stored === "light" || stored === "dark") return;
+      root.setAttribute("data-theme", e.matches ? "dark" : "light");
+      label();
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+
   /* ------------------------------------------ Persist task-list checkboxes */
   function initCheckboxes() {
     var boxes = document.querySelectorAll(".task-list-item-checkbox");
@@ -86,32 +120,6 @@
       s.onload = resolve;
       s.onerror = reject;
       document.head.appendChild(s);
-    });
-  }
-
-  /* ----------------------------------------------------------- Mermaid */
-  function initMermaid() {
-    if (!document.querySelector(".mermaid")) return;
-    loadScript("/assets/vendor/mermaid/mermaid.min.js").then(function () {
-      if (!window.mermaid) return;
-      window.mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: "strict",
-        fontFamily: "inherit",
-        theme: "base",
-        themeVariables: {
-          primaryColor: "#ecfeff",
-          primaryBorderColor: "#0e7490",
-          primaryTextColor: "#15323b",
-          lineColor: "#0e7490",
-          secondaryColor: "#e6f8ee",
-          tertiaryColor: "#fff7ed",
-          fontSize: "15px"
-        }
-      });
-      window.mermaid.run({ querySelector: ".mermaid" });
-    }).catch(function () { /* offline / missing — leave source visible */
-      document.querySelectorAll(".mermaid").forEach(function (el) { el.style.visibility = "visible"; });
     });
   }
 
@@ -147,8 +155,8 @@
   function init() {
     initCopyButtons();
     initNav();
+    initTheme();
     initCheckboxes();
-    initMermaid();
     initKatex();
     initServiceWorker();
   }

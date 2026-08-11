@@ -25,6 +25,7 @@ This procedure builds the multi-window, multi-burn-rate Prometheus rules that tu
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="700" height="320" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M214 74 L286 118" marker-end="url(#burn-arrow)"/>
     <path d="M214 160 L286 138" marker-end="url(#burn-arrow)"/>
@@ -33,23 +34,23 @@ This procedure builds the multi-window, multi-burn-rate Prometheus rules that tu
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="34" y="50" width="180" height="50" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.8"/>
-    <text x="124" y="72" font-size="12" font-weight="700" fill="var(--c-teal)">5m window</text>
-    <text x="124" y="90" font-size="10.5" fill="var(--c-text-soft)">error &gt; 14.4 × budget</text>
+    <text x="124" y="72" font-size="12" font-weight="700" fill="var(--c-teal)" text-anchor="middle">5m window</text>
+    <text x="124" y="90" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">error &gt; 14.4 × budget</text>
     <rect x="34" y="138" width="180" height="50" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.8"/>
-    <text x="124" y="160" font-size="12" font-weight="700" fill="var(--c-teal)">1h window</text>
-    <text x="124" y="178" font-size="10.5" fill="var(--c-text-soft)">error &gt; 14.4 × budget</text>
+    <text x="124" y="160" font-size="12" font-weight="700" fill="var(--c-teal)" text-anchor="middle">1h window</text>
+    <text x="124" y="178" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">error &gt; 14.4 × budget</text>
     <rect x="286" y="104" width="124" height="48" rx="10" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.9"/>
-    <text x="348" y="126" font-size="12.5" font-weight="700">AND</text>
-    <text x="348" y="143" font-size="10" fill="var(--c-text-soft)">both breaching</text>
+    <text x="348" y="126" font-size="12.5" font-weight="700" text-anchor="middle">AND</text>
+    <text x="348" y="143" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">both breaching</text>
     <rect x="482" y="104" width="184" height="48" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.9"/>
-    <text x="574" y="126" font-size="12.5" font-weight="700">PAGE on-call</text>
-    <text x="574" y="143" font-size="10" fill="var(--c-text-soft)">severity: page</text>
+    <text x="574" y="126" font-size="12.5" font-weight="700" text-anchor="middle">PAGE on-call</text>
+    <text x="574" y="143" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">severity: page</text>
     <rect x="34" y="226" width="180" height="48" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="124" y="248" font-size="12" font-weight="700">6h window</text>
-    <text x="124" y="265" font-size="10.5" fill="var(--c-text-soft)">error &gt; 1 × budget</text>
+    <text x="124" y="248" font-size="12" font-weight="700" text-anchor="middle">6h window</text>
+    <text x="124" y="265" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">error &gt; 1 × budget</text>
     <rect x="482" y="226" width="184" height="48" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="574" y="248" font-size="12.5" font-weight="700">TICKET</text>
-    <text x="574" y="265" font-size="10" fill="var(--c-text-soft)">severity: ticket</text>
+    <text x="574" y="248" font-size="12.5" font-weight="700" text-anchor="middle">TICKET</text>
+    <text x="574" y="265" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">severity: ticket</text>
   </g>
 </svg>
 
@@ -89,6 +90,9 @@ promtool check rules tile-availability-rules.yaml
 
 The page fires only when the 5-minute and 1-hour windows both breach 14.4 times the `0.005` budget, which suppresses single-scrape spikes while still catching a fast burn within minutes.
 
+<svg viewBox="-8 -11 565.34 196" role="img" aria-labelledby="avail-burn-t avail-burn-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="avail-burn-t">How long each burn rate takes to exhaust a 30-day 99.95 percent budget</title><desc id="avail-burn-d">Five burn rates and the time each takes to consume the full 21 minutes and 36 seconds of a 30-day 99.95 percent availability budget. A burn rate of 1 takes the whole 30 days, which is the definition of the budget. A rate of 6 exhausts it in five days. The fast-burn factor of 14.4 exhausts it in about 50 hours, which is why it pages. A rate of 30 exhausts it in a day and a rate of 100 in around seven hours. The two-window rule pages on the high rates and opens a ticket on the low ones, because a single threshold cannot separate a sustained slow leak from an active outage.</desc><rect x="-8" y="-11" width="565.34" height="196" fill="var(--c-bg)"/><text x="98.06" y="14.5" font-size="10.4" fill="currentColor" text-anchor="end">burn 1× (the budget)</text><rect x="110.06" y="0" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="110.06" y="0" width="360" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="520.06" y="14.5" font-size="10" fill="var(--c-green-text)" font-weight="700">720 h</text><text x="98.06" y="52.5" font-size="10.4" fill="currentColor" text-anchor="end">burn 6× (ticket)</text><rect x="110.06" y="38" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="110.06" y="38" width="60" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="520.06" y="52.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">120 h</text><text x="98.06" y="90.5" font-size="10.4" fill="currentColor" text-anchor="end">burn 14.4× (page)</text><rect x="110.06" y="76" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="110.06" y="76" width="25" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="520.06" y="90.5" font-size="10" fill="var(--c-danger)" font-weight="700">50 h</text><text x="98.06" y="128.5" font-size="10.4" fill="currentColor" text-anchor="end">burn 30×</text><rect x="110.06" y="114" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="110.06" y="114" width="12" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="520.06" y="128.5" font-size="10" fill="var(--c-danger)" font-weight="700">24 h</text><text x="98.06" y="166.5" font-size="10.4" fill="currentColor" text-anchor="end">burn 100×</text><rect x="110.06" y="152" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="110.06" y="152" width="3.5" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="520.06" y="166.5" font-size="10" fill="var(--c-danger)" font-weight="700">7 h</text></svg>
+
+
 ```yaml
   - name: tile_availability_alerts
     rules:
@@ -115,6 +119,9 @@ promtool check rules tile-availability-rules.yaml
 ### 3. Add the slow-burn ticket rule
 
 A slow leak that would still exhaust the budget over the window should open a ticket, not wake anyone. Use a wider window at a burn rate of 1.
+
+<svg viewBox="-11.7 -12 680.54 224.9" role="img" aria-labelledby="avail-windows-t avail-windows-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="avail-windows-t">The two-window rule: a long window decides severity, a short one decides whether it is still happening</title><desc id="avail-windows-d">Availability is recorded at two windows in parallel. The long window, one hour, establishes that the burn rate is genuinely high rather than a scrape artefact. The short window, five minutes, establishes that the condition is still current rather than a spike that has already recovered. Only when both agree does the rule page. Either window alone produces a known failure: the long window alone keeps paging for an outage that ended, and the short window alone pages on every deploy blip.</desc><defs><marker id="avail-windows-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="avail-windows-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-12" width="680.54" height="224.9" fill="var(--c-bg)"/><rect x="0" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="58" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Long window</text><text x="58" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">1h burn rate</text><rect x="162" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="220" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Short window</text><text x="220" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">5m burn rate</text><rect x="338.66" y="0" width="156.19" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="416.75" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Both above threshold</text><text x="416.75" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">AND</text><rect x="540.84" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="2"/><text x="598.84" y="31" font-size="12.5" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Page on-call</text><text x="598.84" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">severity: page</text><line x1="120" y1="33" x2="158" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#avail-windows-a-muted)"/><text x="139" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">and</text><line x1="282" y1="33" x2="334.66" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#avail-windows-a-muted)"/><text x="308.33" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">evaluate</text><line x1="498.84" y1="33" x2="536.84" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#avail-windows-a-muted)"/><text x="517.84" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">fire</text><line x1="58" y1="66" x2="58" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="64" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">long only → pages after recovery</text><line x1="220" y1="66" x2="220" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="226" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">short only → pages on every deploy</text><line x1="58" y1="168" x2="500.84" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#avail-windows-a-warn)"/><rect x="506.84" y="135" width="150" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.9"/><text x="581.84" y="164" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Alert nobody trusts</text><text x="581.84" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">silenced within a week</text></svg>
+
 
 ```yaml
       - alert: TileAvailabilitySlowBurn
@@ -225,6 +232,14 @@ This rule set measures only the `200`-rate, which a stale-but-serving endpoint p
 ### Can I test the rules without a live Prometheus?
 
 Yes, and you should gate CI on it. `promtool test rules` evaluates the rule file against an inline synthetic series with no server running, so a crafted outage fixture proves the page fires and a steady-leak fixture proves the ticket fires. A rule change that breaks either assertion fails the build before it can reach the estate.
+
+### How should the rules behave during a planned maintenance window?
+
+Silence the page, keep the recording. Suppressing the recording rule during maintenance produces a gap in the availability series, and a gap is not zero — it silently shortens the window the SLO is computed over, which quietly inflates the reported availability for the whole month. The correct posture is to let the recording rules run continuously so the error budget genuinely absorbs the maintenance, and to silence only the notification in Alertmanager for the window's duration. This has the useful side effect of making planned downtime cost budget, which is exactly the incentive you want: maintenance that consumes a quarter of the month's budget should be visible as such rather than accounted as free.
+
+### What is the right way to alert on a partial outage that affects one tile pyramid?
+
+Add a per-layer recording rule alongside the domain-level one, and page only on the domain rule. A single failing zoom range or a corrupt pyramid subtree can leave domain-wide availability at `99.9%` while a specific layer is entirely unavailable — technically within the SLO, practically an outage for whoever depends on that layer. Recording availability per layer costs little because the label cardinality is bounded by the number of published layers, and it lets the domain page carry the layer breakdown as an annotation. Paging per layer as well is a mistake: it fragments on-call attention across alerts that almost always share a single root cause.
 
 ## Related
 

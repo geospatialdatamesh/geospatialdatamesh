@@ -12,9 +12,10 @@ This page sits inside [Geospatial Data Mesh Fundamentals](https://www.geospatial
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="820" height="360" fill="var(--c-bg)"/>
   <g text-anchor="middle" fill="currentColor">
-    <text x="180" y="26" font-size="14" font-weight="700">Traditional GIS — centralized</text>
-    <text x="640" y="26" font-size="14" font-weight="700">Geospatial data mesh — federated</text>
+    <text x="180" y="26" font-size="14" font-weight="700" text-anchor="middle">Traditional GIS — centralized</text>
+    <text x="640" y="26" font-size="14" font-weight="700" text-anchor="middle">Geospatial data mesh — federated</text>
   </g>
   <!-- left: centralized stack -->
   <g fill="none" stroke="currentColor" stroke-width="1.6">
@@ -23,9 +24,9 @@ This page sits inside [Geospatial Data Mesh Fundamentals](https://www.geospatial
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="95" y="54" width="170" height="42" rx="9" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="180" y="80" font-size="13.5" font-weight="600">Consumer teams</text>
+    <text x="180" y="80" font-size="13.5" font-weight="600" text-anchor="middle">Consumer teams</text>
     <rect x="95" y="120" width="170" height="42" rx="9" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="180" y="146" font-size="13.5" font-weight="700">Monolithic ETL</text>
+    <text x="180" y="146" font-size="13.5" font-weight="700" text-anchor="middle">Monolithic ETL</text>
   </g>
   <!-- central geodatabase cylinder -->
   <g fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6">
@@ -33,10 +34,10 @@ This page sits inside [Geospatial Data Mesh Fundamentals](https://www.geospatial
     <ellipse cx="180" cy="200" rx="68" ry="13"/>
   </g>
   <g text-anchor="middle" fill="currentColor">
-    <text x="180" y="234" font-size="13" font-weight="700">Central</text>
-    <text x="180" y="251" font-size="13" font-weight="700">geodatabase</text>
-    <text x="180" y="300" font-size="11.5" fill="var(--c-text-soft)">every query competes for</text>
-    <text x="180" y="317" font-size="11.5" fill="var(--c-text-soft)">one lock · index · window</text>
+    <text x="180" y="234" font-size="13" font-weight="700" text-anchor="middle">Central</text>
+    <text x="180" y="251" font-size="13" font-weight="700" text-anchor="middle">geodatabase</text>
+    <text x="180" y="300" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">every query competes for</text>
+    <text x="180" y="317" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">one lock · index · window</text>
   </g>
   <!-- decompose arrow -->
   <path d="M280 224 C 372 210, 430 110, 524 92" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arch-arrow)"/>
@@ -44,8 +45,8 @@ This page sits inside [Geospatial Data Mesh Fundamentals](https://www.geospatial
   <!-- right: federated mesh -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="550" y="50" width="180" height="44" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="640" y="71" font-size="13.5" font-weight="700">Federated catalog</text>
-    <text x="640" y="87" font-size="11" fill="var(--c-text-soft)">discovery · lineage</text>
+    <text x="640" y="71" font-size="13.5" font-weight="700" text-anchor="middle">Federated catalog</text>
+    <text x="640" y="87" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">discovery · lineage</text>
   </g>
   <!-- spine + branches -->
   <g fill="none" stroke="currentColor" stroke-width="1.6">
@@ -56,12 +57,12 @@ This page sits inside [Geospatial Data Mesh Fundamentals](https://www.geospatial
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="566" y="142" width="184" height="40" rx="9" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="2"/>
-    <text x="658" y="167" font-size="13" font-weight="600">Flood-risk domain</text>
+    <text x="658" y="167" font-size="13" font-weight="600" text-anchor="middle">Flood-risk domain</text>
     <rect x="566" y="200" width="184" height="40" rx="9" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="658" y="225" font-size="13" font-weight="600">Road-network domain</text>
+    <text x="658" y="225" font-size="13" font-weight="600" text-anchor="middle">Road-network domain</text>
     <rect x="566" y="258" width="184" height="40" rx="9" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="658" y="283" font-size="13" font-weight="600">Parcel-ownership domain</text>
-    <text x="658" y="320" font-size="11.5" fill="var(--c-text-soft)">each product owns its CRS · schema · cadence</text>
+    <text x="658" y="283" font-size="13" font-weight="600" text-anchor="middle">Parcel-ownership domain</text>
+    <text x="658" y="320" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">each product owns its CRS · schema · cadence</text>
   </g>
 </svg>
 
@@ -85,9 +86,10 @@ The comparison becomes actionable when expressed as a concrete contract surface.
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="820" height="350" fill="var(--c-bg)"/>
   <g text-anchor="middle" fill="currentColor">
-    <text x="205" y="26" font-size="14" font-weight="700">Centralized — shared blast radius</text>
-    <text x="620" y="26" font-size="14" font-weight="700">Mesh — per-domain blast radius</text>
+    <text x="205" y="26" font-size="14" font-weight="700" text-anchor="middle">Centralized — shared blast radius</text>
+    <text x="620" y="26" font-size="14" font-weight="700" text-anchor="middle">Mesh — per-domain blast radius</text>
   </g>
   <!-- left: consumers funnel to shared core -->
   <g fill="none" stroke="currentColor" stroke-width="1.5">
@@ -98,19 +100,19 @@ The comparison becomes actionable when expressed as a concrete contract surface.
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="32" y="68" width="76" height="30" rx="7" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.3"/>
-    <text x="70" y="88" font-size="12">Team A</text>
+    <text x="70" y="88" font-size="12" text-anchor="middle">Team A</text>
     <rect x="32" y="113" width="76" height="30" rx="7" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.3"/>
-    <text x="70" y="133" font-size="12">Team B</text>
+    <text x="70" y="133" font-size="12" text-anchor="middle">Team B</text>
     <rect x="32" y="158" width="76" height="30" rx="7" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.3"/>
-    <text x="70" y="178" font-size="12">Team C</text>
+    <text x="70" y="178" font-size="12" text-anchor="middle">Team C</text>
     <rect x="32" y="203" width="76" height="30" rx="7" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.3"/>
-    <text x="70" y="223" font-size="12">Team D</text>
+    <text x="70" y="223" font-size="12" text-anchor="middle">Team D</text>
   </g>
   <g text-anchor="middle">
     <rect x="240" y="120" width="160" height="74" rx="10" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="2.4"/>
-    <text x="320" y="150" font-size="13" font-weight="700" fill="currentColor">Geodatabase + ETL</text>
-    <text x="320" y="170" font-size="11.5" fill="#c2410c" font-weight="700">fault</text>
-    <text x="320" y="186" font-size="10.5" fill="var(--c-text-soft)">shared lock · index</text>
+    <text x="320" y="150" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">Geodatabase + ETL</text>
+    <text x="320" y="170" font-size="11.5" fill="var(--c-amber-text)" font-weight="700" text-anchor="middle">fault</text>
+    <text x="320" y="186" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">shared lock · index</text>
   </g>
   <text x="205" y="270" text-anchor="middle" font-size="11.5" fill="var(--c-text-soft)">one fault stalls every consumer</text>
   <!-- divider -->
@@ -125,7 +127,7 @@ The comparison becomes actionable when expressed as a concrete contract surface.
     <line x1="562" y1="91" x2="624" y2="91" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#blast-arrow)"/>
     <rect x="626" y="70" width="166" height="42" rx="8" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2.4"/>
     <text x="709" y="89" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Flood-risk product</text>
-    <text x="709" y="104" text-anchor="middle" font-size="10.5" fill="#c2410c" font-weight="700">fault — contained</text>
+    <text x="709" y="104" text-anchor="middle" font-size="10.5" fill="var(--c-amber-text)" font-weight="700">fault — contained</text>
     <!-- namespace road-network (healthy) -->
     <rect x="456" y="134" width="350" height="78" rx="11" fill="none" stroke="var(--c-green)" stroke-width="1.6" stroke-dasharray="6 4"/>
     <text x="468" y="152" font-size="10.5" fill="var(--c-text-soft)">namespace · road-network</text>
@@ -134,7 +136,7 @@ The comparison becomes actionable when expressed as a concrete contract surface.
     <line x1="562" y1="179" x2="624" y2="179" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#blast-arrow)"/>
     <rect x="626" y="158" width="166" height="42" rx="8" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
     <text x="709" y="177" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Road-network product</text>
-    <text x="709" y="192" text-anchor="middle" font-size="10.5" fill="#166534" font-weight="700">healthy</text>
+    <text x="709" y="192" text-anchor="middle" font-size="10.5" fill="var(--c-green-text)" font-weight="700">healthy</text>
     <!-- namespace parcel (healthy) -->
     <rect x="456" y="222" width="350" height="78" rx="11" fill="none" stroke="var(--c-green)" stroke-width="1.6" stroke-dasharray="6 4"/>
     <text x="468" y="240" font-size="10.5" fill="var(--c-text-soft)">namespace · parcel-ownership</text>
@@ -143,7 +145,7 @@ The comparison becomes actionable when expressed as a concrete contract surface.
     <line x1="562" y1="267" x2="624" y2="267" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#blast-arrow)"/>
     <rect x="626" y="246" width="166" height="42" rx="8" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
     <text x="709" y="265" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Parcel product</text>
-    <text x="709" y="280" text-anchor="middle" font-size="10.5" fill="#166534" font-weight="700">healthy</text>
+    <text x="709" y="280" text-anchor="middle" font-size="10.5" fill="var(--c-green-text)" font-weight="700">healthy</text>
   </g>
   <text x="620" y="324" text-anchor="middle" font-size="11.5" fill="var(--c-text-soft)">a fault is contained to one namespace</text>
 </svg>
@@ -306,6 +308,31 @@ A mesh is only better than the monolith if its products carry measurable, enforc
 | Catalog sync delta | ≤ 5 min | > 10 min | Replay webhook; run reconciliation job |
 
 These baselines replace the implicit, unmeasured "best effort" of a centralized geodatabase with explicit numbers the owning team is paged against.
+
+## Where Centralization Is Still the Right Answer
+
+A comparison that only ever favours one side is marketing, not architecture. There are estates where a centralized GIS is the correct choice, and recognizing them saves a great deal of wasted migration effort.
+
+**Scale of organization, not scale of data, is the deciding variable.** A mesh solves a coordination problem: it exists because too many teams needed to change one shared model and could not do so independently. An organization with one GIS team, one release cadence, and one set of priorities does not have that problem, and federating it adds contracts, catalogs, routing, and governance machinery to solve a coordination cost that was near zero. Such an estate should keep its central geodatabase and spend the effort on data quality instead.
+
+**Regulatory single-source mandates** are the second case. Some jurisdictions require that an authoritative register — a cadastre, a national address file, an official flood map — exists in exactly one place with one custodian and one audit trail. Federating the register itself is not merely unnecessary; it may be unlawful. The workable pattern is a hybrid: the authoritative register stays central and single-custodian, and it is exposed to the mesh as one domain's product like any other, so downstream domains consume it through a versioned contract without the register itself being decomposed.
+
+**Tightly coupled analytical workloads** are the third. A workload whose every query joins six datasets at survey precision across the whole estate — a national hydrological model, a continental network analysis — pays the federation tax on every operation and receives none of the autonomy benefit, because the model is the consumer and there is only one of it. These belong in a consolidated analytical store fed *by* the mesh, not distributed across it.
+
+<svg viewBox="-130.52 -11.4 461.92 366.2" role="img" aria-labelledby="dmv-fit-t dmv-fit-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="dmv-fit-t">Which estates the two architectures actually fit, by team count and query shape</title><desc id="dmv-fit-d">A two-axis map. The horizontal axis runs from one team changing the model to many teams on different cadences; the vertical axis from queries that join across everything to queries contained within a capability. A single-team estate with estate-wide joins sits bottom left and belongs on a central geodatabase. A many-team estate with contained queries sits top right and is the case a mesh was designed for. The two off-diagonal quadrants are the hard ones: a hybrid, where an authoritative register stays central and is exposed to the mesh as one domain product, and a consolidated analytical store fed by the mesh rather than distributed across it.</desc><rect x="-130.52" y="-11.4" width="461.92" height="366.2" fill="var(--c-bg)"/><rect x="0" y="0" width="320" height="320" rx="10" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1.4"/><line x1="160" y1="6" x2="160" y2="314" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="5 5"/><line x1="6" y1="160" x2="314" y2="160" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="5 5"/><text x="160" y="342" font-size="10" fill="var(--c-text-soft)" text-anchor="middle" font-weight="650">teams changing the model</text><text x="6" y="342" font-size="9.2" fill="var(--c-text-soft)">one team</text><text x="314" y="342" font-size="9.2" fill="var(--c-text-soft)" text-anchor="end">many teams</text><text x="-14" y="314" font-size="9.2" fill="var(--c-text-soft)" text-anchor="end">joins everything</text><text x="-14" y="12" font-size="9.2" fill="var(--c-text-soft)" text-anchor="end">contained in a capability</text><text x="-14" y="164" font-size="10" fill="var(--c-text-soft)" text-anchor="end" font-weight="650">dominant query</text><rect x="9.71" y="249.4" width="121.38" height="26" rx="13" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.6"/><text x="70.4" y="266.4" font-size="10" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Central geodatabase</text><rect x="153.91" y="255.8" width="162.09" height="26" rx="13" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.6"/><text x="234.96" y="272.8" font-size="10" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Analytical store fed by mesh</text><rect x="4" y="51" width="134.31" height="26" rx="13" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.6"/><text x="71.16" y="68" font-size="10" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Hybrid: central register</text><rect x="199.51" y="38.2" width="100.18" height="26" rx="13" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.6"/><text x="249.6" y="55.2" font-size="10" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Federated mesh</text></svg>
+
+
+| Estate characteristic | Favours centralization | Favours a mesh |
+| --- | --- | --- |
+| Number of teams changing the model | One | Many, on different cadences |
+| Dominant query shape | Joins across everything | Contained within a capability |
+| Regulatory posture | Single-custodian mandate | Distributed accountability accepted |
+| Change bottleneck | Not the constraint | The main constraint |
+| Failure tolerance | Whole-estate outage acceptable | Partial availability required |
+
+The honest reading of the comparison, then, is that the mesh trades a coordination cost for a coupling cost. It is a good trade when coordination is what is actually limiting the organization, and a poor one when it is not. The most common failure in practice is not choosing wrongly between the two, but adopting the mesh's vocabulary while keeping the monolith's runtime — the anti-patterns catalogued in the section overview — which incurs both costs and collects neither benefit.
+
+It is also worth noting that the choice is rarely made once. Estates move along this axis in both directions as their constraints change — a mesh domain whose team shrinks to one person is a candidate for reconsolidation, and a central estate whose team count triples will start paying the coordination cost that federation exists to remove. Treating the decision as revisable, and keeping contracts in place even where the runtime is consolidated, is what makes moving in either direction a change of deployment rather than a rewrite.
 
 ## Governance & Compliance Notes
 

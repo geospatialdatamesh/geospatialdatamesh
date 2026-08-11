@@ -14,6 +14,7 @@ Transitioning from centralized spatial repositories to a federated architecture 
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="760" height="320" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M360 68 L200 110" marker-end="url(#anatomy-arrow)"/>
     <path d="M400 68 L540 110" marker-end="url(#anatomy-arrow)"/>
@@ -26,30 +27,30 @@ Transitioning from centralized spatial repositories to a federated architecture 
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="280" y="18" width="200" height="50" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.8"/>
-    <text x="380" y="42" font-size="14" font-weight="700">Spatial data product</text>
-    <text x="380" y="59" font-size="11.5" fill="var(--c-text-soft)">domain-owned, contract-bound</text>
+    <text x="380" y="42" font-size="14" font-weight="700" text-anchor="middle">Spatial data product</text>
+    <text x="380" y="59" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">domain-owned, contract-bound</text>
     <rect x="80" y="112" width="200" height="50" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.5"/>
-    <text x="180" y="136" font-size="13" font-weight="600">Product owner</text>
-    <text x="180" y="153" font-size="11.5" fill="var(--c-text-soft)">&amp; technical steward</text>
+    <text x="180" y="136" font-size="13" font-weight="600" text-anchor="middle">Product owner</text>
+    <text x="180" y="153" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">&amp; technical steward</text>
     <rect x="440" y="112" width="200" height="50" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="540" y="136" font-size="13" font-weight="600">Data contract</text>
-    <text x="540" y="153" font-size="11.5" fill="var(--c-text-soft)">machine-validated</text>
+    <text x="540" y="136" font-size="13" font-weight="600" text-anchor="middle">Data contract</text>
+    <text x="540" y="153" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">machine-validated</text>
     <rect x="10" y="235" width="170" height="74" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="95" y="258" font-size="12.5" font-weight="600">SLOs</text>
-    <text x="95" y="276" font-size="11" fill="var(--c-text-soft)">accuracy &#183; freshness</text>
-    <text x="95" y="292" font-size="11" fill="var(--c-text-soft)">latency &#183; availability</text>
+    <text x="95" y="258" font-size="12.5" font-weight="600" text-anchor="middle">SLOs</text>
+    <text x="95" y="276" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">accuracy &#183; freshness</text>
+    <text x="95" y="292" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">latency &#183; availability</text>
     <rect x="200" y="235" width="170" height="74" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="285" y="258" font-size="12.5" font-weight="600">Formats</text>
-    <text x="285" y="276" font-size="11" fill="var(--c-text-soft)">COG &#183; GeoParquet</text>
-    <text x="285" y="292" font-size="11" fill="var(--c-text-soft)">3D Tiles</text>
+    <text x="285" y="258" font-size="12.5" font-weight="600" text-anchor="middle">Formats</text>
+    <text x="285" y="276" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">COG &#183; GeoParquet</text>
+    <text x="285" y="292" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">3D Tiles</text>
     <rect x="390" y="235" width="170" height="74" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="475" y="258" font-size="12.5" font-weight="600">Access patterns</text>
-    <text x="475" y="276" font-size="11" fill="var(--c-text-soft)">streaming &#183; batch</text>
-    <text x="475" y="292" font-size="11" fill="var(--c-text-soft)">tiles</text>
+    <text x="475" y="258" font-size="12.5" font-weight="600" text-anchor="middle">Access patterns</text>
+    <text x="475" y="276" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">streaming &#183; batch</text>
+    <text x="475" y="292" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">tiles</text>
     <rect x="580" y="235" width="170" height="74" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="665" y="258" font-size="12.5" font-weight="600">CI/CD validation</text>
-    <text x="665" y="276" font-size="11" fill="var(--c-text-soft)">every push,</text>
-    <text x="665" y="292" font-size="11" fill="var(--c-text-soft)">idempotent</text>
+    <text x="665" y="258" font-size="12.5" font-weight="600" text-anchor="middle">CI/CD validation</text>
+    <text x="665" y="276" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">every push,</text>
+    <text x="665" y="292" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">idempotent</text>
   </g>
 </svg>
 
@@ -149,6 +150,7 @@ All access grants are written to an immutable ledger so that every cross-domain 
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="780" height="430" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4">
     <line x1="110" y1="64" x2="110" y2="392"/>
     <line x1="320" y1="64" x2="320" y2="392"/>
@@ -157,22 +159,22 @@ All access grants are written to an immutable ledger so that every cross-domain 
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="35" y="20" width="150" height="44" rx="9" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.5"/>
-    <text x="110" y="40" font-size="12.5" font-weight="600">Orchestrator</text>
-    <text x="110" y="56" font-size="10.5" fill="var(--c-text-soft)">platform control plane</text>
+    <text x="110" y="40" font-size="12.5" font-weight="600" text-anchor="middle">Orchestrator</text>
+    <text x="110" y="56" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">platform control plane</text>
     <rect x="245" y="20" width="150" height="44" rx="9" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.5"/>
-    <text x="320" y="40" font-size="12.5" font-weight="600">Producer repo</text>
-    <text x="320" y="56" font-size="10.5" fill="var(--c-text-soft)">steward review</text>
+    <text x="320" y="40" font-size="12.5" font-weight="600" text-anchor="middle">Producer repo</text>
+    <text x="320" y="56" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">steward review</text>
     <rect x="455" y="20" width="150" height="44" rx="9" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.5"/>
-    <text x="530" y="40" font-size="12.5" font-weight="600">Gateway / OPA</text>
-    <text x="530" y="56" font-size="10.5" fill="var(--c-text-soft)">zero-trust enforce</text>
+    <text x="530" y="40" font-size="12.5" font-weight="600" text-anchor="middle">Gateway / OPA</text>
+    <text x="530" y="56" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">zero-trust enforce</text>
     <rect x="625" y="20" width="150" height="44" rx="9" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.5"/>
-    <text x="700" y="40" font-size="12.5" font-weight="600">Audit ledger</text>
-    <text x="700" y="56" font-size="10.5" fill="var(--c-text-soft)">append-only</text>
+    <text x="700" y="40" font-size="12.5" font-weight="600" text-anchor="middle">Audit ledger</text>
+    <text x="700" y="56" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">append-only</text>
   </g>
   <g fill="currentColor" text-anchor="middle">
-    <text x="215" y="106" font-size="11">Open PR &#8212; access_contract.yaml</text>
-    <text x="425" y="221" font-size="11">Idempotent OPA policy sync (GitOps)</text>
-    <text x="615" y="336" font-size="11">Append immutable grant entry</text>
+    <text x="215" y="106" font-size="11" text-anchor="middle">Open PR &#8212; access_contract.yaml</text>
+    <text x="425" y="221" font-size="11" text-anchor="middle">Idempotent OPA policy sync (GitOps)</text>
+    <text x="615" y="336" font-size="11" text-anchor="middle">Append immutable grant entry</text>
   </g>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <line x1="110" y1="114" x2="320" y2="114" marker-end="url(#onboard-arrow)"/>
@@ -181,11 +183,11 @@ All access grants are written to an immutable ledger so that every cross-domain 
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="245" y="132" width="150" height="44" rx="8" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.8"/>
-    <text x="320" y="152" font-size="11.5" font-weight="600">Steward review</text>
-    <text x="320" y="168" font-size="10.5" fill="var(--c-text-soft)">+ merge to main</text>
+    <text x="320" y="152" font-size="11.5" font-weight="600" text-anchor="middle">Steward review</text>
+    <text x="320" y="168" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">+ merge to main</text>
     <rect x="450" y="247" width="160" height="44" rx="8" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.8"/>
-    <text x="530" y="267" font-size="11.5" font-weight="600">Evaluate Rego rule</text>
-    <text x="530" y="283" font-size="10.5" fill="var(--c-text-soft)">grant activated</text>
+    <text x="530" y="267" font-size="11.5" font-weight="600" text-anchor="middle">Evaluate Rego rule</text>
+    <text x="530" y="283" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">grant activated</text>
   </g>
 </svg>
 
@@ -220,6 +222,35 @@ Every spatial product publishes the service-level objectives below as part of it
 | Deprecation read window | 90 days read-only | < 7 days remaining | Notify consumers via webhook; extend or finalize archive |
 
 Lifecycle transitions that affect these numbers — blue-green API cutovers, `MAJOR` version migrations with backward-compatible query-translation shims, and cold-storage archival with immutable checksums — are governed end to end by [Spatial Product Lifecycle Management](https://www.geospatialdatamesh.org/geospatial-data-mesh-fundamentals/spatial-product-lifecycle-management/).
+
+## Knowing the Consumer, and Shaping the Output Port Around Them
+
+Product thinking becomes concrete at the output port, because that is the only surface a consumer touches. The most common mistake is to publish one port — usually whichever the producing team found easiest — and treat the mismatch between it and consumer needs as the consumer's problem. A dataset with one port is a dataset; a product has the ports its consumers actually use.
+
+Spatial consumers fall into a small number of recognizable classes, and each has a different access shape.
+
+| Consumer class | Access shape | Right output port | Wrong port costs them |
+| --- | --- | --- | --- |
+| Interactive map client | Many small reads, viewport-bounded, latency-critical | Vector or raster tiles, cached | A `GeoParquet` snapshot they cannot page through |
+| Analytical notebook | Few large reads, column-selective | `GeoParquet` on object storage | A tile endpoint they must scrape tile by tile |
+| Operational service | Point queries by identifier or predicate | OGC API – Features with filtering | A bulk export refreshed nightly |
+| Downstream pipeline | Full-partition reads, scheduled | Partitioned snapshot + change feed | A paginated API they must walk |
+| Regulator or auditor | Point-in-time reproduction | Immutable versioned artifact | A live endpoint that has moved on |
+
+<svg viewBox="-11 -11.7 547.42 267.7" role="img" aria-labelledby="pt-ports-t pt-ports-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="pt-ports-t">Which output port each consumer class needs, and what the wrong one costs them</title><desc id="pt-ports-d">Five consumer classes against their access shape, the right output port, and the cost of the wrong one. An interactive map client makes many small viewport-bounded reads and needs cached tiles; handed a GeoParquet snapshot it cannot page through, it fails. An analytical notebook makes few large column-selective reads and needs GeoParquet; handed a tile endpoint it scrapes tile by tile. An operational service needs filtered feature queries. A downstream pipeline needs partition reads plus a change feed. A regulator needs an immutable versioned artifact, which is the port most often omitted and the one whose absence costs most after something goes wrong.</desc><rect x="-11" y="-11.7" width="547.42" height="267.7" fill="var(--c-bg)"/><rect x="128.72" y="0" width="132" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="194.72" y="23" font-size="11.6" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Access shape</text><rect x="260.72" y="0" width="132" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-green)" stroke-width="1.7"/><text x="326.72" y="23" font-size="11.6" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Right port</text><rect x="392.72" y="0" width="132" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-danger)" stroke-width="1.7"/><text x="458.72" y="23" font-size="11.6" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Wrong port costs</text><text x="116.72" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Map client</text><line x1="0" y1="85" x2="524.72" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="194.72" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">many small, viewport</text><text x="326.72" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">cached tiles</text><text x="458.72" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">cannot page a snapshot</text><text x="116.72" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Analytical notebook</text><line x1="0" y1="125" x2="524.72" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="194.72" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">few large, columnar</text><text x="326.72" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">GeoParquet</text><text x="458.72" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">scrapes tile by tile</text><text x="116.72" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Operational service</text><line x1="0" y1="165" x2="524.72" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="194.72" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">point queries</text><text x="326.72" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">OGC API – Features</text><text x="458.72" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">nightly bulk export</text><text x="116.72" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Downstream pipeline</text><line x1="0" y1="205" x2="524.72" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="194.72" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">full partitions</text><text x="326.72" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">snapshot + change feed</text><text x="458.72" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">walks a paginated API</text><text x="116.72" y="229.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Regulator</text><line x1="0" y1="245" x2="524.72" y2="245" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="194.72" y="229.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">point-in-time</text><text x="326.72" y="229.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">immutable version</text><rect x="412.08" y="215" width="93.27" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="458.72" y="229.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">no answer at all</text></svg>
+
+
+Reading the table the other way round is the useful exercise: most consumer pain in a spatial estate comes from being handed a port designed for a different class. The analyst scraping a tile endpoint and the map client paging a bulk export are the same failure in mirror image, and both are usually invisible to the producer, because from the producer's side the port is up and serving.
+
+Two design consequences follow. First, **the number of ports is a product decision with a maintenance cost**, so it should be driven by evidence rather than completeness. Publish the port your dominant consumer class needs, instrument who is actually calling it and how, and add a second port when the access pattern in the telemetry stops matching the port's shape — a caller issuing thousands of sequential tile requests for adjacent tiles is asking for a bulk port, whatever they are using. Second, **every port must serve the same artifact**. The tile endpoint and the `GeoParquet` snapshot for a given product version have to be derived from one materialization, or two consumers will disagree about the same version and the version identifier stops meaning anything.
+
+The reproducibility port is the one most often omitted and the one that costs most when it is missing. Interactive and analytical ports both serve *current* data, and both move on when a new version publishes. A regulator asking what the flood extent said on a date eighteen months ago, or a consumer reproducing an analysis that fed a decision, needs the artifact as it was — which requires that versions are immutable and remain addressable after they cease to be current. Retention is finite and should be declared, but a product with no addressable history has no answer to the only question that matters after something goes wrong.
+
+Pricing and cost attribution deserve a brief mention, because they change consumer behaviour more reliably than any guidance does. Where a product's serving cost is invisible, consumers optimise for their own convenience — scraping tiles rather than requesting a bulk export, polling for changes rather than subscribing to a feed — and the producing domain absorbs the cost without any signal that a port is being misused. Attributing serving cost back to the calling identity, even without charging for it internally, makes the mismatch visible to both sides and usually resolves it without a conversation: a team that can see it is issuing forty thousand tile requests a night to build a nightly extract will ask for the extract.
+
+The corollary is that a product's telemetry is part of its design, not an operational afterthought. Knowing which consumers call which port, at what volume, in what access shape, and against which version is what makes every other decision in this section evidence-driven rather than speculative — which ports to add, which to retire, how long a deprecation window needs to be, and whether an SLO is set anywhere near where consumers actually need it.
+
+None of this requires a heavyweight measurement programme. Caller identity, port, version, response size and latency are already present in the access logs the zero-trust layer produces; aggregating them per product per week is enough to answer every question above.
 
 ## Governance & Compliance Notes
 

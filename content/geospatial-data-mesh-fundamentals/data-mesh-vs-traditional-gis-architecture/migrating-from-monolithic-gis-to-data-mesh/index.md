@@ -10,9 +10,10 @@ Cutting a production estate over from a centralized PostGIS/ArcSDE geodatabase t
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
     <marker id="cutover-arrow-fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/>
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-danger)"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="760" height="470" fill="var(--c-bg)"/>
   <!-- connectors -->
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M190 232 H255" marker-end="url(#cutover-arrow)"/>
@@ -21,45 +22,45 @@ Cutting a production estate over from a centralized PostGIS/ArcSDE geodatabase t
     <path d="M495 290 L565 305" marker-end="url(#cutover-arrow)"/>
   </g>
   <!-- circuit-breaker fallback path -->
-  <path d="M375 360 V425 H105 V292" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#cutover-arrow-fb)"/>
+  <path d="M375 360 V425 H105 V292" fill="none" stroke="var(--c-danger)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#cutover-arrow-fb)"/>
   <g text-anchor="middle" fill="currentColor">
     <!-- monolith -->
     <rect x="20" y="190" width="170" height="100" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="105" y="218" font-size="13.5" font-weight="600">Monolithic GIS</text>
-    <text x="105" y="240" font-size="11.5" fill="var(--c-text-soft)">PostGIS / ArcSDE</text>
-    <text x="105" y="260" font-size="11.5" fill="var(--c-text-soft)">GiST-indexed geom</text>
+    <text x="105" y="218" font-size="13.5" font-weight="600" text-anchor="middle">Monolithic GIS</text>
+    <text x="105" y="240" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">PostGIS / ArcSDE</text>
+    <text x="105" y="260" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">GiST-indexed geom</text>
     <text x="222" y="222" font-size="11" fill="var(--c-text-soft)" text-anchor="start">spatial</text>
     <text x="222" y="237" font-size="11" fill="var(--c-text-soft)" text-anchor="start">queries</text>
     <!-- router container -->
     <rect x="255" y="60" width="240" height="300" rx="12" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.8"/>
-    <text x="375" y="86" font-size="14" font-weight="700">SpatialDomainRouter</text>
-    <text x="375" y="104" font-size="11" fill="var(--c-text-soft)">deterministic admission gates</text>
+    <text x="375" y="86" font-size="14" font-weight="700" text-anchor="middle">SpatialDomainRouter</text>
+    <text x="375" y="104" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">deterministic admission gates</text>
     <!-- gate 1 -->
     <rect x="275" y="120" width="200" height="58" rx="9" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.6"/>
-    <text x="375" y="143" font-size="12.5" font-weight="600">1 · CRS validation</text>
-    <text x="375" y="161" font-size="11" fill="var(--c-text-soft)">→ EPSG:4326, reject mismatch</text>
+    <text x="375" y="143" font-size="12.5" font-weight="600" text-anchor="middle">1 · CRS validation</text>
+    <text x="375" y="161" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">→ EPSG:4326, reject mismatch</text>
     <!-- gate 2 -->
     <rect x="275" y="190" width="200" height="58" rx="9" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.6"/>
-    <text x="375" y="213" font-size="12.5" font-weight="600">2 · Schema validation</text>
-    <text x="375" y="231" font-size="11" fill="var(--c-text-soft)">partition_key · geom · temporal</text>
+    <text x="375" y="213" font-size="12.5" font-weight="600" text-anchor="middle">2 · Schema validation</text>
+    <text x="375" y="231" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">partition_key · geom · temporal</text>
     <!-- gate 3 -->
     <rect x="275" y="260" width="200" height="58" rx="9" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.6"/>
-    <text x="375" y="283" font-size="12.5" font-weight="600">3 · Catalog sync</text>
-    <text x="375" y="301" font-size="11" fill="var(--c-text-soft)">drift &lt; 120s or block traffic</text>
+    <text x="375" y="283" font-size="12.5" font-weight="600" text-anchor="middle">3 · Catalog sync</text>
+    <text x="375" y="301" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">drift &lt; 120s or block traffic</text>
     <!-- admitted label -->
-    <text x="530" y="113" font-size="11" font-weight="600" fill="var(--c-green-600)">admitted</text>
+    <text x="530" y="113" font-size="11" font-weight="600" fill="var(--c-green-600)" text-anchor="middle">admitted</text>
     <!-- domain products -->
     <rect x="565" y="95" width="175" height="60" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.8"/>
-    <text x="652" y="120" font-size="12" font-weight="600">domain-hydrology</text>
-    <text x="652" y="138" font-size="10.5" fill="var(--c-text-soft)">h3_resolution_7</text>
+    <text x="652" y="120" font-size="12" font-weight="600" text-anchor="middle">domain-hydrology</text>
+    <text x="652" y="138" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">h3_resolution_7</text>
     <rect x="565" y="185" width="175" height="60" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.8"/>
-    <text x="652" y="210" font-size="12" font-weight="600">domain-cadastre</text>
-    <text x="652" y="228" font-size="10.5" fill="var(--c-text-soft)">owned spatial product</text>
+    <text x="652" y="210" font-size="12" font-weight="600" text-anchor="middle">domain-cadastre</text>
+    <text x="652" y="228" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">owned spatial product</text>
     <rect x="565" y="275" width="175" height="60" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.8"/>
-    <text x="652" y="300" font-size="12" font-weight="600">domain-transport</text>
-    <text x="652" y="318" font-size="10.5" fill="var(--c-text-soft)">owned spatial product</text>
+    <text x="652" y="300" font-size="12" font-weight="600" text-anchor="middle">domain-transport</text>
+    <text x="652" y="318" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">owned spatial product</text>
     <!-- fallback label -->
-    <text x="305" y="444" font-size="11.5" font-weight="600" fill="#b91c1c">circuit breaker open · any gate trips → monolith-legacy-fallback</text>
+    <text x="305" y="444" font-size="11.5" font-weight="600" fill="var(--c-danger)" text-anchor="middle">circuit breaker open · any gate trips → monolith-legacy-fallback</text>
   </g>
 </svg>
 
@@ -80,6 +81,9 @@ Cutting a production estate over from a centralized PostGIS/ArcSDE geodatabase t
 ### 1. Map the dependency chain before any routing change
 
 The routing layer is a state machine: traffic admission is gated by explicit architectural controls, and activating it before its dependencies are satisfied is what triggers silent spatial drift or timeout cascades. Confirm each control below resolves to a real, versioned artifact before you touch the route table. [Product Thinking for GIS Datasets](https://www.geospatialdatamesh.org/geospatial-data-mesh-fundamentals/product-thinking-for-gis-datasets/) assigns routing accountability to domain product owners rather than central DBAs; [Metadata Cataloging for Raster/Vector](https://www.geospatialdatamesh.org/geospatial-data-mesh-fundamentals/metadata-cataloging-for-rastervector/) supplies the schema validation (geometry types, CRS, attribute nullability) that runs before traffic is admitted; and [Scoping Rules for Spatial Products](https://www.geospatialdatamesh.org/geospatial-data-mesh-fundamentals/scoping-rules-for-spatial-products/) governs deterministic partition-key generation so spatial indexing stays uniform across boundaries.
+
+<svg viewBox="-15 -61.38 791.21 148.07" role="img" aria-labelledby="mig-order-t mig-order-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="mig-order-t">Why the dependency chain is mapped before anything is repointed</title><desc id="mig-order-d">Five stages of a migration in order. The dependency chain is mapped first, from access telemetry rather than from documentation, because a consumer nobody knew about is the usual cause of a failed cutover. The router is deployed idempotently next, still sending everything to the monolith. Diagnostics run against staging replicas. Circuit breakers gate admission so a failing new domain cannot take traffic. Only then does the first domain cut over. The axis note records the ordering that fails: repointing connection strings before the dependency chain is known.</desc><defs><marker id="mig-order-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker></defs><rect x="-15" y="-61.38" width="791.21" height="148.07" fill="var(--c-bg)"/><line x1="0" y1="0" x2="761.21" y2="0" stroke="var(--c-text-soft)" stroke-width="2" fill="none" marker-end="url(#mig-order-a-muted)"/><circle cx="74.32" cy="0" r="7" fill="var(--c-teal)" stroke="var(--c-teal)" stroke-width="0"/><line x1="74.32" y1="-8" x2="74.32" y2="-22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="74.32" y="-30" font-size="11.2" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">1 · Map dependencies</text><text x="74.32" y="-44" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">from telemetry, not docs</text><circle cx="222.96" cy="0" r="7" fill="var(--c-azure)" stroke="var(--c-azure)" stroke-width="0"/><line x1="222.96" y1="8" x2="222.96" y2="22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="222.96" y="40" font-size="11.2" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">2 · Deploy router</text><text x="222.96" y="55" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">idempotent, no-op at first</text><circle cx="371.61" cy="0" r="7" fill="var(--c-violet)" stroke="var(--c-violet)" stroke-width="0"/><line x1="371.61" y1="-8" x2="371.61" y2="-22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="371.61" y="-30" font-size="11.2" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">3 · Staging diagnostics</text><text x="371.61" y="-44" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">against replicas</text><circle cx="520.25" cy="0" r="7" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="0"/><line x1="520.25" y1="8" x2="520.25" y2="22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="520.25" y="40" font-size="11.2" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">4 · Circuit breakers</text><text x="520.25" y="55" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">gate admission</text><circle cx="668.89" cy="0" r="7" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="0"/><line x1="668.89" y1="-8" x2="668.89" y2="-22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="668.89" y="-30" font-size="11.2" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">5 · Cut over one domain</text><text x="668.89" y="-44" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">rollback one command away</text><text x="371.61" y="74" font-size="9.6" fill="var(--c-text-soft)" text-anchor="middle" font-weight="650">The failing order is repointing connection strings before the dependency chain is known</text></svg>
+
 
 ```bash
 # Verify every domain product carries an immutable, versioned tag before cutover.
@@ -182,6 +186,9 @@ kubectl patch configmap gis-routing-flags \
 
 Shift one domain at a time, watch the log patterns in Section *Common Failure Modes*, and confirm the active route before proceeding. The `monolith-legacy-fallback` route stays warm throughout, so rollback is a single idempotent patch. Contract-aware dispatch during the dual-run window is handled by [Cross-Domain Routing Strategies](https://www.geospatialdatamesh.org/federated-ownership-routing-architecture/cross-domain-routing-strategies/), which reads each payload's contract fingerprint to pick the correct domain.
 
+<svg viewBox="-11.7 -11.7 730.35 143.28" role="img" aria-labelledby="mig-cutover-t mig-cutover-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="mig-cutover-t">One domain cutting over, with the rollback available at every state</title><desc id="mig-cutover-d">A domain moves through four routing states. It begins with all traffic on the monolith. Shadow mode sends a copy of each request to the new domain and compares results without serving them. Canary serves a small percentage from the new domain while the monolith remains authoritative. Cut over serves everything from the domain with the monolith read-only behind it. Every state can return directly to monolith-only with a single idempotent router change, which is what makes each step independently safe rather than part of a coordinated leap.</desc><defs><marker id="mig-cutover-a-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-teal)"/></marker><marker id="mig-cutover-a-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-azure)"/></marker><marker id="mig-cutover-a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-green)"/></marker><marker id="mig-cutover-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-11.7" width="730.35" height="143.28" fill="var(--c-bg)"/><rect x="0" y="0" width="108.03" height="56" rx="26" fill="var(--c-surface-2)" stroke="var(--c-text-soft)" stroke-width="1.7"/><text x="54.01" y="25" font-size="12" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">Monolith only</text><text x="54.01" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">100% legacy</text><rect x="193.7" y="0" width="111.02" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="249.21" y="25" font-size="12" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Shadow</text><text x="249.21" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">compare, do not serve</text><rect x="387.91" y="0" width="107.94" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="441.88" y="25" font-size="12" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Canary</text><text x="441.88" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">5% served by domain</text><rect x="602.95" y="0" width="104" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="654.95" y="25" font-size="12" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Cut over</text><text x="654.95" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">monolith read-only</text><line x1="112.03" y1="28" x2="189.7" y2="28" stroke="var(--c-teal)" stroke-width="1.8" fill="none" marker-end="url(#mig-cutover-a-brand)"/><text x="150.86" y="19" font-size="9.4" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">router mirrors</text><line x1="308.72" y1="28" x2="383.91" y2="28" stroke="var(--c-azure)" stroke-width="1.8" fill="none" marker-end="url(#mig-cutover-a-info)"/><text x="346.32" y="19" font-size="9.4" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">results agree</text><line x1="499.85" y1="28" x2="598.95" y2="28" stroke="var(--c-green)" stroke-width="1.8" fill="none" marker-end="url(#mig-cutover-a-ok)"/><text x="549.4" y="19" font-size="9.4" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">error budget intact</text><path d="M654.95 56 L654.95 106 L54.01 106 L54.01 61" fill="none" stroke="var(--c-amber)" stroke-width="1.5" marker-end="url(#mig-cutover-a-warn)" stroke-linejoin="round"/><text x="354.48" y="119" font-size="9.2" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">rollback — one idempotent router change, available from every state</text></svg>
+
+
 ```bash
 # Idempotent rollback to the legacy monolith and a diagnostic snapshot.
 kubectl patch configmap gis-routing-flags \
@@ -235,6 +242,10 @@ The rollback is a single `kubectl patch` that flips `allow_domain_routing` to `f
 ### When is it safe to decommission the monolith?
 
 Only after every domain has sustained zero `CRS_MISMATCH`, `PARTITION_DRIFT`, and `CATALOG_SYNC_TIMEOUT` events across a full business cycle and `drift_seconds` has held under `120` for all catalogs. Until then the fallback route is load-bearing, and its absence would remove your only single-command rollback.
+
+### How long should the monolith keep serving after the first domain cuts over?
+
+Until its last consumer has moved, measured rather than assumed — which in a large estate is usually a year or more, and that is fine. The instinct to set a decommissioning date early is understandable and almost always counterproductive: it converts the migration from a sequence of independently safe cutovers into a deadline that pressures teams to cut over before their rollback is ready. Keep the monolith live and read-only behind the router, let its query volume be the progress metric, and decommission when that volume reaches zero and stays there through a full consumer release cycle. The cost of running a read-only legacy estate for an extra quarter is small; the cost of a forced cutover that has to be rolled back is not.
 
 ## Related
 

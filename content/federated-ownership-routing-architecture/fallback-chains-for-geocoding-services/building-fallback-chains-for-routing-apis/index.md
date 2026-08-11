@@ -10,6 +10,7 @@ When a primary routing API inside a federated mesh degrades — latency creep, p
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="680" height="500" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M168 252 H206" marker-end="url(#fc-arrow)"/>
     <path d="M362 236 L410 102" marker-end="url(#fc-arrow)"/>
@@ -19,47 +20,47 @@ When a primary routing API inside a federated mesh degrades — latency creep, p
   <g text-anchor="middle" fill="currentColor">
     <!-- Ingress request -->
     <rect x="20" y="209" width="148" height="86" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="94" y="236" font-size="13" font-weight="700">Ingress request</text>
-    <text x="94" y="258" font-size="10" fill="var(--c-text-soft)">x-idempotency-key</text>
-    <text x="94" y="276" font-size="10" fill="var(--c-text-soft)">EPSG:4326 bbox</text>
+    <text x="94" y="236" font-size="13" font-weight="700" text-anchor="middle">Ingress request</text>
+    <text x="94" y="258" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">x-idempotency-key</text>
+    <text x="94" y="276" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">EPSG:4326 bbox</text>
     <!-- VirtualService gateway -->
     <rect x="206" y="190" width="156" height="124" rx="12" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.8"/>
-    <text x="284" y="216" font-size="13" font-weight="700">Istio VirtualService</text>
+    <text x="284" y="216" font-size="13" font-weight="700" text-anchor="middle">Istio VirtualService</text>
     <line x1="222" y1="228" x2="346" y2="228" stroke="currentColor" stroke-width="1" opacity="0.45"/>
-    <text x="284" y="248" font-size="10.5" font-family="var(--font-mono, monospace)">timeout 1.5s</text>
-    <text x="284" y="266" font-size="10.5" font-family="var(--font-mono, monospace)">perTry 0.5s</text>
-    <text x="284" y="288" font-size="10" fill="var(--c-text-soft)">evaluates fallback</text>
-    <text x="284" y="304" font-size="10" fill="var(--c-text-soft)">eligibility per hop</text>
+    <text x="284" y="248" font-size="10.5" font-family="var(--font-mono, monospace)" text-anchor="middle">timeout 1.5s</text>
+    <text x="284" y="266" font-size="10.5" font-family="var(--font-mono, monospace)" text-anchor="middle">perTry 0.5s</text>
+    <text x="284" y="288" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">evaluates fallback</text>
+    <text x="284" y="304" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">eligibility per hop</text>
     <!-- weight label on gateway -> primary edge -->
-    <text x="368" y="156" font-size="10" font-weight="600" fill="var(--c-text-soft)">weight 100</text>
+    <text x="368" y="156" font-size="10" font-weight="600" fill="var(--c-text-soft)" text-anchor="middle">weight 100</text>
     <!-- Tier 1: primary -->
     <rect x="410" y="44" width="210" height="88" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.9"/>
-    <text x="515" y="70" font-size="12.5" font-weight="700" fill="var(--c-teal)">Tier 1 · routing-primary</text>
-    <text x="515" y="90" font-size="10" fill="var(--c-text-soft)">steady-state · weight 100</text>
-    <text x="515" y="108" font-size="10" fill="var(--c-text-soft)">resolves route corridor</text>
-    <text x="515" y="125" font-size="10" font-weight="600">normalizes &#8594; EPSG:4326</text>
+    <text x="515" y="70" font-size="12.5" font-weight="700" fill="var(--c-teal)" text-anchor="middle">Tier 1 · routing-primary</text>
+    <text x="515" y="90" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">steady-state · weight 100</text>
+    <text x="515" y="108" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">resolves route corridor</text>
+    <text x="515" y="125" font-size="10" font-weight="600" text-anchor="middle">normalizes &#8594; EPSG:4326</text>
     <!-- Tier 2: secondary -->
     <rect x="410" y="206" width="210" height="88" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.9"/>
-    <text x="515" y="232" font-size="12.5" font-weight="700" fill="currentColor">Tier 2 · routing-secondary</text>
-    <text x="515" y="252" font-size="10" fill="var(--c-text-soft)">weight 0 &#8594; shifted on incident</text>
-    <text x="515" y="270" font-size="10" fill="var(--c-text-soft)">schema-validated reply</text>
-    <text x="515" y="287" font-size="10" font-weight="600">normalizes &#8594; EPSG:4326</text>
+    <text x="515" y="232" font-size="12.5" font-weight="700" fill="currentColor" text-anchor="middle">Tier 2 · routing-secondary</text>
+    <text x="515" y="252" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">weight 0 &#8594; shifted on incident</text>
+    <text x="515" y="270" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">schema-validated reply</text>
+    <text x="515" y="287" font-size="10" font-weight="600" text-anchor="middle">normalizes &#8594; EPSG:4326</text>
     <!-- Tier 3: static cache -->
     <rect x="410" y="368" width="210" height="88" rx="10" fill="var(--c-surface)" stroke="var(--c-pink)" stroke-width="1.9"/>
-    <text x="515" y="394" font-size="12.5" font-weight="700" fill="var(--c-pink)">Tier 3 · static-cache</text>
-    <text x="515" y="414" font-size="10" fill="var(--c-text-soft)">last resort · pre-aggregated</text>
-    <text x="515" y="432" font-size="10" fill="var(--c-text-soft)">corridor served from cache</text>
-    <text x="515" y="449" font-size="10" font-weight="600">normalizes &#8594; EPSG:4326</text>
+    <text x="515" y="394" font-size="12.5" font-weight="700" fill="var(--c-pink)" text-anchor="middle">Tier 3 · static-cache</text>
+    <text x="515" y="414" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">last resort · pre-aggregated</text>
+    <text x="515" y="432" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">corridor served from cache</text>
+    <text x="515" y="449" font-size="10" font-weight="600" text-anchor="middle">normalizes &#8594; EPSG:4326</text>
     <!-- Fallback trigger 1 + Redis gate -->
-    <text x="515" y="148" font-size="10" font-weight="600" fill="currentColor">on 5xx · timeout · circuit-open</text>
+    <text x="515" y="148" font-size="10" font-weight="600" fill="currentColor" text-anchor="middle">on 5xx · timeout · circuit-open</text>
     <rect x="552" y="150" width="120" height="38" rx="8" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.3"/>
-    <text x="612" y="167" font-size="9.5" font-weight="600">Redis dedup gate</text>
-    <text x="612" y="181" font-size="9" fill="var(--c-text-soft)">x-idempotency-key</text>
+    <text x="612" y="167" font-size="9.5" font-weight="600" text-anchor="middle">Redis dedup gate</text>
+    <text x="612" y="181" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">x-idempotency-key</text>
     <!-- Fallback trigger 2 + Redis gate -->
-    <text x="515" y="312" font-size="10" font-weight="600" fill="currentColor">on schema-violation · 503</text>
+    <text x="515" y="312" font-size="10" font-weight="600" fill="currentColor" text-anchor="middle">on schema-violation · 503</text>
     <rect x="552" y="314" width="120" height="38" rx="8" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.3"/>
-    <text x="612" y="331" font-size="9.5" font-weight="600">Redis dedup gate</text>
-    <text x="612" y="345" font-size="9" fill="var(--c-text-soft)">x-idempotency-key</text>
+    <text x="612" y="331" font-size="9.5" font-weight="600" text-anchor="middle">Redis dedup gate</text>
+    <text x="612" y="345" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">x-idempotency-key</text>
   </g>
   <!-- Circuit-breaker glyph on the primary tier edge -->
   <g>
@@ -90,6 +91,9 @@ Fallback chains are enforced at the gateway, never inside application code, so a
 ### 1. Define the tiered route table with timeout guardrails
 
 The `VirtualService` establishes a three-tier hierarchy with a strict global `timeout` and a `perTryTimeout` that is deliberately smaller, so the gateway can evaluate fallback eligibility before the budget is exhausted. The primary carries `weight: 100` in steady state; weight is shifted at runtime when an incident is declared. This aligns with the routing precedence defined across the [Federated Ownership & Routing Architecture](https://www.geospatialdatamesh.org/federated-ownership-routing-architecture/) and prevents timeout propagation across domain boundaries.
+
+<svg viewBox="-8 -32.54 671.21 186.14" role="img" aria-labelledby="fbr-timeouts-t fbr-timeouts-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="fbr-timeouts-t">How the per-try timeout has to divide into the global budget across a three-tier chain</title><desc id="fbr-timeouts-d">Four timing values against a 3000 millisecond global budget drawn as a dashed line. A per-try timeout of 800 milliseconds across three tiers consumes 2400, leaving 600 for connection setup and the response. Raising the per-try timeout to 1200 consumes 3600 and overruns the global budget, so the third tier is never actually attempted — the chain reports exhaustion without ever having tried its last option. The relationship is arithmetic: per-try times the number of tiers must leave headroom inside the global timeout, or the deepest tier is decorative.</desc><rect x="-8" y="-32.54" width="671.21" height="186.14" fill="var(--c-bg)"/><text x="102.32" y="14.5" font-size="10.4" fill="currentColor" text-anchor="end">per-try 800 × 3 tiers</text><rect x="114.32" y="0" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="114.32" y="0" width="228.57" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="524.32" y="14.5" font-size="10" fill="var(--c-green-text)" font-weight="700">2400 ms</text><text x="578.77" y="14.5" font-size="9" fill="var(--c-text-soft)">600 ms headroom</text><text x="102.32" y="52.5" font-size="10.4" fill="currentColor" text-anchor="end">per-try 1000 × 3 tiers</text><rect x="114.32" y="38" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="114.32" y="38" width="285.71" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="524.32" y="52.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">3000 ms</text><text x="578.77" y="52.5" font-size="9" fill="var(--c-text-soft)">no headroom</text><text x="102.32" y="90.5" font-size="10.4" fill="currentColor" text-anchor="end">per-try 1200 × 3 tiers</text><rect x="114.32" y="76" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="114.32" y="76" width="342.86" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="524.32" y="90.5" font-size="10" fill="var(--c-danger)" font-weight="700">3600 ms</text><text x="578.77" y="90.5" font-size="9" fill="var(--c-text-soft)">tier 3 never tried</text><text x="102.32" y="128.5" font-size="10.4" fill="currentColor" text-anchor="end">per-try 1500 × 3 tiers</text><rect x="114.32" y="114" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="114.32" y="114" width="428.57" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="524.32" y="128.5" font-size="10" fill="var(--c-danger)" font-weight="700">4500 ms</text><text x="578.77" y="128.5" font-size="9" fill="var(--c-text-soft)">tier 2 barely tried</text><line x1="400.03" y1="-10" x2="400.03" y2="142" stroke="var(--c-danger)" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><text x="400.03" y="-15" font-size="9.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">global budget</text></svg>
+
 
 ```yaml
 apiVersion: networking.istio.io/v1beta1
@@ -193,6 +197,9 @@ done   # request 2 should report x-cache: HIT
 ### 4. Wire telemetry to fallback-activation thresholds
 
 Fallback that exceeds 12% of total routing requests over a 5-minute window is an incident signal, not noise. Export the retry/timeout counters and the per-tier request rate to Prometheus, then alert on the activation ratio and the retry-to-timeout ratio that precedes upstream saturation.
+
+<svg viewBox="-11.7 -11.7 519.27 224.6" role="img" aria-labelledby="fbr-tiers-t fbr-tiers-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="fbr-tiers-t">The chain, and the fact that every tier answers with its own provenance</title><desc id="fbr-tiers-d">A routing request tries the primary provider, then a secondary on failure, then a cached or lower-resolution result as the last resort. Each tier that answers attaches its own provenance — which provider, which chain position, what match quality, and whether the answer is degraded. The rail shows the failure the provenance prevents: a chain that returns a secondary result indistinguishable from a primary one converts an availability incident into a correctness incident, discovered late by whoever acted on the coordinate.</desc><defs><marker id="fbr-tiers-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="fbr-tiers-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-11.7" width="519.27" height="224.6" fill="var(--c-bg)"/><rect x="0" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="58" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Primary</text><text x="58" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">full precision</text><rect x="180.74" y="0" width="122.08" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="241.78" y="31" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Secondary</text><text x="241.78" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">different reference data</text><rect x="367.57" y="0" width="128.1" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="431.62" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Cached / coarse</text><text x="431.62" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">last resort</text><line x1="120" y1="33" x2="176.74" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#fbr-tiers-a-muted)"/><text x="148.37" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">on failure</text><line x1="306.83" y1="33" x2="363.57" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#fbr-tiers-a-muted)"/><text x="335.2" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">on failure</text><line x1="241.78" y1="66" x2="241.78" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="247.78" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">unlabelled</text><line x1="431.62" y1="66" x2="431.62" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="437.62" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">unlabelled</text><line x1="241.78" y1="168" x2="335.47" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#fbr-tiers-a-warn)"/><rect x="341.47" y="135" width="154.2" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.9"/><text x="418.57" y="164" font-size="12.5" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Correctness incident</text><text x="418.57" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">found late, by a consumer</text></svg>
+
 
 ```promql
 # Retry-to-timeout ratio (> 0.35 indicates upstream saturation)

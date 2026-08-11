@@ -12,6 +12,7 @@ A data contract for a spatial product is the machine-checkable agreement that pi
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="720" height="330" fill="var(--c-bg)"/>
   <!-- connectors -->
   <g fill="none" stroke="currentColor" stroke-width="1.7">
     <line x1="160" y1="140" x2="205" y2="140" marker-end="url(#dc-arrow)"/>
@@ -20,36 +21,36 @@ A data contract for a spatial product is the machine-checkable agreement that pi
   </g>
   <!-- edge label -->
   <g text-anchor="middle" fill="var(--c-text-soft)" font-size="10" font-weight="700">
-    <text x="432" y="130">pass</text>
+    <text x="432" y="130" text-anchor="middle">pass</text>
   </g>
   <!-- producer -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="20" y="110" width="140" height="60" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="90" y="138" font-size="13" font-weight="700">Producer</text>
-    <text x="90" y="156" font-size="10" fill="var(--c-text-soft)">domain team</text>
+    <text x="90" y="138" font-size="13" font-weight="700" text-anchor="middle">Producer</text>
+    <text x="90" y="156" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">domain team</text>
   </g>
   <!-- contract gate -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="210" y="48" width="200" height="196" rx="10" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="2"/>
-    <text x="310" y="76" font-size="13" font-weight="700">Data contract</text>
-    <text x="310" y="92" font-size="9.5" fill="var(--c-text-soft)">producer/consumer boundary</text>
-    <text x="310" y="120" font-size="11.5">schema</text>
-    <text x="310" y="142" font-size="11.5">CRS + axis order</text>
-    <text x="310" y="164" font-size="11.5">geometry precision</text>
-    <text x="310" y="186" font-size="11.5">SLA</text>
-    <text x="310" y="208" font-size="11.5">semantics</text>
+    <text x="310" y="76" font-size="13" font-weight="700" text-anchor="middle">Data contract</text>
+    <text x="310" y="92" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">producer/consumer boundary</text>
+    <text x="310" y="120" font-size="11.5" text-anchor="middle">schema</text>
+    <text x="310" y="142" font-size="11.5" text-anchor="middle">CRS + axis order</text>
+    <text x="310" y="164" font-size="11.5" text-anchor="middle">geometry precision</text>
+    <text x="310" y="186" font-size="11.5" text-anchor="middle">SLA</text>
+    <text x="310" y="208" font-size="11.5" text-anchor="middle">semantics</text>
   </g>
   <!-- consumer -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="460" y="110" width="150" height="60" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="535" y="138" font-size="13" font-weight="700">Consumer</text>
-    <text x="535" y="156" font-size="10" fill="var(--c-text-soft)">machine-checked</text>
+    <text x="535" y="138" font-size="13" font-weight="700" text-anchor="middle">Consumer</text>
+    <text x="535" y="156" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">machine-checked</text>
   </g>
   <!-- version stamp -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="175" y="264" width="270" height="50" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.8"/>
-    <text x="310" y="286" font-size="12.5" font-weight="700">v1.2.0-crs:EPSG:4326-res:10m</text>
-    <text x="310" y="303" font-size="9.5" fill="var(--c-text-soft)">immutable version stamp</text>
+    <text x="310" y="286" font-size="12.5" font-weight="700" text-anchor="middle">v1.2.0-crs:EPSG:4326-res:10m</text>
+    <text x="310" y="303" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">immutable version stamp</text>
   </g>
 </svg>
 
@@ -85,6 +86,9 @@ A spatial data contract is a versioned document, stored beside the product and r
 | `availability_target` | number | yes | Fractional, e.g. `0.999`; consumer capacity input |
 | `semantics` | object | yes | Per-field units, enums, and null meaning |
 | `product_owner_id` | email | yes | Accountable steward for breaches and incidents |
+
+<svg viewBox="-11.7 -11.7 734.17 169.28" role="img" aria-labelledby="dc-negotiation-t dc-negotiation-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="dc-negotiation-t">How a contract change reaches consumers without a coordinated release</title><desc id="dc-negotiation-d">A proposed contract change moves through four states. It is drafted from a structural diff against the current version, classified as major, minor or patch by a consumer-driven compatibility rule, published immutably alongside the current version, and finally becomes current once consumer-driven contract tests pass. Two return paths exist: a classification the diff cannot justify sends the proposal back to draft, and a failing consumer test sends a published candidate back rather than promoting it — so a breaking change is caught by a consumer test rather than by a consumer.</desc><defs><marker id="dc-negotiation-a-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-teal)"/></marker><marker id="dc-negotiation-a-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-violet)"/></marker><marker id="dc-negotiation-a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-green)"/></marker><marker id="dc-negotiation-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker><marker id="dc-negotiation-a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-danger)"/></marker></defs><rect x="-11.7" y="-11.7" width="734.17" height="169.28" fill="var(--c-bg)"/><rect x="0" y="0" width="104" height="56" rx="26" fill="var(--c-surface-2)" stroke="var(--c-text-soft)" stroke-width="1.7"/><text x="52" y="25" font-size="12" fill="currentColor" text-anchor="middle" font-weight="700">Drafted</text><text x="52" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">structural diff</text><rect x="190.47" y="0" width="130.82" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="255.88" y="25" font-size="12" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Classified</text><text x="255.88" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">MAJOR / MINOR / PATCH</text><rect x="383.85" y="0" width="104" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="435.85" y="25" font-size="12" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Published</text><text x="435.85" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">immutable, parallel</text><rect x="606.61" y="0" width="104.16" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="658.69" y="25" font-size="12" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Current</text><text x="658.69" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">consumers migrated</text><line x1="108" y1="28" x2="186.47" y2="28" stroke="var(--c-teal)" stroke-width="1.8" fill="none" marker-end="url(#dc-negotiation-a-brand)"/><text x="147.24" y="19" font-size="9.4" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">diff computed</text><line x1="325.29" y1="28" x2="379.85" y2="28" stroke="var(--c-violet)" stroke-width="1.8" fill="none" marker-end="url(#dc-negotiation-a-accent)"/><text x="352.57" y="19" font-size="9.4" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">stamped</text><line x1="491.85" y1="28" x2="602.61" y2="28" stroke="var(--c-green)" stroke-width="1.8" fill="none" marker-end="url(#dc-negotiation-a-ok)"/><text x="547.23" y="19" font-size="9.4" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">consumer tests pass</text><path d="M255.88 56 L255.88 106 L52 106 L52 61" fill="none" stroke="var(--c-amber)" stroke-width="1.5" marker-end="url(#dc-negotiation-a-warn)" stroke-linejoin="round"/><text x="153.94" y="119" font-size="9.2" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">classification unsupported by the diff</text><path d="M435.85 56 L435.85 132 L52 132 L52 61" fill="none" stroke="var(--c-danger)" stroke-width="1.5" marker-end="url(#dc-negotiation-a-bad)" stroke-linejoin="round"/><text x="243.93" y="145" font-size="9.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">consumer contract test fails — caught by a test, not a consumer</text></svg>
+
 
 The enforcement surface — where the contract is evaluated — is carried in transport and policy inputs rather than the payload body, so the same contract can gate a REST ingress, a stream consumer, or a CI check.
 
@@ -192,6 +196,34 @@ Contract enforcement is itself a product surface with guarantees. These baseline
 | Contract-version pin coverage | 100% of consumers | any unpinned consumer | Require `X-Contract-Version`; deny unpinned reads |
 | Freshness vs `freshness_sla_minutes` | within SLA | 2× SLA exceeded | Re-run producer pipeline; page owner |
 | Idempotent re-validation | 100% identical decisions | any nondeterministic result | Pin policy bundle version; remove clock/random inputs |
+
+## What Belongs in the Contract, and What Must Not
+
+A contract is only useful if both sides can rely on it, which means every clause has to be something the producer can genuinely commit to and the consumer can genuinely verify. Contracts fail in two symmetrical ways: they promise things the producer cannot control, and they omit things the consumer silently depends on.
+
+The clauses that belong are those that are **observable from the output port alone**. A consumer can verify a geometry type, a CRS, an attribute's presence and type, a coordinate precision, a bounding box, a resolution, and an update cadence, all without any knowledge of how the product is made. Each of these can be asserted mechanically at request time and each of them, if violated, breaks a consumer in a way that is attributable. These are the load-bearing clauses.
+
+| Clause | Belongs in the contract because | Verified by |
+| --- | --- | --- |
+| Native CRS | Determines what every coordinate means | Reading the manifest; comparing against a known control point |
+| Geometry type & dimensionality | A consumer's spatial predicates depend on it | Schema validation at the boundary |
+| Attribute schema & nullability | Drives every downstream join and filter | Contract test against a sample response |
+| Coordinate precision | Sets the resolution at which equality is meaningful | Inspecting returned coordinates |
+| Declared extent | Distinguishes "no data here" from "outside coverage" | Comparing a query bbox against the manifest |
+| Resolution / scale | Determines fitness for a consumer's use | Metadata; measured feature density |
+| Update cadence | The basis of every freshness expectation | Observed publication timestamps |
+| Availability & latency SLO | What the consumer designs their own SLO against | The producer's published indicators |
+
+<svg viewBox="-11 -11.7 427.06 307.7" role="img" aria-labelledby="dc-clauses-t dc-clauses-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="dc-clauses-t">Which clauses belong in a contract, and which couple a consumer to an implementation</title><desc id="dc-clauses-d">Six candidate clauses judged on whether a consumer can verify them from the output port alone and whether committing to them constrains the producer unnecessarily. Native CRS, geometry type, attribute schema and declared extent are all observable from the port and belong in the contract. Storage format and index strategy are not observable and must not be committed to, because promising them turns an internal improvement into a breaking change. The final row names the category that causes most trouble: undeclared behaviour like feature ordering, which consumers depend on and no one wrote down.</desc><rect x="-11" y="-11.7" width="427.06" height="307.7" fill="var(--c-bg)"/><rect x="120" y="0" width="142.18" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="191.09" y="23" font-size="11.6" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Consumer can verify</text><rect x="262.18" y="0" width="142.18" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="333.27" y="23" font-size="11.6" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Verdict</text><text x="108" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Native CRS</text><line x1="0" y1="85" x2="404.36" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="173.02" y="55" width="36.14" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="191.09" y="69.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">yes</text><rect x="289.18" y="55" width="88.18" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="333.27" y="69.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">in the contract</text><text x="108" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Attribute schema</text><line x1="0" y1="125" x2="404.36" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="173.02" y="95" width="36.14" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="191.09" y="109.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">yes</text><rect x="289.18" y="95" width="88.18" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="333.27" y="109.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">in the contract</text><text x="108" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Declared extent</text><line x1="0" y1="165" x2="404.36" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="173.02" y="135" width="36.14" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="191.09" y="149.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">yes</text><rect x="289.18" y="135" width="88.18" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="333.27" y="149.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">in the contract</text><text x="108" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Storage format</text><line x1="0" y1="205" x2="404.36" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="175.88" y="175" width="30.43" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="191.09" y="189.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">no</text><rect x="287.41" y="175" width="91.72" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="333.27" y="189.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">keep it internal</text><text x="108" y="229.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Index strategy</text><line x1="0" y1="245" x2="404.36" y2="245" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="175.88" y="215" width="30.43" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="191.09" y="229.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">no</text><rect x="287.41" y="215" width="91.72" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="333.27" y="229.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">keep it internal</text><text x="108" y="269.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Feature ordering</text><line x1="0" y1="285" x2="404.36" y2="285" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="159.83" y="255" width="62.53" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.4"/><text x="191.09" y="269.5" font-size="9.8" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">observed</text><rect x="276.35" y="255" width="113.84" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.4"/><text x="333.27" y="269.5" font-size="9.8" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">declare unspecified</text></svg>
+
+
+The clauses that do **not** belong are internal mechanisms. Storage format, indexing strategy, partitioning scheme, tile pyramid internals, the database product, the orchestrator — none of these should appear in a contract, because committing to them removes the producer's freedom to improve without a breaking change, and because a consumer who depends on them has coupled to something the boundary was supposed to hide. A contract that specifies "features are stored in PostGIS with a GiST index" has converted an implementation choice into a promise, and the first time the domain moves to a columnar store it will be a `MAJOR` version bump for no consumer-visible reason.
+
+There is a third category worth naming explicitly, because it causes the most trouble: **things consumers depend on that nobody wrote down**. Feature ordering is the classic example — a consumer builds a pipeline that assumes results arrive in a stable order, the producer changes an index, and the consumer breaks with no contract having been violated. Others include the presence of a particular attribute value, the maximum number of features in a response, the behaviour at the antimeridian, and whether an empty result is a `200` with zero features or a `404`. The remedy is not to enumerate every possible dependency in advance; it is to state the *negative* clauses explicitly. A contract that says "feature order is unspecified and will change" gives the consumer a fair warning and the producer a defensible position, and it costs one line.
+
+Finally, a contract must state what happens when it cannot be met. A product that is unavailable, stale, or degraded is in a state the contract should describe — which response a consumer receives, how degradation is labelled, and how long the producer commits to holding the previous version live during a deprecation. A contract that only describes the happy path leaves the most consequential moments undefined, which is exactly when both sides most need to know what to expect.
+
+One practical note on where the contract lives. A contract that exists only as a document describing an endpoint will drift from the endpoint within a release or two, because nothing forces them to agree. The arrangement that holds is for the machine-readable contract to be the artifact from which both the boundary validator and the published documentation are generated — so a clause that is not enforced cannot be published, and a clause that is enforced cannot be omitted from the documentation. Where that generation step exists, contract drift stops being a discipline problem and becomes a build failure.
 
 ## Governance & Compliance Notes
 

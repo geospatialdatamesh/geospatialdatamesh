@@ -14,6 +14,7 @@ In enterprise geospatial platforms, coordinate resolution reliability is a found
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="720" height="580" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M215 54 L215 76" marker-end="url(#cascade-arrow)"/>
     <path d="M215 124 L215 165" marker-end="url(#cascade-arrow)"/>
@@ -28,35 +29,35 @@ In enterprise geospatial platforms, coordinate resolution reliability is a found
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="115" y="14" width="200" height="40" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="215" y="39" font-size="13.5" font-weight="600">Geocoding request</text>
+    <text x="215" y="39" font-size="13.5" font-weight="600" text-anchor="middle">Geocoding request</text>
     <rect x="95" y="78" width="240" height="46" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="215" y="98" font-size="13" font-weight="600">Normalize</text>
-    <text x="215" y="115" font-size="11.5" fill="var(--c-text-soft)">+ idempotency key (sha256)</text>
+    <text x="215" y="98" font-size="13" font-weight="600" text-anchor="middle">Normalize</text>
+    <text x="215" y="115" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">+ idempotency key (sha256)</text>
     <polygon points="215,167 310,205 215,243 120,205" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="215" y="201" font-size="12.5" font-weight="600">Tier 1</text>
-    <text x="215" y="218" font-size="11" fill="var(--c-text-soft)">commercial resolver</text>
+    <text x="215" y="201" font-size="12.5" font-weight="600" text-anchor="middle">Tier 1</text>
+    <text x="215" y="218" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">commercial resolver</text>
     <polygon points="215,282 310,320 215,358 120,320" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="215" y="316" font-size="12.5" font-weight="600">Tier 2</text>
-    <text x="215" y="333" font-size="11" fill="var(--c-text-soft)">open-source geocoder</text>
+    <text x="215" y="316" font-size="12.5" font-weight="600" text-anchor="middle">Tier 2</text>
+    <text x="215" y="333" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">open-source geocoder</text>
     <polygon points="215,397 310,435 215,473 120,435" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="215" y="431" font-size="12.5" font-weight="600">Tier 3</text>
-    <text x="215" y="448" font-size="11" fill="var(--c-text-soft)">cached spatial index</text>
+    <text x="215" y="431" font-size="12.5" font-weight="600" text-anchor="middle">Tier 3</text>
+    <text x="215" y="448" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">cached spatial index</text>
     <rect x="495" y="250" width="205" height="140" rx="12" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="597" y="308" font-size="13" font-weight="700" fill="var(--c-teal)">Normalize to EPSG:4326</text>
-    <text x="597" y="328" font-size="11.5" fill="var(--c-text-soft)">tag resolution_source</text>
-    <text x="597" y="345" font-size="11.5" fill="var(--c-text-soft)">+ confidence, then return</text>
-    <rect x="115" y="515" width="200" height="44" rx="10" fill="var(--c-surface)" stroke="#b91c1c" stroke-width="2"/>
-    <text x="215" y="542" font-size="12.5" font-weight="700" fill="#b91c1c">Return degraded result</text>
+    <text x="597" y="308" font-size="13" font-weight="700" fill="var(--c-teal)" text-anchor="middle">Normalize to EPSG:4326</text>
+    <text x="597" y="328" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">tag resolution_source</text>
+    <text x="597" y="345" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">+ confidence, then return</text>
+    <rect x="115" y="515" width="200" height="44" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="2"/>
+    <text x="215" y="542" font-size="12.5" font-weight="700" fill="var(--c-danger)" text-anchor="middle">Return degraded result</text>
   </g>
   <g text-anchor="middle" font-size="11" font-weight="600" fill="var(--c-text-soft)">
-    <text x="378" y="246" fill="var(--c-green-600)">healthy</text>
-    <text x="412" y="313" fill="var(--c-green-600)">healthy</text>
-    <text x="385" y="402" fill="var(--c-green-600)">hit</text>
+    <text x="378" y="246" fill="var(--c-green-600)" text-anchor="middle">healthy</text>
+    <text x="412" y="313" fill="var(--c-green-600)" text-anchor="middle">healthy</text>
+    <text x="385" y="402" fill="var(--c-green-600)" text-anchor="middle">hit</text>
   </g>
   <g text-anchor="start" font-size="11" font-weight="600" fill="var(--c-text-soft)">
-    <text x="225" y="266">timeout / circuit open</text>
-    <text x="225" y="381">timeout / circuit open</text>
-    <text x="225" y="498">miss on all tiers</text>
+    <text x="225" y="266" text-anchor="start">timeout / circuit open</text>
+    <text x="225" y="381" text-anchor="start">timeout / circuit open</text>
+    <text x="225" y="498" text-anchor="start">miss on all tiers</text>
   </g>
 </svg>
 
@@ -80,6 +81,7 @@ Treating this as a federated routing concern prevents three recurring failure mo
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="720" height="440" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M232 90 L483 90" marker-end="url(#cb-arrow)"/>
     <path d="M560 124 C560 210, 470 250, 448 282" marker-end="url(#cb-arrow)"/>
@@ -88,24 +90,24 @@ Treating this as a federated routing concern prevents three recurring failure mo
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="75" y="62" width="155" height="60" rx="12" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2.2"/>
-    <text x="152" y="88" font-size="14" font-weight="700" fill="var(--c-teal)">Closed</text>
-    <text x="152" y="107" font-size="11" fill="var(--c-text-soft)">traffic flows</text>
-    <rect x="485" y="62" width="155" height="60" rx="12" fill="var(--c-surface)" stroke="#b91c1c" stroke-width="2.2"/>
-    <text x="562" y="88" font-size="14" font-weight="700" fill="#b91c1c">Open</text>
-    <text x="562" y="107" font-size="11" fill="var(--c-text-soft)">load shed to next tier</text>
+    <text x="152" y="88" font-size="14" font-weight="700" fill="var(--c-teal)" text-anchor="middle">Closed</text>
+    <text x="152" y="107" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">traffic flows</text>
+    <rect x="485" y="62" width="155" height="60" rx="12" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="2.2"/>
+    <text x="562" y="88" font-size="14" font-weight="700" fill="var(--c-danger)" text-anchor="middle">Open</text>
+    <text x="562" y="107" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">load shed to next tier</text>
     <rect x="280" y="298" width="170" height="60" rx="12" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2.2"/>
-    <text x="365" y="324" font-size="14" font-weight="700" fill="#c2410c">Half-Open</text>
-    <text x="365" y="343" font-size="11" fill="var(--c-text-soft)">single probe request</text>
+    <text x="365" y="324" font-size="14" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">Half-Open</text>
+    <text x="365" y="343" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">single probe request</text>
   </g>
   <g text-anchor="middle" font-size="11" font-weight="600" fill="var(--c-text-soft)">
-    <text x="357" y="52">failure_threshold</text>
-    <text x="357" y="38" font-size="10.5">consecutive failures</text>
+    <text x="357" y="52" text-anchor="middle">failure_threshold</text>
+    <text x="357" y="38" font-size="10.5" text-anchor="middle">consecutive failures</text>
     <text x="548" y="208" text-anchor="end">after</text>
     <text x="548" y="223" text-anchor="end" font-size="10.5">half_open_timeout_ms</text>
     <text x="120" y="208" text-anchor="end">success_threshold</text>
     <text x="120" y="223" text-anchor="end" font-size="10.5">probe successes</text>
-    <text x="648" y="205" text-anchor="start" fill="#b91c1c">probe</text>
-    <text x="648" y="220" text-anchor="start" fill="#b91c1c" font-size="10.5">failure</text>
+    <text x="648" y="205" text-anchor="start" fill="var(--c-danger)">probe</text>
+    <text x="648" y="220" text-anchor="start" fill="var(--c-danger)" font-size="10.5">failure</text>
   </g>
 </svg>
 
@@ -263,6 +265,29 @@ The chain carries thin, predictable overhead; the precision/latency trade-off li
 | Circuit-breaker recovery time | `< half_open_timeout` | probe never re-closes | Inspect provider; widen `success_threshold` window |
 
 Holding these baselines relies on keeping the cached index warm with the live resolution stream, multiplexing connections to each tier, and keeping breaker cooldowns event-driven rather than fixed — so a recovered provider is re-admitted within its `half_open_timeout_ms` rather than on a coarse schedule.
+
+## Labelling Degradation So Consumers Can Act on It
+
+A fallback chain that works perfectly and says nothing has converted an availability problem into a correctness problem. The consumer receives a `200`, a plausible geometry, and no indication that it came from a secondary provider with different precision, a different reference dataset, and a different notion of what a rooftop coordinate means.
+
+This matters more for geocoding than for most services because **providers disagree by construction**. Two geocoders given the same address return coordinates that differ by metres to tens of metres, because they interpolate along different road centrelines, snap to different parcel datasets, and resolve ambiguous addresses by different rules. A consumer that stores a geocoded point without knowing its provenance, and later re-geocodes through a different chain position, will see the point move and have no way to tell a data correction from a provider switch.
+
+Every response from a chain should therefore carry, at minimum: which provider answered, which position in the chain it occupied, the provider's own confidence or match-quality value, and the reference dataset version where the provider exposes one. That is enough for a consumer to make three decisions they currently cannot: whether to accept the result at all, whether to store it as authoritative or provisional, and whether a change since last time is real.
+
+| Field | Answers | Consumer decision it enables |
+| --- | --- | --- |
+| Provider identity | Who answered | Whether to trust for this use |
+| Chain position | Was this the primary | Whether to retry later for a better answer |
+| Match quality | How confident is the provider | Accept, flag, or reject |
+| Reference version | Against what data | Whether a change is a correction or a switch |
+| Degraded flag | Was this a fallback | Whether to record the result as provisional |
+
+<svg viewBox="-11 -11.7 436.07 267.7" role="img" aria-labelledby="fbc-provenance-t fbc-provenance-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="fbc-provenance-t">The five fields that turn a degraded answer into one a consumer can act on</title><desc id="fbc-provenance-d">Five provenance fields, what each answers, and the consumer decision it enables. Provider identity answers who responded and lets a consumer decide whether to trust it for this use. Chain position answers whether this was the primary and whether it is worth retrying later. Match quality is the provider own confidence and drives accept, flag or reject. Reference dataset version tells a consumer whether a coordinate that moved since last time reflects a data correction or merely a provider switch. The degraded flag tells them whether to store the result as authoritative or provisional.</desc><rect x="-11" y="-11.7" width="436.07" height="267.7" fill="var(--c-bg)"/><rect x="120" y="0" width="145.99" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="193" y="23" font-size="11.6" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Answers</text><rect x="265.99" y="0" width="145.99" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-green)" stroke-width="1.7"/><text x="338.99" y="23" font-size="11.6" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Enables</text><text x="108" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Provider identity</text><line x1="0" y1="85" x2="411.98" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="193" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">who answered</text><text x="338.99" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">trust for this use?</text><text x="108" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Chain position</text><line x1="0" y1="125" x2="411.98" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="193" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">was this the primary</text><text x="338.99" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">retry later for better?</text><text x="108" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Match quality</text><line x1="0" y1="165" x2="411.98" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="193" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">provider's confidence</text><text x="338.99" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">accept, flag or reject</text><text x="108" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Reference version</text><line x1="0" y1="205" x2="411.98" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="193" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">against what data</text><text x="338.99" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">correction or switch?</text><text x="108" y="229.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Degraded flag</text><line x1="0" y1="245" x2="411.98" y2="245" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="193" y="229.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">was this a fallback</text><rect x="264.3" y="215" width="149.37" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="338.99" y="229.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">authoritative or provisional</text></svg>
+
+
+Two policies follow. **Fallback results should be storable as provisional**, so a consumer can accept a degraded answer now and re-resolve when the primary recovers — which requires that the consumer knows it was degraded, and that the chain is willing to be asked again. And **some consumers must be able to opt out of fallback entirely**. A consumer for whom a slightly-wrong coordinate is worse than no coordinate — dispatching a crew, drawing a legal boundary — needs a request mode that fails rather than degrades. A chain that always degrades has made that decision on the consumer's behalf, and made it wrong for exactly the cases where it matters most.
+
+Finally, fallback activation must be a **monitored rate, not an incidental log line**. The chain working is not the same as the estate being healthy: a primary that is failing 40% of requests and being covered by a secondary looks fine on every availability dashboard while quietly degrading precision for nearly half of all consumers. Alert on activation rate itself, at a threshold well below the point where it becomes visible in availability metrics.
 
 ## Governance & Compliance Notes
 

@@ -14,6 +14,7 @@ Multi-polygon intersections, raster-vector overlays, and network-topology traver
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="860" height="500" fill="var(--c-bg)"/>
   <!-- lifelines -->
   <g stroke="currentColor" stroke-width="1.2" opacity="0.35" stroke-dasharray="4 4">
     <line x1="90" y1="60" x2="90" y2="475"/>
@@ -25,15 +26,15 @@ Multi-polygon intersections, raster-vector overlays, and network-topology traver
   <!-- participant headers -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="24" y="20" width="132" height="40" rx="8" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="90" y="45" font-size="12.5" font-weight="700">Consumer</text>
+    <text x="90" y="45" font-size="12.5" font-weight="700" text-anchor="middle">Consumer</text>
     <rect x="194" y="20" width="132" height="40" rx="8" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="260" y="45" font-size="12.5" font-weight="700">API gateway</text>
+    <text x="260" y="45" font-size="12.5" font-weight="700" text-anchor="middle">API gateway</text>
     <rect x="364" y="20" width="132" height="40" rx="8" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="430" y="45" font-size="12.5" font-weight="700">Ingress queue</text>
+    <text x="430" y="45" font-size="12.5" font-weight="700" text-anchor="middle">Ingress queue</text>
     <rect x="534" y="20" width="132" height="40" rx="8" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="600" y="45" font-size="12.5" font-weight="700">Spatial worker</text>
+    <text x="600" y="45" font-size="12.5" font-weight="700" text-anchor="middle">Spatial worker</text>
     <rect x="704" y="20" width="132" height="40" rx="8" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="770" y="45" font-size="12.5" font-weight="700">Domain storage</text>
+    <text x="770" y="45" font-size="12.5" font-weight="700" text-anchor="middle">Domain storage</text>
   </g>
   <!-- solid messages -->
   <g stroke="currentColor" stroke-width="1.6" fill="none">
@@ -87,6 +88,7 @@ The orchestration layer answers all four with a bounded job state machine. Every
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="760" height="300" fill="var(--c-bg)"/>
   <!-- initial pseudostate -->
   <circle cx="14" cy="100" r="6" fill="currentColor" stroke="none"/>
   <!-- edges -->
@@ -100,28 +102,28 @@ The orchestration layer answers all four with a bounded job state machine. Every
   </g>
   <!-- edge labels -->
   <g fill="var(--c-text-soft)" font-size="11" text-anchor="middle">
-    <text x="25" y="90">submit</text>
-    <text x="242" y="90">claim · claimed_at</text>
-    <text x="526" y="90">atomic commit</text>
-    <text x="247" y="18" fill="currentColor">stale: reap to QUEUED (SLO timeout)</text>
-    <text x="520" y="231">park payload</text>
+    <text x="18" y="90" text-anchor="middle">submit</text>
+    <text x="242" y="90" text-anchor="middle">claim · claimed_at</text>
+    <text x="526" y="90" text-anchor="middle">atomic commit</text>
+    <text x="247" y="18" fill="currentColor" text-anchor="middle">stale: reap to QUEUED (SLO timeout)</text>
+    <text x="520" y="231" text-anchor="middle">park payload</text>
   </g>
   <text x="398" y="175" fill="var(--c-text-soft)" font-size="11" text-anchor="start">error</text>
   <!-- state boxes -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="40" y="73" width="140" height="54" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.5"/>
-    <text x="110" y="105" font-size="13" font-weight="700" font-family="ui-monospace,monospace">QUEUED</text>
+    <text x="110" y="105" font-size="13" font-weight="700" font-family="ui-monospace,monospace" text-anchor="middle">QUEUED</text>
     <rect x="305" y="73" width="160" height="54" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="385" y="98" font-size="13" font-weight="700" font-family="ui-monospace,monospace">IN_PROGRESS</text>
-    <text x="385" y="116" font-size="10.5" fill="var(--c-text-soft)">worker claimed</text>
+    <text x="385" y="98" font-size="13" font-weight="700" font-family="ui-monospace,monospace" text-anchor="middle">IN_PROGRESS</text>
+    <text x="385" y="116" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">worker claimed</text>
     <rect x="585" y="73" width="140" height="54" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="655" y="98" font-size="13" font-weight="700" font-family="ui-monospace,monospace" fill="var(--c-green-600)">COMPLETED</text>
-    <text x="655" y="116" font-size="10.5" fill="var(--c-text-soft)">terminal · visible</text>
+    <text x="655" y="98" font-size="13" font-weight="700" font-family="ui-monospace,monospace" fill="var(--c-green-600)" text-anchor="middle">COMPLETED</text>
+    <text x="655" y="116" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">terminal · visible</text>
     <rect x="315" y="213" width="140" height="54" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="385" y="245" font-size="13" font-weight="700" font-family="ui-monospace,monospace" fill="#c2410c">FAILED</text>
+    <text x="385" y="245" font-size="13" font-weight="700" font-family="ui-monospace,monospace" fill="var(--c-amber-text)" text-anchor="middle">FAILED</text>
     <rect x="585" y="213" width="140" height="54" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.5"/>
-    <text x="655" y="238" font-size="13" font-weight="700" font-family="ui-monospace,monospace">DLQ</text>
-    <text x="655" y="256" font-size="10.5" fill="var(--c-text-soft)">dead-letter</text>
+    <text x="655" y="238" font-size="13" font-weight="700" font-family="ui-monospace,monospace" text-anchor="middle">DLQ</text>
+    <text x="655" y="256" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">dead-letter</text>
   </g>
 </svg>
 
@@ -261,6 +263,27 @@ The broker carries thin acceptance overhead; the heavy work belongs to the worke
 | Cross-AZ ledger replication lag | `< 2s` | `> 30s` | Promote secondary; reconcile in-flight job state |
 
 Holding these baselines relies on warm pools, spatial-locality partitioning, and node-local index caches. For disaster recovery, the job-state ledger is replicated asynchronously across availability zones; on regional failure, promote the secondary queue cluster, redirect ingress, and reconcile in-flight jobs by comparing primary and secondary ledger states — jobs marked `COMPLETED` but absent from storage are re-materialized from worker staging caches, and lineage is verified by replaying audit logs through a dedicated reconciliation pipeline.
+
+## Sizing the Async Boundary
+
+The recurring design question is not how to run work asynchronously but *which* work belongs there. Push too little across the boundary and the synchronous path keeps absorbing unbounded queries; push too much and every trivial request acquires a job identifier, a polling loop, and a result store entry it never needed.
+
+The boundary is best drawn from **predictability, not duration**. A query whose cost can be bounded before execution — a tile render, a point lookup, a bbox query against an indexed extent — belongs on the synchronous path even if it occasionally takes a second, because its worst case is knowable and its resource usage is capped. A query whose cost depends on data it has not read yet — a cross-domain join, an arbitrary-polygon intersection, a buffer over an unbounded feature set — belongs on the async path even when it usually completes quickly, because its worst case is unbounded and a single unlucky request can consume a worker pool.
+
+| Signal | Synchronous | Asynchronous |
+| --- | --- | --- |
+| Cost known before execution | Yes, from indexes and extent | No, depends on unread data |
+| Worst case | Bounded by the request timeout | Unbounded without a job budget |
+| Result size | Fits a response | May be an artifact in object storage |
+| Retry semantics | Client retries the whole request | Idempotency key resolves to one job |
+| Failure blast radius | One request | One worker, bounded by the queue |
+
+<svg viewBox="-11 -11.7 448.94 267.7" role="img" aria-labelledby="async-boundary-t async-boundary-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="async-boundary-t">What decides whether a request runs synchronously — predictability, not duration</title><desc id="async-boundary-d">Five signals distinguish work that belongs on the synchronous path from work that belongs on the async one. Synchronous work has a cost knowable from indexes and extent before execution, a worst case bounded by the request timeout, a result that fits a response, retry semantics where the client simply repeats the request, and a blast radius of one request. Asynchronous work has a cost that depends on data not yet read, an unbounded worst case, a result that may be an artifact in object storage, an idempotency key that resolves a retry to a single job, and a blast radius bounded by the queue rather than by the request.</desc><rect x="-11" y="-11.7" width="448.94" height="267.7" fill="var(--c-bg)"/><rect x="121.44" y="0" width="151.77" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-green)" stroke-width="1.7"/><text x="197.33" y="23" font-size="11.6" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Synchronous</text><rect x="273.22" y="0" width="151.77" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="349.1" y="23" font-size="11.6" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Asynchronous</text><text x="109.44" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Cost known up front</text><line x1="0" y1="85" x2="424.99" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="142.18" y="55" width="110.31" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="197.33" y="69.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">yes — from indexes</text><rect x="271.66" y="55" width="154.88" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.4"/><text x="349.1" y="69.5" font-size="9.8" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">no — depends on unread data</text><text x="109.44" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Worst case</text><line x1="0" y1="125" x2="424.99" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="197.33" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">bounded by timeout</text><rect x="273.9" y="95" width="150.41" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="349.1" y="109.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">unbounded without a budget</text><text x="109.44" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Result</text><line x1="0" y1="165" x2="424.99" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="197.33" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">fits a response</text><text x="349.1" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">artifact in object storage</text><text x="109.44" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Retry</text><line x1="0" y1="205" x2="424.99" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="197.33" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">client repeats request</text><text x="349.1" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">idempotency key → one job</text><text x="109.44" y="229.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Blast radius</text><line x1="0" y1="245" x2="424.99" y2="245" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="197.33" y="229.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">one request</text><text x="349.1" y="229.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">one worker, capped by queue</text></svg>
+
+
+Admission control is what makes the boundary hold at runtime rather than only in design. The gateway estimates cost from the request itself — the area of the requested extent, the number of layers joined, the requested resolution — and refuses to admit synchronously anything above a declared ceiling, returning instead a job handle. Consumers therefore never discover the boundary by timing out; they are told, at admission, which path their request took and what handle to poll.
+
+Two operational properties follow. First, **the job handle must be derived from the request, not generated**: a client that retries after a network failure must receive the same handle rather than starting a second identical job, which is what the idempotency key provides. Second, **jobs need budgets as well as timeouts**. A job that has consumed its CPU-seconds or its rows-scanned allowance should fail explicitly with a diagnostic, so a consumer learns their query is too broad rather than watching it run for hours. A timeout alone reports elapsed time and says nothing about why.
 
 ## Governance & Compliance Notes
 

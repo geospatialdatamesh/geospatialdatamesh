@@ -4,7 +4,7 @@ Exponential backoff buys a degrading geocoder time to recover, but if the provid
 
 *Figure — the breaker moves Closed → Open on consecutive failures, waits out the base ejection time, then probes Half-Open before it trusts the provider again.*
 
-<svg viewBox="0 0 760 300" role="img" aria-labelledby="cb-title cb-desc" xmlns="http://www.w3.org/2000/svg" style="max-width:760px;width:100%;height:auto;margin:1.5rem auto;display:block;font-family:var(--font-sans)">
+<svg viewBox="18 46 714 242" role="img" aria-labelledby="cb-title cb-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin:1.5rem auto;display:block;font-family:var(--font-sans)">
   <title id="cb-title">Circuit-breaker state machine for a geocoding upstream</title>
   <desc id="cb-desc">Three states. Closed passes traffic to the provider. On five consecutive 5xx errors inside the ten second interval the breaker ejects the endpoint and moves to Open, where all traffic goes to the fallback tier. After the base ejection time of thirty seconds it moves to Half-Open and admits a single probe request. A successful probe returns to Closed; a failed probe returns to Open with a longer ejection time.</desc>
   <defs>
@@ -12,6 +12,7 @@ Exponential backoff buys a degrading geocoder time to recover, but if the provid
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="18" y="46" width="714" height="242" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M182 96 H318" marker-end="url(#cb-arrow)"/>
     <path d="M470 120 Q540 160 470 200" marker-end="url(#cb-arrow)"/>
@@ -20,27 +21,27 @@ Exponential backoff buys a degrading geocoder time to recover, but if the provid
   <g text-anchor="middle" fill="currentColor">
     <!-- Closed -->
     <rect x="34" y="62" width="148" height="72" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.9"/>
-    <text x="108" y="90" font-size="13" font-weight="700" fill="#166534">Closed</text>
-    <text x="108" y="110" font-size="9.5" fill="var(--c-text-soft)">traffic to provider</text>
-    <text x="108" y="125" font-size="9.5" fill="var(--c-text-soft)">counting 5xx</text>
+    <text x="108" y="90" font-size="13" font-weight="700" fill="var(--c-green-text)" text-anchor="middle">Closed</text>
+    <text x="108" y="110" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">traffic to provider</text>
+    <text x="108" y="125" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">counting 5xx</text>
     <!-- Open -->
     <rect x="318" y="62" width="152" height="72" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.9"/>
-    <text x="394" y="90" font-size="13" font-weight="700">Open (ejected)</text>
-    <text x="394" y="110" font-size="9.5" fill="var(--c-text-soft)">all traffic to fallback</text>
-    <text x="394" y="125" font-size="9.5" fill="var(--c-text-soft)">wait baseEjectionTime</text>
+    <text x="394" y="90" font-size="13" font-weight="700" text-anchor="middle">Open (ejected)</text>
+    <text x="394" y="110" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">all traffic to fallback</text>
+    <text x="394" y="125" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">wait baseEjectionTime</text>
     <!-- Half-Open -->
     <rect x="318" y="200" width="152" height="72" rx="10" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.9"/>
-    <text x="394" y="228" font-size="13" font-weight="700" fill="var(--c-teal)">Half-Open</text>
-    <text x="394" y="248" font-size="9.5" fill="var(--c-text-soft)">admit one probe</text>
-    <text x="394" y="263" font-size="9.5" fill="var(--c-text-soft)">success or re-eject</text>
+    <text x="394" y="228" font-size="13" font-weight="700" fill="var(--c-teal)" text-anchor="middle">Half-Open</text>
+    <text x="394" y="248" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">admit one probe</text>
+    <text x="394" y="263" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">success or re-eject</text>
     <!-- edge labels -->
-    <text x="250" y="82" font-size="9.5" font-weight="600" fill="var(--c-text-soft)">5 consecutive 5xx</text>
-    <text x="556" y="164" font-size="9.5" font-weight="600" fill="var(--c-text-soft)">after 30s</text>
-    <text x="214" y="164" font-size="9.5" font-weight="600" fill="var(--c-text-soft)">probe ok</text>
+    <text x="250" y="82" font-size="9.5" font-weight="600" fill="var(--c-text-soft)" text-anchor="middle">5 consecutive 5xx</text>
+    <text x="556" y="164" font-size="9.5" font-weight="600" fill="var(--c-text-soft)" text-anchor="middle">after 30s</text>
+    <text x="214" y="164" font-size="9.5" font-weight="600" fill="var(--c-text-soft)" text-anchor="middle">probe ok</text>
     <!-- self loop note on half-open -->
     <rect x="520" y="214" width="196" height="44" rx="8" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.3"/>
-    <text x="618" y="233" font-size="9.5" font-weight="600">probe fails</text>
-    <text x="618" y="248" font-size="9" fill="var(--c-text-soft)">back to Open, longer eject</text>
+    <text x="618" y="233" font-size="9.5" font-weight="600" text-anchor="middle">probe fails</text>
+    <text x="618" y="248" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">back to Open, longer eject</text>
     <path d="M470 236 H520" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#cb-arrow)"/>
   </g>
 </svg>
@@ -65,6 +66,9 @@ The breaker has two independent controls that must both be set: outlier detectio
 ### 1. Set outlier detection on the primary geocoder
 
 `consecutive5xxErrors` is the trip threshold; `interval` is how often Envoy scans; `baseEjectionTime` is the minimum time out of rotation, multiplied on each re-ejection; `maxEjectionPercent` caps how much of the pool can be ejected at once so you never eject your way into zero capacity.
+
+<svg viewBox="-11.7 -11.7 636.97 169.28" role="img" aria-labelledby="cb-states-t cb-states-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="cb-states-t">The three breaker states, and the single probe that decides recovery</title><desc id="cb-states-d">A breaker begins Closed, passing all traffic. Consecutive server errors above the configured threshold trip it to Open, where every request fails fast without consuming a connection or a timeout. After the ejection interval it moves to Half-Open and admits exactly one probe request. A successful probe returns it to Closed; a failed probe returns it to Open for another interval. Admitting one probe rather than a percentage of traffic is what stops a still-failing provider from being handed a burst the moment its interval elapses.</desc><defs><marker id="cb-states-a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-danger)"/></marker><marker id="cb-states-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker><marker id="cb-states-a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-green)"/></marker></defs><rect x="-11.7" y="-11.7" width="636.97" height="169.28" fill="var(--c-bg)"/><rect x="0" y="0" width="104" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="52" y="25" font-size="12" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Closed</text><text x="52" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">all traffic passes</text><rect x="256.43" y="0" width="115.25" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.7"/><text x="314.06" y="25" font-size="12" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Open</text><text x="314.06" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">fail fast, no connection</text><rect x="509.57" y="0" width="104" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="561.57" y="25" font-size="12" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Half-Open</text><text x="561.57" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">exactly one probe</text><line x1="108" y1="28" x2="252.43" y2="28" stroke="var(--c-danger)" stroke-width="1.8" fill="none" marker-end="url(#cb-states-a-bad)"/><text x="180.22" y="19" font-size="9.4" fill="var(--c-danger)" text-anchor="middle" font-weight="700">consecutive 5xx ≥ threshold</text><line x1="375.68" y1="28" x2="505.57" y2="28" stroke="var(--c-amber)" stroke-width="1.8" fill="none" marker-end="url(#cb-states-a-warn)"/><text x="440.62" y="19" font-size="9.4" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">ejection interval elapsed</text><path d="M561.57 56 L561.57 106 L52 106 L52 61" fill="none" stroke="var(--c-green)" stroke-width="1.5" marker-end="url(#cb-states-a-ok)" stroke-linejoin="round"/><text x="306.78" y="119" font-size="9.2" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">probe succeeded — closed, full traffic resumes</text><path d="M561.57 56 L561.57 132 L314.06 132 L314.06 61" fill="none" stroke="var(--c-danger)" stroke-width="1.5" marker-end="url(#cb-states-a-bad)" stroke-linejoin="round"/><text x="437.81" y="145" font-size="9.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">probe failed — reopened for another interval</text></svg>
+
 
 ```yaml
 apiVersion: networking.istio.io/v1beta1
@@ -94,6 +98,9 @@ istioctl proxy-config cluster <gateway-pod> -n geospatial-mesh \
 ### 2. Cap the connection pool to bound the blast radius
 
 Outlier detection handles endpoints returning errors; connection-pool ceilings handle an endpoint that is merely slow. `http2MaxRequests` and `http1MaxPendingRequests` cap in-flight and queued work so a stalled provider sheds load with `503` instead of absorbing the whole timeout budget.
+
+<svg viewBox="-8 -32.54 667.04 186.14" role="img" aria-labelledby="cb-cost-t cb-cost-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="cb-cost-t">What an open breaker saves per failed request</title><desc id="cb-cost-d">Cost per request against a failing provider, in milliseconds, across four postures, with the 100 millisecond fail-fast reference drawn as a dashed line. With no breaker, each request consumes the full 2000 millisecond timeout and holds a connection for its duration. A breaker with too high a threshold still admits many such requests. A correctly tuned breaker fails fast in about 2 milliseconds. The saving is not merely latency: each avoided timeout is a connection slot returned to the pool, which is what stops one failing provider from exhausting the capacity every other provider shares.</desc><rect x="-8" y="-32.54" width="667.04" height="186.14" fill="var(--c-bg)"/><text x="89.42" y="14.5" font-size="10.4" fill="currentColor" text-anchor="end">no breaker</text><rect x="101.42" y="0" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="101.42" y="0" width="333.33" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="511.42" y="14.5" font-size="10" fill="var(--c-danger)" font-weight="700">2000 ms</text><text x="565.87" y="14.5" font-size="9" fill="var(--c-text-soft)">holds a connection</text><text x="89.42" y="52.5" font-size="10.4" fill="currentColor" text-anchor="end">threshold too high</text><rect x="101.42" y="38" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="101.42" y="38" width="233.33" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="511.42" y="52.5" font-size="10" fill="var(--c-danger)" font-weight="700">1400 ms</text><text x="89.42" y="90.5" font-size="10.4" fill="currentColor" text-anchor="end">tuned, closed</text><rect x="101.42" y="76" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="101.42" y="76" width="30" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="511.42" y="90.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">180 ms</text><text x="565.87" y="90.5" font-size="9" fill="var(--c-text-soft)">healthy path</text><text x="89.42" y="128.5" font-size="10.4" fill="currentColor" text-anchor="end">tuned, open</text><rect x="101.42" y="114" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="101.42" y="114" width="3" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="511.42" y="128.5" font-size="10" fill="var(--c-green-text)" font-weight="700">2 ms</text><text x="565.87" y="128.5" font-size="9" fill="var(--c-text-soft)">connection returned</text><line x1="118.09" y1="-10" x2="118.09" y2="142" stroke="var(--c-danger)" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><text x="118.09" y="-15" font-size="9.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">fail-fast target</text></svg>
+
 
 ```yaml
     connectionPool:

@@ -18,9 +18,6 @@ function copy(from, to) {
 
 fs.mkdirSync(vendor, { recursive: true });
 
-// Mermaid (UMD global) — client-side diagram rendering.
-copy("mermaid/dist/mermaid.min.js", "mermaid/mermaid.min.js");
-
 // KaTeX — CSS + fonts + JS + auto-render extension.
 copy("katex/dist/katex.min.css", "katex/katex.min.css");
 copy("katex/dist/katex.min.js", "katex/katex.min.js");

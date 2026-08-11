@@ -14,6 +14,7 @@ Enterprise geospatial platforms built on domain-driven ownership cannot rely on 
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="880" height="350" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <line x1="148" y1="96" x2="172" y2="96" marker-end="url(#sc-arrow)"/>
     <line x1="356" y1="96" x2="400" y2="96" marker-end="url(#sc-arrow)"/>
@@ -25,34 +26,34 @@ Enterprise geospatial platforms built on domain-driven ownership cannot rely on 
   <g text-anchor="middle" fill="currentColor">
     <!-- Producer -->
     <rect x="20" y="60" width="128" height="72" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="84" y="92" font-size="13.5" font-weight="600">Producer</text>
-    <text x="84" y="110" font-size="13.5" font-weight="600">domain</text>
+    <text x="84" y="92" font-size="13.5" font-weight="600" text-anchor="middle">Producer</text>
+    <text x="84" y="110" font-size="13.5" font-weight="600" text-anchor="middle">domain</text>
     <!-- Schema registry -->
     <rect x="172" y="52" width="184" height="88" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="264" y="86" font-size="13.5" font-weight="700">Schema registry</text>
-    <text x="264" y="105" font-size="10.5" fill="var(--c-text-soft)">versioned JSON Schema</text>
-    <text x="264" y="121" font-size="10.5" fill="var(--c-text-soft)">&amp; Protobuf defs</text>
+    <text x="264" y="86" font-size="13.5" font-weight="700" text-anchor="middle">Schema registry</text>
+    <text x="264" y="105" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">versioned JSON Schema</text>
+    <text x="264" y="121" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">&amp; Protobuf defs</text>
     <!-- CI/CD gate -->
     <polygon points="456,50 512,96 456,142 400,96" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="2"/>
-    <text x="456" y="92" font-size="11.5" font-weight="700">CI/CD</text>
-    <text x="456" y="108" font-size="10.5" fill="var(--c-text-soft)">contract check</text>
+    <text x="456" y="92" font-size="11.5" font-weight="700" text-anchor="middle">CI/CD</text>
+    <text x="456" y="108" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">contract check</text>
     <!-- Runtime gate -->
     <polygon points="642,50 698,96 642,142 586,96" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="2"/>
-    <text x="642" y="92" font-size="11.5" font-weight="700">Runtime</text>
-    <text x="642" y="108" font-size="10.5" fill="var(--c-text-soft)">ingestion check</text>
+    <text x="642" y="92" font-size="11.5" font-weight="700" text-anchor="middle">Runtime</text>
+    <text x="642" y="108" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">ingestion check</text>
     <!-- Consumer -->
     <rect x="736" y="60" width="124" height="72" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="798" y="92" font-size="13.5" font-weight="600">Consumer</text>
-    <text x="798" y="110" font-size="13.5" font-weight="600">domain</text>
+    <text x="798" y="92" font-size="13.5" font-weight="600" text-anchor="middle">Consumer</text>
+    <text x="798" y="110" font-size="13.5" font-weight="600" text-anchor="middle">domain</text>
     <!-- Reject -->
     <rect x="469" y="246" width="160" height="62" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="549" y="272" font-size="13" font-weight="700" fill="#c2410c">Reject</text>
-    <text x="549" y="291" font-size="11" fill="var(--c-text-soft)">422 contract violation</text>
+    <text x="549" y="272" font-size="13" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">Reject</text>
+    <text x="549" y="291" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">422 contract violation</text>
     <!-- Edge labels -->
-    <text x="549" y="86" font-size="11" font-weight="600" fill="var(--c-green-600)">pass</text>
-    <text x="717" y="86" font-size="11" font-weight="600" fill="var(--c-green-600)">valid</text>
-    <text x="446" y="198" font-size="11" font-weight="600" text-anchor="end" fill="#c2410c">fail</text>
-    <text x="652" y="198" font-size="11" font-weight="600" text-anchor="start" fill="#c2410c">invalid</text>
+    <text x="549" y="86" font-size="11" font-weight="600" fill="var(--c-green-600)" text-anchor="middle">pass</text>
+    <text x="717" y="86" font-size="11" font-weight="600" fill="var(--c-green-600)" text-anchor="middle">valid</text>
+    <text x="446" y="198" font-size="11" font-weight="600" text-anchor="end" fill="var(--c-amber-text)">fail</text>
+    <text x="652" y="198" font-size="11" font-weight="600" text-anchor="start" fill="var(--c-amber-text)">invalid</text>
   </g>
 </svg>
 
@@ -89,6 +90,9 @@ Contracts must align with established open standards rather than per-domain dial
 Validation runs in two places. In CI/CD it executes synchronously when a producer publishes, blocking a merge on any contract violation. At runtime it executes during ingestion, rejecting payloads that violate declared property types, omit mandatory spatial fields, or exceed bounding-box limits. Heavy spatial operations — topology validation, spatial joins, tile generation — exceed synchronous request timeouts, so contract-validated payloads are routed into dedicated async queues that isolate compute-intensive work from the ingestion control plane. Each job carries a contract fingerprint that the worker uses to select the correct pipeline; the queue topology and worker scaling behind these jobs belong to [Async Execution for Heavy Spatial Queries](https://www.geospatialdatamesh.org/federated-ownership-routing-architecture/async-execution-for-heavy-spatial-queries/).
 
 Idempotency is mandatory and zero-trust is assumed. Every spatial job is keyed on a deterministic hash combining the payload SHA-256, the contract version, and the target CRS, so retry storms cannot duplicate tile generation or corrupt a spatial index. The worker below enforces exactly-once semantics with a Redis `SET NX` guard before it validates and processes.
+
+<svg viewBox="-11.7 -12 835.86 224.9" role="img" aria-labelledby="sc-gate-t sc-gate-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="sc-gate-t">The ingress contract gate, and the four ways a payload is turned away</title><desc id="sc-gate-d">A payload reaching the ingress is checked for a declared CRS matching the product contract, a geometry type the product publishes, the required attributes present and correctly typed, and coordinate precision within the declared bound. A payload passing all four is admitted to the domain. Each check drops onto a rail terminating in a 422 that names the violated clause — so a producer whose export tool has changed learns which clause broke rather than receiving a generic rejection.</desc><defs><marker id="sc-gate-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="sc-gate-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-12" width="835.86" height="224.9" fill="var(--c-bg)"/><rect x="0" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="58" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">CRS declared</text><text x="58" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">matches contract</text><rect x="176.56" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="234.56" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Geometry type</text><text x="234.56" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">published by product</text><rect x="347.73" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="405.73" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Attributes</text><text x="405.73" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">present and typed</text><rect x="522.2" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="580.2" y="31" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Precision</text><text x="580.2" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">within declared bound</text><rect x="696.16" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/><text x="754.16" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Admitted</text><text x="754.16" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">to the domain</text><line x1="120" y1="33" x2="172.56" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sc-gate-a-muted)"/><text x="146.28" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">matches</text><line x1="296.56" y1="33" x2="343.73" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sc-gate-a-muted)"/><text x="320.15" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">allowed</text><line x1="467.73" y1="33" x2="518.2" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sc-gate-a-muted)"/><text x="492.97" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">conform</text><line x1="642.2" y1="33" x2="692.16" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sc-gate-a-muted)"/><text x="667.18" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">in range</text><line x1="58" y1="66" x2="58" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="64" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">crs mismatch</text><line x1="234.56" y1="66" x2="234.56" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="240.56" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">unexpected type</text><line x1="405.73" y1="66" x2="405.73" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="411.73" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">missing field</text><line x1="580.2" y1="66" x2="580.2" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="586.2" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">over-precise</text><line x1="58" y1="168" x2="656.16" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#sc-gate-a-warn)"/><rect x="662.16" y="135" width="150" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.9"/><text x="737.16" y="164" font-size="12.5" fill="var(--c-danger)" text-anchor="middle" font-weight="700">422, clause named</text><text x="737.16" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">producer learns what broke</text></svg>
+
 
 ```python
 # Idempotent async contract worker. Zero-trust: the schema is fetched from the signed
@@ -188,6 +192,27 @@ Contract enforcement must add thin, predictable overhead; the heavy spatial work
 | Fallback activation latency | `< 100ms` | `> 500ms` | Pre-warm cached tile versions; check default-geometry store |
 
 Async execution boundaries are protected by circuit breakers that halt processing when the validation error rate exceeds the `0.5%` budget, so a flood of malformed geometries cannot exhaust the worker pool. Holding these baselines depends on event-driven cache invalidation — a contract version bump or a registry update, not a fixed expiry, is what evicts a stale schema.
+
+## Where the Contract Is Checked, and What Each Position Can See
+
+A schema contract is only as good as the place it is enforced, and the same contract enforced at three different points catches three different things at three different costs. Estates that pick one position and defend it are usually disappointed; the ones that hold are explicit about which check runs where and why.
+
+**In CI, before anything is published**, the check sees the full artifact and unlimited time. This is the only position that can afford exhaustive geometry validation — every feature checked for validity, ring orientation, coordinate range, and attribute conformance. It is also the only position that can reject a bad artifact before any consumer sees it. What it cannot see is a request: it knows nothing about who will ask for what, and it cannot catch a producer publishing correctly and a consumer asking wrongly.
+
+**At the ingress, per request**, the check sees the request and a few milliseconds. It validates the shape of what is being asked and what is being written — declared CRS, geometry type, attribute presence, coordinate precision — and rejects malformed input before it reaches a domain. What it cannot afford is per-feature geometry validation on a large payload, and what it cannot see is whether the stored artifact is internally consistent.
+
+**In batch, over what is already stored**, the check sees everything and answers a question the other two cannot: has the stored data drifted from the contract it was published under? Contracts change, repairs are applied by hand, migrations leave residue. A periodic conformance sweep is the only thing that detects an artifact that was valid when published and is not now.
+
+| Position | Sees | Affords | Catches | Blind to |
+| --- | --- | --- | --- | --- |
+| CI, pre-publish | Whole artifact | Exhaustive per-feature checks | Invalid geometry, schema drift at source | Anything about requests |
+| Ingress, per request | One request | Shape checks in milliseconds | Malformed input, wrong CRS, bad writes | Stored-artifact consistency |
+| Batch, over storage | Everything stored | Long-running sweeps | Drift since publication | Anything in flight |
+
+<svg viewBox="-11.7 -11.7 543.69 221.4" role="img" aria-labelledby="sc-positions-t sc-positions-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="sc-positions-t">Three enforcement positions, each seeing something the others cannot</title><desc id="sc-positions-d">Three layers, each annotated with what it is blind to. CI before publish sees the whole artifact and can afford exhaustive per-feature geometry checks, but knows nothing about requests. Ingress per request sees one request and a few milliseconds, catching malformed input and wrong CRS, but cannot see whether the stored artifact is internally consistent. Batch over storage sees everything already stored and detects drift since publication, but nothing in flight. Assigning each rule to exactly one position is what avoids the two failures: a rule enforced nowhere because each layer assumed another owned it, and a rule enforced everywhere at triple cost.</desc><rect x="-11.7" y="-11.7" width="543.69" height="221.4" fill="var(--c-bg)"/><rect x="0" y="0" width="400" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="16" y="26" font-size="12.8" fill="var(--c-violet-soft)" font-weight="700">Batch, over storage</text><text x="16" y="43" font-size="9.2" fill="var(--c-text-soft)">drift since publication</text><line x1="408" y1="29" x2="426" y2="29" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="432" y="32.5" font-size="9.6" fill="var(--c-text-soft)">blind to in-flight</text><rect x="0" y="70" width="400" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="16" y="96" font-size="12.8" fill="var(--c-teal-text)" font-weight="700">Ingress, per request</text><text x="16" y="113" font-size="9.2" fill="var(--c-text-soft)">CRS, geometry type, precision</text><line x1="408" y1="99" x2="426" y2="99" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="432" y="102.5" font-size="9.6" fill="var(--c-text-soft)">blind to stored state</text><rect x="0" y="140" width="400" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="16" y="166" font-size="12.8" fill="var(--c-green-text)" font-weight="700">CI, pre-publish</text><text x="16" y="183" font-size="9.2" fill="var(--c-text-soft)">exhaustive per-feature checks</text><line x1="408" y1="169" x2="426" y2="169" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="432" y="172.5" font-size="9.6" fill="var(--c-text-soft)">blind to requests</text></svg>
+
+
+The practical rule is that **a check belongs at the earliest position that can see what it needs**. Validating geometry at ingress on every request is expensive and redundant if CI already rejected invalid artifacts; validating CRS only in CI is useless against a consumer requesting a projection the product does not publish. Assigning each rule to exactly one position — and recording which — is what stops the two common failures: a rule enforced nowhere because each layer assumed another owned it, and a rule enforced everywhere at triple cost.
 
 ## Governance & Compliance Notes
 

@@ -12,6 +12,7 @@ Spatial domain boundary design is the foundational discipline that decides where
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="860" height="380" fill="var(--c-bg)"/>
   <!-- domain perimeters -->
   <g fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4">
     <rect x="40" y="64" width="320" height="150" rx="14"/>
@@ -24,20 +25,20 @@ Spatial domain boundary design is the foundational discipline that decides where
   <!-- domain A nodes -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="64" y="114" width="120" height="58" rx="9" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="124" y="139" font-size="11.5" font-weight="700">Storage &amp;</text>
-    <text x="124" y="155" font-size="11.5" font-weight="700">compute</text>
+    <text x="124" y="139" font-size="11.5" font-weight="700" text-anchor="middle">Storage &amp;</text>
+    <text x="124" y="155" font-size="11.5" font-weight="700" text-anchor="middle">compute</text>
     <rect x="216" y="114" width="120" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="2"/>
-    <text x="276" y="139" font-size="11.5" font-weight="700">Public API</text>
-    <text x="276" y="155" font-size="10.5" fill="var(--c-text-soft)">+ events</text>
+    <text x="276" y="139" font-size="11.5" font-weight="700" text-anchor="middle">Public API</text>
+    <text x="276" y="155" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">+ events</text>
   </g>
   <!-- domain B nodes -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="516" y="114" width="120" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="2"/>
-    <text x="576" y="139" font-size="11.5" font-weight="700">Public API</text>
-    <text x="576" y="155" font-size="10.5" fill="var(--c-text-soft)">+ events</text>
+    <text x="576" y="139" font-size="11.5" font-weight="700" text-anchor="middle">Public API</text>
+    <text x="576" y="155" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">+ events</text>
     <rect x="668" y="114" width="120" height="58" rx="9" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="728" y="139" font-size="11.5" font-weight="700">Storage &amp;</text>
-    <text x="728" y="155" font-size="11.5" font-weight="700">compute</text>
+    <text x="728" y="139" font-size="11.5" font-weight="700" text-anchor="middle">Storage &amp;</text>
+    <text x="728" y="155" font-size="11.5" font-weight="700" text-anchor="middle">compute</text>
   </g>
   <!-- intra-domain flows -->
   <g fill="none" stroke="currentColor" stroke-width="1.7">
@@ -54,7 +55,7 @@ Spatial domain boundary design is the foundational discipline that decides where
     <line x1="414" y1="291" x2="432" y2="309"/>
     <line x1="432" y1="291" x2="414" y2="309"/>
   </g>
-  <text x="423" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">blocked: no shared storage or direct table joins</text>
+  <text x="423" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="var(--c-amber-text)">blocked: no shared storage or direct table joins</text>
 </svg>
 
 ## Architectural Boundaries & Design Rationale
@@ -140,6 +141,9 @@ violation contains {"msg": msg} if {
 }
 ```
 
+<svg viewBox="-11.7 -12 666.28 224.9" role="img" aria-labelledby="sdb-admission-t sdb-admission-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="sdb-admission-t">The three assertions the ingress makes before a geometry reaches domain storage</title><desc id="sdb-admission-d">An incoming geometry payload is checked against three assertions in order: its SRID equals the domain declared CRS, its extent is contained within the domain perimeter under ST_Within, and its ownership tag matches the owning team. A payload passing all three is written to the GiST-indexed domain store. Each assertion drops onto a shared rejection rail labelled crs mismatch, extent overflow and tag denied, terminating in a diagnostic rejection before the geometry reaches storage — so a boundary violation is a request-time error rather than a data-quality problem discovered later.</desc><defs><marker id="sdb-admission-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="sdb-admission-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-12" width="666.28" height="224.9" fill="var(--c-bg)"/><rect x="0" y="0" width="119.48" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="59.74" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">SRID assertion</text><text x="59.74" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">equals declared CRS</text><rect x="180.04" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="238.04" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Containment</text><text x="238.04" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">ST_Within(perimeter)</text><rect x="362.18" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="420.18" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Ownership tag</text><text x="420.18" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">team match</text><rect x="526.58" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/><text x="584.58" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Domain store</text><text x="584.58" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">GiST-indexed write</text><line x1="123.48" y1="33" x2="176.04" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sdb-admission-a-muted)"/><text x="149.76" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">matches</text><line x1="300.04" y1="33" x2="358.18" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sdb-admission-a-muted)"/><text x="329.11" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">contained</text><line x1="482.18" y1="33" x2="522.58" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sdb-admission-a-muted)"/><text x="502.38" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">owned</text><line x1="59.74" y1="66" x2="59.74" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="65.74" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">crs_mismatch</text><line x1="238.04" y1="66" x2="238.04" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="244.04" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">extent_overflow</text><line x1="420.18" y1="66" x2="420.18" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="426.18" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">tag_denied</text><line x1="59.74" y1="168" x2="486.58" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#sdb-admission-a-warn)"/><rect x="492.58" y="135" width="150" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.9"/><text x="567.58" y="164" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Rejected at ingress</text><text x="567.58" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">never reaches storage</text></svg>
+
+
 Run the policy as an admission step before any merge — `opa eval -i config.json -d boundary.rego "data.spatial.domain_boundary.allow"` in CI, or the OPA HTTP API at runtime — and deploy it through a GitOps controller so that policy drift is corrected automatically on every reconcile. Because the same manifest backs the network and IAM layers, the perimeter is enforced three times independently and no single bypass can leak a product across a boundary.
 
 The database layer carries its own copy of the perimeter through Row-Level Security bound to `domain_id`, so isolation holds even if an application bug forgets to filter:
@@ -220,6 +224,24 @@ Boundary guarantees are first-class product SLAs, not best-effort metrics. The f
 | Boundary registration latency (p95) | < 400 ms | > 800 ms for 5 min | Scale admission workers; inspect policy hot path |
 | Idempotency convergence | 100% | any forked `domain_id` perimeter | Enforce `boundary_version` bump; dedupe manifests |
 | CRS validation failures | 0 off-allowlist writes | any successful off-allowlist write | Block at admission; re-assert `crs_allowlist` |
+
+## Boundaries That Cut Through a Geometry
+
+Most boundary discussion assumes features sit cleanly inside one domain. The interesting cases are the ones that do not: a river forming an administrative border, a pipeline crossing three jurisdictions, a building footprint straddling two municipal domains. How a design handles these decides whether the boundary holds under real data.
+
+There are three workable patterns and one that always fails. The failing one is **duplication** — each domain stores its own copy of the shared feature — because the copies diverge within one update cycle and there is no mechanism to detect it. The three that work are: **single custodian**, where one domain owns the whole feature and the others consume it through a contract; **clipped ownership**, where the feature is split at the boundary and each domain owns its portion with a shared identifier linking them; and **a dedicated shared domain**, where cross-cutting reference geometry becomes its own product with its own owner.
+
+| Pattern | Best when | Cost | Failure mode |
+| --- | --- | --- | --- |
+| Single custodian | One domain has clear authority | Consumers depend on another domain's cadence | Custodian's priorities do not match consumers' |
+| Clipped ownership | Attributes genuinely differ by side | Reassembly needs a join; edges must match exactly | Slivers and gaps at the seam |
+| Shared reference domain | Many domains need the same geometry | A domain that produces no capability of its own | Becomes a dumping ground for anything shared |
+| Duplication | Never | Appears free | Silent divergence; no one detects it |
+
+<svg viewBox="-11 -11.7 613.02 227.7" role="img" aria-labelledby="sdb-straddle-t sdb-straddle-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="sdb-straddle-t">Four ways to own a geometry that crosses a domain boundary, and how three of them fail</title><desc id="sdb-straddle-d">Four ownership patterns for cross-boundary features compared on when each fits, what it costs, and how it fails. Single custodian fits where one domain has clear authority but ties consumers to another domain cadence. Clipped ownership fits where attributes genuinely differ by side, at the cost of a join on reassembly and edges that must match exactly. A shared reference domain fits where many domains need the same geometry, at the cost of a domain producing no capability of its own. Duplication fits nowhere: it appears free and diverges within an update cycle with nothing to detect it.</desc><rect x="-11" y="-11.7" width="613.02" height="227.7" fill="var(--c-bg)"/><rect x="150" y="0" width="146.77" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="223.38" y="23" font-size="11.6" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Fits when</text><rect x="296.77" y="0" width="146.77" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="370.16" y="23" font-size="11.6" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Costs</text><rect x="443.54" y="0" width="146.77" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-danger)" stroke-width="1.7"/><text x="516.93" y="23" font-size="11.6" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Fails by</text><text x="138" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Single custodian</text><line x1="0" y1="85" x2="590.32" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="223.38" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">one domain has authority</text><text x="370.16" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">another domain's cadence</text><text x="516.93" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">priorities diverge</text><text x="138" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Clipped ownership</text><line x1="0" y1="125" x2="590.32" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="223.38" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">attributes differ by side</text><text x="370.16" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">join on reassembly</text><text x="516.93" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">slivers at the seam</text><text x="138" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Shared reference domain</text><line x1="0" y1="165" x2="590.32" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="223.38" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">many domains need it</text><text x="370.16" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">a domain with no capability</text><text x="516.93" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">becomes a dumping ground</text><text x="138" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Duplication</text><line x1="0" y1="205" x2="590.32" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="200.69" y="175" width="45.39" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="223.38" y="189.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">never</text><text x="370.16" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">appears free</text><rect x="465.72" y="175" width="102.42" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="516.93" y="189.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">silent divergence</text></svg>
+
+
+Clipped ownership carries the subtlest requirement: the clip must be computed once, from one authoritative boundary, at a pinned precision, and both sides must use that same result. Two domains independently clipping against their own copy of the boundary will produce edges that differ in the last decimal place, which yields slivers and gaps on reassembly — the kind of defect that passes every validity check and shows up as a rendering artefact or a failed spatial join months later. Compute the clip in the shared reference domain, publish both halves, and let each owning domain consume its own.
 
 ## Governance & Compliance Notes
 

@@ -32,52 +32,53 @@ In legacy monolithic systems, raster data is ingested into shared buckets with i
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
     <marker id="ingest-arrow-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#b91c1c"/>
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-danger)"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="760" height="430" fill="var(--c-bg)"/>
   <!-- connectors -->
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M180 215 H215" marker-end="url(#ingest-arrow)"/>
     <path d="M495 175 H560" marker-end="url(#ingest-arrow)"/>
   </g>
   <!-- quarantine branch on validation failure -->
-  <path d="M495 300 H525 V340 H560" fill="none" stroke="#b91c1c" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#ingest-arrow-q)"/>
+  <path d="M495 300 H525 V340 H560" fill="none" stroke="var(--c-danger)" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#ingest-arrow-q)"/>
   <g text-anchor="middle" fill="currentColor">
     <!-- staging -->
     <rect x="20" y="170" width="160" height="90" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="100" y="198" font-size="13" font-weight="600">Staging bucket</text>
-    <text x="100" y="219" font-size="11" fill="var(--c-text-soft)">tile_123_clipped.tif</text>
-    <text x="100" y="237" font-size="11" fill="var(--c-text-soft)">EPSG:4326 COG</text>
+    <text x="100" y="198" font-size="13" font-weight="600" text-anchor="middle">Staging bucket</text>
+    <text x="100" y="219" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">tile_123_clipped.tif</text>
+    <text x="100" y="237" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">EPSG:4326 COG</text>
     <!-- validation container -->
     <rect x="215" y="60" width="280" height="300" rx="12" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.8"/>
-    <text x="355" y="86" font-size="14" font-weight="700">Validation stage</text>
-    <text x="355" y="104" font-size="11" fill="var(--c-text-soft)">sequential admission gates</text>
+    <text x="355" y="86" font-size="14" font-weight="700" text-anchor="middle">Validation stage</text>
+    <text x="355" y="104" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">sequential admission gates</text>
     <!-- gate 1 -->
     <rect x="235" y="118" width="240" height="58" rx="9" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.6"/>
-    <text x="355" y="141" font-size="12.5" font-weight="600">1 · STAC schema check</text>
-    <text x="355" y="159" font-size="11" fill="var(--c-text-soft)">pystac validate_dict</text>
+    <text x="355" y="141" font-size="12.5" font-weight="600" text-anchor="middle">1 · STAC schema check</text>
+    <text x="355" y="159" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">pystac validate_dict</text>
     <!-- gate 2 -->
     <rect x="235" y="186" width="240" height="58" rx="9" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.6"/>
-    <text x="355" y="209" font-size="12.5" font-weight="600">2 · Checksum match</text>
-    <text x="355" y="227" font-size="11" fill="var(--c-text-soft)">sha256 source = staged COG</text>
+    <text x="355" y="209" font-size="12.5" font-weight="600" text-anchor="middle">2 · Checksum match</text>
+    <text x="355" y="227" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">sha256 source = staged COG</text>
     <!-- gate 3 -->
     <rect x="235" y="254" width="240" height="58" rx="9" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.6"/>
-    <text x="355" y="277" font-size="12.5" font-weight="600">3 · Boundary intersection</text>
-    <text x="355" y="295" font-size="11" fill="var(--c-text-soft)">within boundary_wkt</text>
+    <text x="355" y="277" font-size="12.5" font-weight="600" text-anchor="middle">3 · Boundary intersection</text>
+    <text x="355" y="295" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">within boundary_wkt</text>
     <!-- pass label -->
-    <text x="528" y="166" font-size="11" font-weight="600" fill="var(--c-green-600)">pass</text>
+    <text x="528" y="166" font-size="11" font-weight="600" fill="var(--c-green-600)" text-anchor="middle">pass</text>
     <!-- fail label -->
-    <text x="540" y="332" font-size="11" font-weight="600" fill="#b91c1c">fail</text>
+    <text x="540" y="332" font-size="11" font-weight="600" fill="var(--c-danger)" text-anchor="middle">fail</text>
     <!-- production -->
     <rect x="560" y="135" width="180" height="80" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.8"/>
-    <text x="650" y="162" font-size="12.5" font-weight="600">Production catalog</text>
-    <text x="650" y="182" font-size="10.5" fill="var(--c-text-soft)">sentinel2-msi-l2a</text>
-    <text x="650" y="199" font-size="10.5" fill="var(--c-text-soft)">v2.1.0 · res:10m</text>
+    <text x="650" y="162" font-size="12.5" font-weight="600" text-anchor="middle">Production catalog</text>
+    <text x="650" y="182" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">sentinel2-msi-l2a</text>
+    <text x="650" y="199" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">v2.1.0 · res:10m</text>
     <!-- quarantine -->
-    <rect x="560" y="305" width="180" height="80" rx="10" fill="var(--c-surface-2)" stroke="#b91c1c" stroke-width="1.7"/>
-    <text x="650" y="332" font-size="12.5" font-weight="600">Quarantine bucket</text>
-    <text x="650" y="352" font-size="10.5" fill="var(--c-text-soft)">re-clip · re-ingest</text>
-    <text x="650" y="369" font-size="10.5" fill="var(--c-text-soft)">geo-mesh-quarantine</text>
+    <rect x="560" y="305" width="180" height="80" rx="10" fill="var(--c-surface-2)" stroke="var(--c-danger)" stroke-width="1.7"/>
+    <text x="650" y="332" font-size="12.5" font-weight="600" text-anchor="middle">Quarantine bucket</text>
+    <text x="650" y="352" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">re-clip · re-ingest</text>
+    <text x="650" y="369" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">geo-mesh-quarantine</text>
   </g>
 </svg>
 
@@ -86,6 +87,9 @@ In legacy monolithic systems, raster data is ingested into shared buckets with i
 ### 1. Declare the product configuration
 
 The tactical objective is a declarative configuration that binds Sentinel-2 L2A tiles to a specific spatial domain while publishing them as versioned data products. Couple `rio-tiler` tiling parameters with `pystac` validation hooks:
+
+<svg viewBox="-11 -11.7 438.65 227.7" role="img" aria-labelledby="sat-version-t sat-version-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="sat-version-t">What each part of the compound version identifier pins, and what changes without it</title><desc id="sat-version-d">Four components of a version identifier such as v2.1.0 dash crs colon EPSG 4326 dash res colon 10m. The semantic version pins the contract shape. The CRS component pins what the coordinates mean. The resolution component pins fitness for a consumer use. The materialization timestamp, held on the artifact rather than the identifier, pins which inputs produced it. The final column names what a consumer loses when a component is omitted: a silent schema change, a silent reprojection, a silent resample, and an unreproducible artifact.</desc><rect x="-11" y="-11.7" width="438.65" height="227.7" fill="var(--c-bg)"/><rect x="136.11" y="0" width="139.33" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="205.77" y="23" font-size="11.6" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Pins</text><rect x="275.43" y="0" width="139.33" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-danger)" stroke-width="1.7"/><text x="345.1" y="23" font-size="11.6" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Omitted, allows</text><text x="124.11" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">v2.1.0</text><line x1="0" y1="85" x2="414.76" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="205.77" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">the contract shape</text><text x="345.1" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">a silent schema change</text><text x="124.11" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">-crs:EPSG:4326</text><line x1="0" y1="125" x2="414.76" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="205.77" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">what coordinates mean</text><text x="345.1" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">a silent reprojection</text><text x="124.11" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">-res:10m</text><line x1="0" y1="165" x2="414.76" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="205.77" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">fitness for use</text><text x="345.1" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">a silent resample</text><text x="124.11" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">materialization stamp</text><line x1="0" y1="205" x2="414.76" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="205.77" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">which inputs produced it</text><rect x="273.94" y="175" width="142.31" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="345.1" y="189.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">an unreproducible artifact</text></svg>
+
 
 ```yaml
 # product-config.yaml
@@ -197,6 +201,9 @@ Run with `dry_run=True` first to trigger schema validation and spatial-envelope 
 
 [Spatial Product Lifecycle Management](https://www.geospatialdatamesh.org/geospatial-data-mesh-fundamentals/spatial-product-lifecycle-management/) dictates that assets transition through `staging` → `validation` → `production`. Promotion to production requires all of the following:
 
+<svg viewBox="-11.7 -12 698.94 224.9" role="img" aria-labelledby="sat-promote-t sat-promote-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="sat-promote-t">The gates a scene passes before it is advertised as a production product</title><desc id="sat-promote-d">An ingested scene is clipped and reprojected, then checked against the declared cloud-cover ceiling, then validated as a STAC item in a dry run, then promoted through the lifecycle states. Only a scene passing all four is advertised. Three gates drop onto a rail leading to quarantine rather than to a hard rejection, because a scene above the cloud threshold or with a malformed STAC item is usually recoverable — it is the producing domain that decides, and the previously published scene for that tile stays live in the meantime.</desc><defs><marker id="sat-promote-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="sat-promote-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-12" width="698.94" height="224.9" fill="var(--c-bg)"/><rect x="0" y="0" width="127.14" height="66" rx="10" fill="var(--c-surface-2)" stroke="var(--c-text-soft)" stroke-width="1.7"/><text x="63.57" y="31" font-size="12.5" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">Clip &amp; reproject</text><text x="63.57" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">explicit creation options</text><rect x="200.06" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="258.06" y="31" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Cloud ceiling</text><text x="258.06" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">declared max fraction</text><rect x="397.24" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="455.24" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">STAC dry run</text><text x="455.24" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">item validates</text><rect x="559.24" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/><text x="617.24" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Advertised</text><text x="617.24" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">production state</text><line x1="131.14" y1="33" x2="196.06" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sat-promote-a-muted)"/><text x="163.6" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">reprojected</text><line x1="320.06" y1="33" x2="393.24" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sat-promote-a-muted)"/><text x="356.65" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">under ceiling</text><line x1="517.24" y1="33" x2="555.24" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#sat-promote-a-muted)"/><text x="536.24" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">valid</text><line x1="258.06" y1="66" x2="258.06" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="264.06" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">too cloudy</text><line x1="455.24" y1="66" x2="455.24" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="461.24" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">item malformed</text><line x1="258.06" y1="168" x2="519.24" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#sat-promote-a-warn)"/><rect x="525.24" y="135" width="150" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.9"/><text x="600.24" y="164" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Quarantine</text><text x="600.24" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">prior scene stays live</text></svg>
+
+
 1. Successful `pystac` item validation against the STAC specification and any declared extensions.
 2. SHA-256 checksum match between the source tile and the staged COG.
 3. Explicit domain-owner sign-off via the governance webhook.
@@ -282,6 +289,10 @@ Quarantine tiles that fail a recoverable check — null CRS, a strippable projec
 ### Can I add the `proj:geometry` field manually instead of through `pyproj`?
 
 You can, but deriving it from the reprojected raster with `pyproj` and the projection extension avoids transcription errors between the asset CRS and the recorded geometry. A hand-edited `proj:geometry` that disagrees with the asset's actual footprint passes schema validation yet breaks spatial discovery downstream.
+
+### How should cloud cover be expressed — as a contract clause or as per-scene metadata?
+
+Both, and they mean different things. The contract clause is a commitment about the *product*: the maximum cloud fraction a scene may carry and still be published under this identifier, which is what lets a consumer reason about fitness before fetching anything. The per-scene value is a measured fact about one artifact, which is what lets a consumer filter within the product. Publishing only the per-scene value leaves the consumer no way to know what the product guarantees; publishing only the clause leaves them unable to pick the best available scene for a date. The pairing also gives the publish gate something concrete to enforce — a scene above the declared threshold is a contract violation and belongs in quarantine rather than in the catalog.
 
 ## Related
 

@@ -12,6 +12,7 @@ Enterprise geospatial infrastructure has historically operated as a centralized,
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="820" height="540" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <!-- consumers -> catalog -->
     <path d="M410 78 L410 150" marker-end="url(#gdm-mesh-arrow)"/>
@@ -44,21 +45,21 @@ Enterprise geospatial infrastructure has historically operated as a centralized,
   </g>
   <!-- labels -->
   <g fill="currentColor" text-anchor="middle">
-    <text x="410" y="47" font-size="15" font-weight="700">Consumers</text>
-    <text x="410" y="66" font-size="11.5" fill-opacity="0.8">analysts &amp; applications</text>
-    <text x="410" y="181" font-size="15" font-weight="700">Federated catalog</text>
-    <text x="410" y="200" font-size="11.5" fill-opacity="0.8">discovery · lineage · schema validation</text>
-    <text x="148" y="352" font-size="13.5" font-weight="700">Urban infrastructure</text>
-    <text x="148" y="372" font-size="13.5" font-weight="700">domain</text>
-    <text x="148" y="394" font-size="10.5" fill-opacity="0.8">output port: tiles · OGC API</text>
-    <text x="410" y="352" font-size="13.5" font-weight="700">Environmental</text>
-    <text x="410" y="372" font-size="13.5" font-weight="700">domain</text>
-    <text x="410" y="394" font-size="10.5" fill-opacity="0.8">output port: GeoParquet</text>
-    <text x="672" y="352" font-size="13.5" font-weight="700">Logistics routing</text>
-    <text x="672" y="372" font-size="13.5" font-weight="700">domain</text>
-    <text x="672" y="394" font-size="10.5" fill-opacity="0.8">output port: OGC API · 3D Tiles</text>
-    <text x="410" y="485" font-size="14" font-weight="700">Policy-as-code governance</text>
-    <text x="410" y="504" font-size="11.5" fill-opacity="0.8">enforce data contracts &amp; SLAs across every domain</text>
+    <text x="410" y="47" font-size="15" font-weight="700" text-anchor="middle">Consumers</text>
+    <text x="410" y="66" font-size="11.5" fill-opacity="0.8" text-anchor="middle">analysts &amp; applications</text>
+    <text x="410" y="181" font-size="15" font-weight="700" text-anchor="middle">Federated catalog</text>
+    <text x="410" y="200" font-size="11.5" fill-opacity="0.8" text-anchor="middle">discovery · lineage · schema validation</text>
+    <text x="148" y="352" font-size="13.5" font-weight="700" text-anchor="middle">Urban infrastructure</text>
+    <text x="148" y="372" font-size="13.5" font-weight="700" text-anchor="middle">domain</text>
+    <text x="148" y="394" font-size="10.5" fill-opacity="0.8" text-anchor="middle">output port: tiles · OGC API</text>
+    <text x="410" y="352" font-size="13.5" font-weight="700" text-anchor="middle">Environmental</text>
+    <text x="410" y="372" font-size="13.5" font-weight="700" text-anchor="middle">domain</text>
+    <text x="410" y="394" font-size="10.5" fill-opacity="0.8" text-anchor="middle">output port: GeoParquet</text>
+    <text x="672" y="352" font-size="13.5" font-weight="700" text-anchor="middle">Logistics routing</text>
+    <text x="672" y="372" font-size="13.5" font-weight="700" text-anchor="middle">domain</text>
+    <text x="672" y="394" font-size="10.5" fill-opacity="0.8" text-anchor="middle">output port: OGC API · 3D Tiles</text>
+    <text x="410" y="485" font-size="14" font-weight="700" text-anchor="middle">Policy-as-code governance</text>
+    <text x="410" y="504" font-size="11.5" fill-opacity="0.8" text-anchor="middle">enforce data contracts &amp; SLAs across every domain</text>
   </g>
   <!-- edge + legend text -->
   <g fill="currentColor" font-size="11">
@@ -72,6 +73,9 @@ Enterprise geospatial infrastructure has historically operated as a centralized,
     <path d="M634 72 L666 72" stroke-dasharray="5 4" marker-end="url(#gdm-mesh-arrow)"/>
   </g>
 </svg>
+
+<svg viewBox="-11.7 -11.7 658.41 291.4" role="img" aria-labelledby="fun-principles-t fun-principles-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="fun-principles-t">The four mesh principles as a build order, each layer resting on the one below it</title><desc id="fun-principles-d">Four stacked layers read bottom to top as the order an architecture team implements them. Domain-oriented ownership sits at the base: capability-aligned bounded contexts, each owning its own store. Data as a product sits on top of it, adding declared CRS, extent, resolution and SLA to every dataset. Self-serve spatial platform follows, supplying the shared reprojection, tiling and publishing machinery that domains would otherwise each rebuild. Federated computational governance sits at the top, enforcing contracts as code across every domain. The annotations on the right name what fails when a layer is skipped: shared-store contention, unverifiable migrations, per-domain rebuilds, and drift nobody detects.</desc><rect x="-11.7" y="-11.7" width="658.41" height="291.4" fill="var(--c-bg)"/><rect x="0" y="0" width="460" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="16" y="26" font-size="12.8" fill="var(--c-violet-soft)" font-weight="700">Federated computational governance</text><text x="16" y="43" font-size="9.2" fill="var(--c-text-soft)">policy as code, enforced at request time</text><line x1="468" y1="29" x2="486" y2="29" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="492" y="32.5" font-size="9.6" fill="var(--c-text-soft)">skip it → silent drift</text><rect x="0" y="70" width="460" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="16" y="96" font-size="12.8" fill="var(--c-teal-text)" font-weight="700">Self-serve spatial platform</text><text x="16" y="113" font-size="9.2" fill="var(--c-text-soft)">reprojection, tiling, publishing, catalog</text><line x1="468" y1="99" x2="486" y2="99" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="492" y="102.5" font-size="9.6" fill="var(--c-text-soft)">skip it → every domain rebuilds</text><rect x="0" y="140" width="460" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="16" y="166" font-size="12.8" fill="var(--c-teal-text)" font-weight="700">Data as a product</text><text x="16" y="183" font-size="9.2" fill="var(--c-text-soft)">declared CRS, extent, resolution, SLA</text><line x1="468" y1="169" x2="486" y2="169" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="492" y="172.5" font-size="9.6" fill="var(--c-text-soft)">skip it → migrations unverifiable</text><rect x="0" y="210" width="460" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="16" y="236" font-size="12.8" fill="var(--c-green-text)" font-weight="700">Domain-oriented ownership</text><text x="16" y="253" font-size="9.2" fill="var(--c-text-soft)">capability-aligned contexts, own store</text><line x1="468" y1="239" x2="486" y2="239" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="492" y="242.5" font-size="9.6" fill="var(--c-text-soft)">skip it → shared-store contention</text></svg>
+
 
 A geospatial mesh rests on four load-bearing principles, each borrowed from data mesh theory and sharpened for spatial workloads: domain-oriented ownership of spatial data, treating that data as a product, self-serve spatial infrastructure as a platform, and federated computational governance. The sections below walk through each in the order an architecture team will actually implement them — boundaries first, then product contracts, then the platform that enforces idempotency, then the catalog that makes products discoverable, and finally the governance and SLA baselines that keep the whole estate trustworthy.
 
@@ -167,6 +171,34 @@ The SLA is the contract made measurable. Production spatial products commit to t
 | Schema-contract conformance | 100% of publishes | any failed validation | Reject manifest at catalog ingest; alert owner |
 
 These targets are deliberately written so that each one is enforceable by the platform described above — availability and latency by the routing and cache layer, freshness by the idempotent pipeline, accuracy and conformance by policy-as-code at publish time. Governance, in other words, is not a document; it is the set of automated hooks that make the lifecycle table and the SLA table true.
+
+## Anti-Patterns That Quietly Recreate the Monolith
+
+Most failed mesh transitions do not fail loudly. They pass every architecture review, ship a catalog, rename teams to "domains" — and then, eighteen months later, every consumer query still crosses four teams and a change to a shared table still requires a coordination meeting. The reason is almost always one of a small set of anti-patterns, each of which preserves the monolith's coupling while adopting the mesh's vocabulary.
+
+| Anti-pattern | What it looks like | Why it recreates the monolith | The correction |
+| --- | --- | --- | --- |
+| Format-aligned domains | A "raster team" and a "vector team" | Every capability question needs both, so every query crosses a boundary | Draw domains around capability: flood-risk, road-network, parcel-ownership |
+| Shared mutable geodatabase | Domains "own" schemas in one PostGIS instance | Schema contention and lock contention return in full | Separate stores; cross-domain access only through output ports |
+| Central reprojection service | One team reprojects for everybody | Reintroduces a single bottleneck and a single point of failure | Reprojection is a product responsibility, run inside the owning domain |
+| Catalog as a spreadsheet | Discovery is a maintained document | Drifts from reality within weeks; no machine validation | Products self-register at publish time; the catalog entry is a build artifact |
+| Contracts as documentation | The contract is a wiki page | Nothing enforces it, so it is violated silently | Machine-readable contracts validated at request time |
+| Governance by committee | Every change reviewed centrally | Autonomy is nominal; throughput collapses to the committee's cadence | Policy as code: automated enforcement, humans set the policy |
+
+The common thread is that each anti-pattern keeps a *runtime* dependency on a central component while decentralizing only the org chart. The test worth applying to any proposed design is blunt: can a domain change its internal schema, reproject its storage CRS, or re-tile its output at a new resolution, deploy that change, and have no other team need to do anything? If the answer is no, the boundary is not real yet, whatever the diagram says.
+
+There is a second, subtler failure worth naming: over-fragmentation. A mesh with sixty domains, each owned by one and a half people, spends more effort on contracts than on data. Domain granularity should follow team boundaries and change cadence — if two candidate domains always change together and are maintained by the same people, they are one domain. The right number is the number where a single team can hold its products' accuracy, freshness, and SLA in its head.
+
+## A Migration Sequence That Does Not Stall
+
+Transitions stall when they begin with the platform. Building a federated catalog, a routing mesh, and a policy engine before a single domain owns a single product produces impressive infrastructure that nothing uses, and the political capital runs out before the first migration lands. The sequence that works inverts this: prove the model on one domain end to end, then generalize the parts that turn out to be common.
+
+Start by **naming boundaries on paper** — capability-aligned, argued over, but not yet implemented. Then pick one domain with a real consumer and a motivated owner and take it all the way through: declare its product contract, stand up its own store, publish an output port, and register it in whatever passes for a catalog. The point of the first domain is not its data; it is discovering which platform capabilities are genuinely shared. Only then **extract the platform** from what the first domain had to build by hand, so the self-serve layer is derived from real requirements rather than anticipated ones. With two or three domains live, **federated governance** becomes tractable, because there are now concrete contracts to write policy against. **Decommissioning the monolith** comes last and is gated on consumer migration, not on a date: the legacy estate stays live, read-only, until its final consumer has moved.
+
+<svg viewBox="-15 -61.38 852.95 148.07" role="img" aria-labelledby="fun-migration-t fun-migration-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="fun-migration-t">The migration order that keeps a transition moving, and where teams usually stall</title><desc id="fun-migration-d">Five ordered stages along an axis. First, name capability-aligned boundaries on paper without implementing them. Second, take one domain end to end — contract, own store, output port, catalog entry — with a real consumer. Third, extract the self-serve platform from what that first domain had to build by hand, so shared capability is derived rather than guessed. Fourth, add federated governance once there are concrete contracts to write policy against. Fifth, decommission the legacy estate, gated on the last consumer migrating rather than on a date. The axis note records that teams which begin at stage three, building the platform first, are the ones that stall.</desc><defs><marker id="fun-migration-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker></defs><rect x="-15" y="-61.38" width="852.95" height="148.07" fill="var(--c-bg)"/><line x1="0" y1="0" x2="822.95" y2="0" stroke="var(--c-text-soft)" stroke-width="2" fill="none" marker-end="url(#fun-migration-a-muted)"/><circle cx="80.49" cy="0" r="7" fill="var(--c-text-soft)" stroke="var(--c-text-soft)" stroke-width="0"/><line x1="80.49" y1="-8" x2="80.49" y2="-22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="80.49" y="-30" font-size="11.2" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">1 · Name boundaries</text><text x="80.49" y="-44" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">on paper, capability-aligned</text><circle cx="241.48" cy="0" r="7" fill="var(--c-teal)" stroke="var(--c-teal)" stroke-width="0"/><line x1="241.48" y1="8" x2="241.48" y2="22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="241.48" y="40" font-size="11.2" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">2 · One domain end to end</text><text x="241.48" y="55" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">contract → store → port</text><circle cx="402.47" cy="0" r="7" fill="var(--c-azure)" stroke="var(--c-azure)" stroke-width="0"/><line x1="402.47" y1="-8" x2="402.47" y2="-22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="402.47" y="-30" font-size="11.2" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">3 · Extract the platform</text><text x="402.47" y="-44" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">from what domain 1 hand-built</text><circle cx="563.46" cy="0" r="7" fill="var(--c-violet)" stroke="var(--c-violet)" stroke-width="0"/><line x1="563.46" y1="8" x2="563.46" y2="22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="563.46" y="40" font-size="11.2" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">4 · Federated governance</text><text x="563.46" y="55" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">policy against real contracts</text><circle cx="724.45" cy="0" r="7" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="0"/><line x1="724.45" y1="-8" x2="724.45" y2="-22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="724.45" y="-30" font-size="11.2" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">5 · Decommission legacy</text><text x="724.45" y="-44" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">gated on the last consumer</text><text x="402.47" y="74" font-size="9.6" fill="var(--c-text-soft)" text-anchor="middle" font-weight="650">Transitions that start at stage 3 — platform first — are the ones that stall</text></svg>
+
+
+The single most common sequencing mistake is deferring the contract until after migration, on the reasoning that the data must move first. It is exactly backwards. The contract is what makes the migration verifiable — without a declared CRS, extent, resolution and schema, there is no way to assert that the migrated product is equivalent to the one it replaced, and the migration becomes an act of faith. Write the contract first, migrate against it, and the cutover is a test rather than a leap. The mechanics of that contract are set out in [Data Contracts for Spatial Products](https://www.geospatialdatamesh.org/geospatial-data-mesh-fundamentals/data-contracts-for-spatial-products/), and the full step-by-step is in [Migrating from Monolithic GIS to Data Mesh](https://www.geospatialdatamesh.org/geospatial-data-mesh-fundamentals/data-mesh-vs-traditional-gis-architecture/migrating-from-monolithic-gis-to-data-mesh/).
 
 ## Conclusion
 

@@ -24,6 +24,7 @@ The failure this page prevents is concrete: a Prefect flow that reprojects and t
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="720" height="380" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M150 60 L150 92" marker-end="url(#pf-arrow)"/>
     <path d="M250 130 L410 130" marker-end="url(#pf-arrow)"/>
@@ -35,24 +36,24 @@ The failure this page prevents is concrete: a Prefect flow that reprojects and t
   </g>
   <g text-anchor="middle" fill="currentColor">
     <rect x="40" y="20" width="220" height="40" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="150" y="45" font-size="12.5" font-weight="700">key = SHA-256(bbox+crs+layer)</text>
+    <text x="150" y="45" font-size="12.5" font-weight="700" text-anchor="middle">key = SHA-256(bbox+crs+layer)</text>
     <polygon points="150,92 250,130 150,168 50,130" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.9"/>
-    <text x="150" y="126" font-size="12" font-weight="700">cache?</text>
-    <text x="150" y="144" font-size="10" fill="var(--c-text-soft)">key present</text>
+    <text x="150" y="126" font-size="12" font-weight="700" text-anchor="middle">cache?</text>
+    <text x="150" y="144" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">key present</text>
     <rect x="410" y="108" width="270" height="44" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.9"/>
-    <text x="545" y="128" font-size="12" font-weight="700" fill="var(--c-teal)">return persisted artifact</text>
-    <text x="545" y="145" font-size="10" fill="var(--c-text-soft)">no recompute</text>
+    <text x="545" y="128" font-size="12" font-weight="700" fill="var(--c-teal)" text-anchor="middle">return persisted artifact</text>
+    <text x="545" y="145" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">no recompute</text>
     <rect x="34" y="232" width="232" height="64" rx="10" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.8"/>
-    <text x="150" y="258" font-size="12" font-weight="700">compute + persist</text>
-    <text x="150" y="277" font-size="10" fill="var(--c-text-soft)">reproject / tile, write by key</text>
+    <text x="150" y="258" font-size="12" font-weight="700" text-anchor="middle">compute + persist</text>
+    <text x="150" y="277" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">reproject / tile, write by key</text>
     <rect x="410" y="242" width="270" height="44" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.9"/>
-    <text x="545" y="262" font-size="12" font-weight="700" fill="var(--c-teal)">return new artifact</text>
-    <text x="545" y="279" font-size="10" fill="var(--c-text-soft)">cached for next run</text>
+    <text x="545" y="262" font-size="12" font-weight="700" fill="var(--c-teal)" text-anchor="middle">return new artifact</text>
+    <text x="545" y="279" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">cached for next run</text>
   </g>
   <g text-anchor="middle" font-size="10" font-weight="600" fill="var(--c-text-soft)">
-    <text x="330" y="120">hit</text>
-    <text x="115" y="205">miss</text>
-    <text x="245" y="332" fill="#c2410c">retry w/ backoff</text>
+    <text x="330" y="120" text-anchor="middle">hit</text>
+    <text x="115" y="205" text-anchor="middle">miss</text>
+    <text x="245" y="332" fill="var(--c-amber-text)" text-anchor="middle">retry w/ backoff</text>
   </g>
 </svg>
 
@@ -63,6 +64,9 @@ Each step is verifiable before you proceed. The controlling idea is that the cac
 ### 1. Define the deterministic cache-key function
 
 The key function reads the task arguments and hashes the bounding box, CRS, and layer. It must exclude anything non-deterministic — run id, timestamp, worker name — or caching silently breaks.
+
+<svg viewBox="-11.7 -12 801.39 224.9" role="img" aria-labelledby="idem-key-t idem-key-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="idem-key-t">What goes into the cache key, and what each component protects against</title><desc id="idem-key-d">Four components are hashed into one cache key: the layer identifier, the bounding box, the CRS, and the pipeline version. Layer and bounding box distinguish genuinely different data, so two extents never collide. CRS prevents a reprojected artifact being served for a request in the source projection. Pipeline version is what makes a bug fix invalidate exactly the artifacts the new code would compute differently. Omitting any one of them produces a specific failure, shown on the rail: extent collisions, wrong-projection cache hits, and a fix that reaches nothing already computed.</desc><defs><marker id="idem-key-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="idem-key-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-12" width="801.39" height="224.9" fill="var(--c-bg)"/><rect x="0" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="58" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">layer</text><text x="58" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">which product</text><rect x="162" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="220" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">bbox</text><text x="220" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">which extent</text><rect x="324" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="382" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">crs</text><text x="382" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">which projection</text><rect x="486" y="0" width="129.69" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="550.84" y="31" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">pipeline_version</text><text x="550.84" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">which code</text><rect x="661.69" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/><text x="719.69" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">SHA-256 key</text><text x="719.69" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">result store lookup</text><line x1="120" y1="33" x2="158" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#idem-key-a-muted)"/><text x="139" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">+</text><line x1="282" y1="33" x2="320" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#idem-key-a-muted)"/><text x="301" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">+</text><line x1="444" y1="33" x2="482" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#idem-key-a-muted)"/><text x="463" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">+</text><line x1="619.69" y1="33" x2="657.69" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#idem-key-a-muted)"/><text x="638.69" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">→</text><line x1="220" y1="66" x2="220" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="226" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">omit → extents collide</text><line x1="382" y1="66" x2="382" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="388" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">omit → wrong projection served</text><line x1="550.84" y1="66" x2="550.84" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="556.84" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">omit → fixes reach nothing</text><line x1="220" y1="168" x2="621.69" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#idem-key-a-warn)"/><rect x="627.69" y="135" width="150" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.9"/><text x="702.69" y="164" font-size="12.5" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Silent wrong answer</text><text x="702.69" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">cached, plausible, incorrect</text></svg>
+
 
 ```python
 # cache.py
@@ -151,6 +155,9 @@ aws s3 ls s3://$RESULT_BUCKET/tiles/parcels/ --recursive | wc -l   # unchanged a
 
 A scheduled deployment re-runs on cadence; with deterministic keys, unchanged inputs are cache hits and only new data recomputes.
 
+<svg viewBox="-11.7 -11.7 660.04 143.28" role="img" aria-labelledby="idem-replay-t idem-replay-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="idem-replay-t">What a replay does at each stage when the inputs have not changed</title><desc id="idem-replay-d">A replayed flow run moves through four states. It resolves the cache key from unchanged inputs, finds a hit in the result store, skips the warp entirely, and returns the existing artifact. The topology gate is the exception: it re-runs on every replay rather than caching, because its rule version can change independently of the data, and a cached pass would let a tightened rule go unenforced. A miss at the first state, caused by changed inputs or a bumped pipeline version, sends the run down the full compute path instead.</desc><defs><marker id="idem-replay-a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-green)"/></marker><marker id="idem-replay-a-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-teal)"/></marker><marker id="idem-replay-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-11.7" width="660.04" height="143.28" fill="var(--c-bg)"/><rect x="0" y="0" width="104" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="52" y="25" font-size="12" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Resolve key</text><text x="52" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">from inputs</text><rect x="183.7" y="0" width="104" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="235.7" y="25" font-size="12" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Store hit</text><text x="235.7" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">artifact exists</text><rect x="353.14" y="0" width="104" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="405.14" y="25" font-size="12" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Gate re-runs</text><text x="405.14" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">never cached</text><rect x="525.18" y="0" width="111.46" height="56" rx="26" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="580.91" y="25" font-size="12" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Return artifact</text><text x="580.91" y="42" font-size="8.8" fill="var(--c-text-soft)" text-anchor="middle">no recompute</text><line x1="108" y1="28" x2="179.7" y2="28" stroke="var(--c-green)" stroke-width="1.8" fill="none" marker-end="url(#idem-replay-a-ok)"/><text x="143.85" y="19" font-size="9.4" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">same inputs</text><line x1="291.7" y1="28" x2="349.14" y2="28" stroke="var(--c-teal)" stroke-width="1.8" fill="none" marker-end="url(#idem-replay-a-brand)"/><text x="320.42" y="19" font-size="9.4" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">skip warp</text><line x1="461.14" y1="28" x2="521.18" y2="28" stroke="var(--c-green)" stroke-width="1.8" fill="none" marker-end="url(#idem-replay-a-ok)"/><text x="491.16" y="19" font-size="9.4" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">still valid</text><path d="M52 56 L52 106 L580.91 106 L580.91 61" fill="none" stroke="var(--c-amber)" stroke-width="1.5" marker-end="url(#idem-replay-a-warn)" stroke-linejoin="round"/><text x="316.45" y="119" font-size="9.2" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">miss — inputs or pipeline_version changed, full recompute path</text></svg>
+
+
 ```bash
 prefect deploy pipeline.py:pipeline -n nightly --cron "0 2 * * *"
 prefect deployment run prefect-spatial-idempotent/nightly
@@ -212,6 +219,10 @@ Include a source snapshot identifier or content hash in the arguments that feed 
 ### Can I share one result store across domains?
 
 No. Each domain uses a scoped, rotated credential to its own store, per the zero-trust posture of the mesh. Sharing a result store would let one domain's pipeline read or overwrite another's artifacts, breaking both isolation and auditability. Configure a per-domain block and keep `RESULT_BUCKET` domain-specific.
+
+### How do I invalidate the cache deliberately after fixing a bug in the transform?
+
+Include the transform's version in the cache key. A key computed purely from data inputs — `bbox`, CRS, layer — is correct for detecting input changes and blind to code changes, so a bug fix in the reprojection logic leaves every previously cached artifact in place and the fix reaches nothing already computed. Adding a `pipeline_version` component to the key means bumping the version invalidates exactly the artifacts the new code would produce differently, and re-computation happens naturally on the next run. This is preferable to clearing the result store by hand, which is unauditable and takes out partitions the fix never touched.
 
 ## Related
 

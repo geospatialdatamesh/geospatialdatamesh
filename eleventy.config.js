@@ -61,16 +61,12 @@ export default function (eleventyConfig) {
     });
     md.use(markdownItTaskLists, { enabled: true, label: true, lineNumber: false });
 
-    // Fenced code: mermaid passthrough OR Prism highlight + copy button + lang chip.
+    // Fenced code: Prism highlight + copy button + lang chip.
     md.renderer.rules.fence = (tokens, idx) => {
       const token = tokens[idx];
       const info = token.info ? token.info.trim() : "";
       const lang = (info.split(/\s+/)[0] || "").toLowerCase();
       const code = token.content;
-
-      if (lang === "mermaid") {
-        return `<div class="mermaid-wrap"><pre class="mermaid">${escapeHtml(code)}</pre></div>\n`;
-      }
 
       const label = lang || "text";
       const langClass = lang ? ` language-${lang}` : "";

@@ -13,8 +13,23 @@
   <title>{% if page.url == "/" %}{{ site.name }}{% elif brandedTitle | length <= 60 %}{{ brandedTitle }}{% else %}{{ pageTitle }}{% endif %}</title>
   <meta name="description" content="{{ metaDesc }}">
   <link rel="canonical" href="{{ canonical }}">
-  <meta name="theme-color" content="{{ site.themeColor }}">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="{{ site.themeColor }}" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1a20" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  {# Resolve the theme before first paint: stored choice wins, else the OS preference. #}
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var theme = (stored === "light" || stored === "dark") ? stored
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="{{ 'article' if isArticle else 'website' }}">
@@ -103,12 +118,6 @@
         </span>
       </a>
 
-      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-      </button>
-
       <nav class="primary-nav" id="primary-nav" aria-label="Primary">
         <ul class="primary-nav__list">
           <li>
@@ -134,6 +143,19 @@
           {% endfor %}
         </ul>
       </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch theme">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        </button>
+
+        <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 

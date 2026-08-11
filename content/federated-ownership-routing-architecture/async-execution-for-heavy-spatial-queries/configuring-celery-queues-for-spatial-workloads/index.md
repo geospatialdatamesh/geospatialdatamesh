@@ -12,6 +12,7 @@ A single default Celery queue that mixes a multi-minute polygon reprojection beh
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="820" height="380" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M172 108 H228" marker-end="url(#cq-arrow)"/>
     <path d="M172 190 H228" marker-end="url(#cq-arrow)"/>
@@ -23,37 +24,37 @@ A single default Celery queue that mixes a multi-minute polygon reprojection beh
   <g text-anchor="middle" fill="currentColor">
     <!-- router -->
     <rect x="18" y="150" width="154" height="80" rx="10" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.8"/>
-    <text x="95" y="180" font-size="12" font-weight="700" fill="var(--c-teal)">Task router</text>
-    <text x="95" y="200" font-size="9.5" fill="var(--c-text-soft)">by routing key</text>
-    <text x="95" y="216" font-size="9.5" fill="var(--c-text-soft)">task_routes</text>
+    <text x="95" y="180" font-size="12" font-weight="700" fill="var(--c-teal)" text-anchor="middle">Task router</text>
+    <text x="95" y="200" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">by routing key</text>
+    <text x="95" y="216" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">task_routes</text>
     <!-- queue: cpu-heavy -->
     <rect x="228" y="76" width="192" height="64" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/>
-    <text x="324" y="102" font-size="11.5" font-weight="700">cpu-heavy queue</text>
-    <text x="324" y="122" font-size="9.5" fill="var(--c-text-soft)">prefetch 1 · priority 5</text>
+    <text x="324" y="102" font-size="11.5" font-weight="700" text-anchor="middle">cpu-heavy queue</text>
+    <text x="324" y="122" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">prefetch 1 · priority 5</text>
     <!-- queue: io-light -->
     <rect x="228" y="158" width="192" height="64" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/>
-    <text x="324" y="184" font-size="11.5" font-weight="700" fill="#166534">io-light queue</text>
-    <text x="324" y="204" font-size="9.5" fill="var(--c-text-soft)">prefetch 16 · priority 3</text>
+    <text x="324" y="184" font-size="11.5" font-weight="700" fill="var(--c-green-text)" text-anchor="middle">io-light queue</text>
+    <text x="324" y="204" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">prefetch 16 · priority 3</text>
     <!-- queue: priority -->
     <rect x="228" y="240" width="192" height="64" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/>
-    <text x="324" y="266" font-size="11.5" font-weight="700" fill="var(--c-teal)">priority queue</text>
-    <text x="324" y="286" font-size="9.5" fill="var(--c-text-soft)">prefetch 1 · priority 9</text>
+    <text x="324" y="266" font-size="11.5" font-weight="700" fill="var(--c-teal)" text-anchor="middle">priority queue</text>
+    <text x="324" y="286" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">prefetch 1 · priority 9</text>
     <!-- worker: solo pool -->
     <rect x="476" y="76" width="192" height="64" rx="10" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="1.7"/>
-    <text x="572" y="102" font-size="11.5" font-weight="700">solo-pool worker</text>
-    <text x="572" y="122" font-size="9.5" fill="var(--c-text-soft)">time_limit 600s</text>
+    <text x="572" y="102" font-size="11.5" font-weight="700" text-anchor="middle">solo-pool worker</text>
+    <text x="572" y="122" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">time_limit 600s</text>
     <!-- worker: threaded -->
     <rect x="476" y="158" width="192" height="64" rx="10" fill="var(--c-surface-2)" stroke="var(--c-green)" stroke-width="1.7"/>
-    <text x="572" y="184" font-size="11.5" font-weight="700" fill="#166534">threaded worker</text>
-    <text x="572" y="204" font-size="9.5" fill="var(--c-text-soft)">concurrency 16</text>
+    <text x="572" y="184" font-size="11.5" font-weight="700" fill="var(--c-green-text)" text-anchor="middle">threaded worker</text>
+    <text x="572" y="204" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">concurrency 16</text>
     <!-- worker: interactive -->
     <rect x="476" y="240" width="192" height="64" rx="10" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.7"/>
-    <text x="572" y="266" font-size="11.5" font-weight="700">interactive worker</text>
-    <text x="572" y="286" font-size="9.5" fill="var(--c-text-soft)">soft_time_limit 30s</text>
+    <text x="572" y="266" font-size="11.5" font-weight="700" text-anchor="middle">interactive worker</text>
+    <text x="572" y="286" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">soft_time_limit 30s</text>
     <!-- redis idempotency note -->
     <rect x="476" y="326" width="192" height="40" rx="8" fill="var(--c-surface)" stroke="var(--c-teal-dark)" stroke-width="1.5"/>
-    <text x="572" y="344" font-size="10" font-weight="700" fill="var(--c-teal-dark)">Redis idempotency claim</text>
-    <text x="572" y="359" font-size="9" fill="var(--c-text-soft)">SHA-256(bbox+crs+params)</text>
+    <text x="572" y="344" font-size="10" font-weight="700" fill="var(--c-teal-dark)" text-anchor="middle">Redis idempotency claim</text>
+    <text x="572" y="359" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">SHA-256(bbox+crs+params)</text>
   </g>
 </svg>
 
@@ -148,6 +149,9 @@ redis-cli -u "$REDIS_URL" TTL "idem:$HASH"   # positive TTL confirms the claim
 
 CPU-bound workers must run `--prefetch-multiplier=1` so a worker holds exactly one heavy message and the rest stay fair-dispatchable; IO-bound workers can prefetch more. Run one deployment per queue.
 
+<svg viewBox="-11.7 -11.7 568.11 291.4" role="img" aria-labelledby="celery-pools-t celery-pools-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="celery-pools-t">Queues sized against the resource each one actually contends for</title><desc id="celery-pools-d">Four queues stacked with the scarce resource that sizes each. The tile-publish queue is bounded by object-store write throughput. The reproject queue is bounded by worker memory, because a GDAL warp holds its working set in RAM. The spatial-join queue is bounded by the PostGIS connection budget, not by host cores. The light-query queue is bounded by cores and can safely run at high concurrency. Sizing any of them by worker count instead produces the familiar symptom: adding workers to clear a backlog makes the backlog worse, because the new workers queue on the same exhausted resource.</desc><rect x="-11.7" y="-11.7" width="568.11" height="291.4" fill="var(--c-bg)"/><rect x="0" y="0" width="420" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="16" y="26" font-size="12.8" fill="var(--c-violet-soft)" font-weight="700">tiles.publish</text><text x="16" y="43" font-size="9.2" fill="var(--c-text-soft)">prefetch 1, low concurrency</text><line x1="428" y1="29" x2="446" y2="29" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="452" y="32.5" font-size="9.6" fill="var(--c-text-soft)">store write quota</text><rect x="0" y="70" width="420" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="16" y="96" font-size="12.8" fill="var(--c-amber-text)" font-weight="700">spatial.reproject</text><text x="16" y="113" font-size="9.2" fill="var(--c-text-soft)">prefetch 1, memory-capped</text><line x1="428" y1="99" x2="446" y2="99" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="452" y="102.5" font-size="9.6" fill="var(--c-text-soft)">worker memory</text><rect x="0" y="140" width="420" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.7"/><text x="16" y="166" font-size="12.8" fill="var(--c-danger)" font-weight="700">spatial.join</text><text x="16" y="183" font-size="9.2" fill="var(--c-text-soft)">concurrency = connection budget</text><line x1="428" y1="169" x2="446" y2="169" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="452" y="172.5" font-size="9.6" fill="var(--c-text-soft)">PostGIS connections</text><rect x="0" y="210" width="420" height="58" rx="9" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="16" y="236" font-size="12.8" fill="var(--c-green-text)" font-weight="700">query.light</text><text x="16" y="253" font-size="9.2" fill="var(--c-text-soft)">prefetch 4, high concurrency</text><line x1="428" y1="239" x2="446" y2="239" stroke="var(--c-text-soft)" stroke-width="1.3" fill="none" stroke-dasharray="3 3"/><text x="452" y="242.5" font-size="9.6" fill="var(--c-text-soft)">CPU cores</text></svg>
+
+
 ```bash
 # CPU-heavy: solo pool, prefetch 1, one process reclaimed at the time limit
 celery -A tasks worker -Q cpu-heavy --pool=prefork --concurrency=4 \
@@ -167,6 +171,9 @@ celery -A tasks inspect stats | jq '.[] | {pool: .pool.implementation, prefetch:
 ### 5. Confirm isolation under load
 
 Submit a burst of heavy jobs and one interactive job; the interactive job must complete on the `priority` queue without waiting on the heavy backlog.
+
+<svg viewBox="-8 -32.54 702.31 186.14" role="img" aria-labelledby="celery-prefetch-t celery-prefetch-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="celery-prefetch-t">What prefetch does to the slowest task in a mixed queue</title><desc id="celery-prefetch-d">Wait time in seconds for a light query queued behind heavy work, at four prefetch settings, against a 5-second acceptable-wait line. With prefetch 1 a light task waits about 4 seconds. At prefetch 4 it waits 31, at prefetch 16 about 118, and on a single shared queue with default prefetch it waits over 240 seconds. The mechanism is that a worker reserves prefetched messages before it can process them, so a light task reserved behind three heavy reprojections waits for all of them regardless of how many idle workers exist elsewhere.</desc><rect x="-8" y="-32.54" width="702.31" height="186.14" fill="var(--c-bg)"/><text x="133.73" y="14.5" font-size="10.4" fill="currentColor" text-anchor="end">separate queue, prefetch 1</text><rect x="145.73" y="0" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="145.73" y="0" width="5.71" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="555.73" y="14.5" font-size="10" fill="var(--c-green-text)" font-weight="700">4 s</text><text x="133.73" y="52.5" font-size="10.4" fill="currentColor" text-anchor="end">shared queue, prefetch 4</text><rect x="145.73" y="38" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="145.73" y="38" width="44.29" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="555.73" y="52.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">31 s</text><text x="133.73" y="90.5" font-size="10.4" fill="currentColor" text-anchor="end">shared queue, prefetch 16</text><rect x="145.73" y="76" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="145.73" y="76" width="168.57" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="555.73" y="90.5" font-size="10" fill="var(--c-danger)" font-weight="700">118 s</text><text x="133.73" y="128.5" font-size="10.4" fill="currentColor" text-anchor="end">one queue, default prefetch</text><rect x="145.73" y="114" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="145.73" y="114" width="347.14" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="555.73" y="128.5" font-size="10" fill="var(--c-danger)" font-weight="700">243 s</text><text x="595.02" y="128.5" font-size="9" fill="var(--c-text-soft)">head-of-line blocking</text><line x1="152.87" y1="-10" x2="152.87" y2="142" stroke="var(--c-danger)" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><text x="152.87" y="-15" font-size="9.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">acceptable wait</text></svg>
+
 
 ```bash
 for i in $(seq 1 20); do celery -A tasks call spatial.join.run --kwargs "{\"bbox\":[-74.5,40.1,-73.9,40.9],\"crs\":\"EPSG:4326\",\"n\":$i}"; done
@@ -214,6 +221,10 @@ No — priority orders messages *waiting* in a queue; it does not interrupt a ta
 ### What does max-tasks-per-child protect against?
 
 Native geometry libraries (GDAL, GEOS, PROJ) allocate outside Python's garbage collector, so long-lived prefork children accumulate memory the interpreter never frees. Recycling each child after 50 tasks caps that growth and turns a slow leak into a bounded sawtooth, which pairs with a hard `time_limit` to keep any single job from pinning a core indefinitely.
+
+### Should a queue be sized by worker count or by the resource its tasks contend for?
+
+By the resource, always. Worker count is a proxy that stops tracking reality the moment two task classes with different resource profiles share a pool: sixteen workers is generous for tasks bounded by CPU and reckless for tasks that each open a PostGIS connection, because the real limit is the database's connection budget rather than the host's cores. Size each queue against the scarcest resource its tasks consume — connection slots for query-bound work, memory for GDAL warps, write throughput for tile publication — and let worker count fall out of that. The symptom of getting it backwards is familiar: adding workers to clear a backlog makes the backlog worse, because the added workers queue on the same exhausted resource and increase contention rather than throughput.
 
 ## Related
 

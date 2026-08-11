@@ -14,6 +14,7 @@ Domain synchronization operates as the control plane that propagates spatial sta
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="880" height="296" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <line x1="142" y1="82" x2="178" y2="82" marker-end="url(#sync-arrow)"/>
     <line x1="310" y1="82" x2="356" y2="82" marker-end="url(#sync-arrow)"/>
@@ -25,42 +26,42 @@ Domain synchronization operates as the control plane that propagates spatial sta
   </g>
   <g text-anchor="middle" fill="currentColor">
     <!-- edge labels -->
-    <text x="333" y="74" font-size="11" fill="var(--c-text-soft)">yes</text>
-    <text x="731" y="74" font-size="11" fill="var(--c-text-soft)">yes</text>
+    <text x="333" y="74" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">yes</text>
+    <text x="731" y="74" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">yes</text>
     <text x="262" y="172" font-size="11" text-anchor="start" fill="var(--c-text-soft)">invalid</text>
     <text x="664" y="172" font-size="11" text-anchor="start" fill="var(--c-text-soft)">no</text>
     <!-- Source domain change -->
     <rect x="14" y="57" width="128" height="50" rx="9" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="78" y="78" font-size="12.5" font-weight="600">Source domain</text>
-    <text x="78" y="95" font-size="12.5" font-weight="600">change</text>
+    <text x="78" y="78" font-size="12.5" font-weight="600" text-anchor="middle">Source domain</text>
+    <text x="78" y="95" font-size="12.5" font-weight="600" text-anchor="middle">change</text>
     <!-- Validate diamond -->
     <polygon points="182,82 246,42 310,82 246,122" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="246" y="78" font-size="11.5" font-weight="600">Schema · CRS ·</text>
-    <text x="246" y="94" font-size="11.5" font-weight="600">topology valid?</text>
+    <text x="246" y="78" font-size="11.5" font-weight="600" text-anchor="middle">Schema · CRS ·</text>
+    <text x="246" y="94" font-size="11.5" font-weight="600" text-anchor="middle">topology valid?</text>
     <!-- Partitioned broker -->
     <rect x="360" y="57" width="160" height="50" rx="9" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="440" y="78" font-size="12" font-weight="700">Partitioned broker</text>
-    <text x="440" y="95" font-size="11" fill="var(--c-text-soft)">keyed by spatial grid</text>
+    <text x="440" y="78" font-size="12" font-weight="700" text-anchor="middle">Partitioned broker</text>
+    <text x="440" y="95" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">keyed by spatial grid</text>
     <!-- Duplicate key diamond -->
     <polygon points="582,82 648,42 714,82 648,122" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="648" y="78" font-size="11.5" font-weight="600">Duplicate</text>
-    <text x="648" y="94" font-size="11.5" font-weight="600">idempotency key?</text>
+    <text x="648" y="78" font-size="11.5" font-weight="600" text-anchor="middle">Duplicate</text>
+    <text x="648" y="94" font-size="11.5" font-weight="600" text-anchor="middle">idempotency key?</text>
     <!-- Skip -->
     <rect x="748" y="57" width="128" height="50" rx="9" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="812" y="78" font-size="12.5" font-weight="600">Skip —</text>
-    <text x="812" y="95" font-size="11" fill="var(--c-text-soft)">already applied</text>
+    <text x="812" y="78" font-size="12.5" font-weight="600" text-anchor="middle">Skip —</text>
+    <text x="812" y="95" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">already applied</text>
     <!-- Dead-letter queue -->
     <rect x="176" y="213" width="140" height="50" rx="9" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="246" y="234" font-size="12.5" font-weight="600">Dead-letter</text>
-    <text x="246" y="251" font-size="12.5" font-weight="600">queue</text>
+    <text x="246" y="234" font-size="12.5" font-weight="600" text-anchor="middle">Dead-letter</text>
+    <text x="246" y="251" font-size="12.5" font-weight="600" text-anchor="middle">queue</text>
     <!-- Conflict resolution -->
     <rect x="573" y="213" width="150" height="50" rx="9" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="648" y="234" font-size="12" font-weight="600">Conflict resolution</text>
-    <text x="648" y="251" font-size="11" fill="var(--c-text-soft)">LWW or CRDT</text>
+    <text x="648" y="234" font-size="12" font-weight="600" text-anchor="middle">Conflict resolution</text>
+    <text x="648" y="251" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">LWW or CRDT</text>
     <!-- Consumer domains -->
     <rect x="365" y="213" width="150" height="50" rx="9" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="2"/>
-    <text x="440" y="236" font-size="12.5" font-weight="700" fill="var(--c-teal)">Consumer domains</text>
-    <text x="440" y="252" font-size="11" fill="var(--c-text-soft)">exactly-once delivery</text>
+    <text x="440" y="236" font-size="12.5" font-weight="700" fill="var(--c-teal)" text-anchor="middle">Consumer domains</text>
+    <text x="440" y="252" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">exactly-once delivery</text>
   </g>
 </svg>
 
@@ -101,6 +102,9 @@ Every sync message carries a metadata envelope that the control plane evaluates 
 | `x-geometry-precision` | int | no | Coordinate decimal places; defaults to CRS profile above |
 | `x-security-level` | enum | yes | `public \| internal \| confidential \| restricted`; gates routing |
 | `x-mtls-cert-issuer` | string | yes | Issuing CA; must equal `enterprise-pki` for the message to be forwarded |
+
+<svg viewBox="-1.7 -11.7 863.08 292.9" role="img" aria-labelledby="sync-tombstone-t sync-tombstone-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="sync-tombstone-t">Why a deletion has to be a record, and what happens when it expires too early</title><desc id="sync-tombstone-d">A producer deletes a feature and emits an explicit tombstone record keyed on the feature id. A consumer rebuilding from the compacted feed reads the tombstone and correctly omits the feature. A second consumer, offline for longer than the tombstone retention, rebuilds after the tombstone has been compacted away — it sees no record for that feature at all, which is indistinguishable from not yet delivered, and resurrects a feature that was deleted. Tombstone retention therefore has to exceed the longest permitted consumer lag, and that lag has to be a published property of the feed.</desc><defs><marker id="sync-tombstone-a-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-teal)"/></marker><marker id="sync-tombstone-a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-green)"/></marker><marker id="sync-tombstone-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker><marker id="sync-tombstone-a-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-danger)"/></marker></defs><rect x="-1.7" y="-11.7" width="863.08" height="292.9" fill="var(--c-bg)"/><rect x="10" y="0" width="194.92" height="40" rx="8" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="107.46" y="24" font-size="11.2" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Producer</text><line x1="107.46" y1="44" x2="107.46" y2="270" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/><rect x="224.92" y="0" width="194.92" height="40" rx="8" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="322.38" y="24" font-size="11.2" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Compacted feed</text><line x1="322.38" y1="44" x2="322.38" y2="270" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/><rect x="439.84" y="0" width="194.92" height="40" rx="8" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="537.3" y="24" font-size="11.2" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Live consumer</text><line x1="537.3" y1="44" x2="537.3" y2="270" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/><rect x="654.76" y="0" width="194.92" height="40" rx="8" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.7"/><text x="752.22" y="24" font-size="11.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Lagging consumer</text><line x1="752.22" y1="44" x2="752.22" y2="270" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/><line x1="111.46" y1="62" x2="318.38" y2="62" stroke="var(--c-teal)" stroke-width="1.7" fill="none" marker-end="url(#sync-tombstone-a-brand)"/><text x="214.92" y="54" font-size="9.4" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">tombstone: id, null</text><line x1="326.38" y1="102" x2="533.3" y2="102" stroke="var(--c-green)" stroke-width="1.7" fill="none" marker-end="url(#sync-tombstone-a-ok)"/><text x="429.84" y="94" font-size="9.4" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">delivered — feature omitted</text><line x1="326.38" y1="142" x2="318.38" y2="142" stroke="var(--c-amber)" stroke-width="1.7" fill="none" marker-end="url(#sync-tombstone-a-warn)"/><text x="322.38" y="134" font-size="9.4" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">retention elapses, tombstone compacted</text><line x1="326.38" y1="182" x2="748.22" y2="182" stroke="var(--c-danger)" stroke-width="1.7" fill="none" marker-end="url(#sync-tombstone-a-bad)"/><text x="537.3" y="174" font-size="9.4" fill="var(--c-danger)" text-anchor="middle" font-weight="700">rebuild sees no record at all</text><line x1="756.22" y1="222" x2="748.22" y2="222" stroke="var(--c-danger)" stroke-width="1.7" fill="none" marker-end="url(#sync-tombstone-a-bad)"/><text x="752.22" y="214" font-size="9.4" fill="var(--c-danger)" text-anchor="middle" font-weight="700">deleted feature resurrected</text><text x="752.22" y="236" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">absence ≠ deletion</text></svg>
+
 
 Schema validation at the ingestion boundary is non-negotiable. Domain sync protocols enforce the versioned contracts defined by [Schema Contracts for Vector/Tile Data](https://www.geospatialdatamesh.org/federated-ownership-routing-architecture/schema-contracts-for-vectortile-data/), which fix the acceptable geometries, coordinate reference systems, attribute types, and topology rules before a payload is allowed onto the wire. Validation logic must include CRS normalization gates that reject non-conforming projections, topology checks that flag self-intersecting polygons and invalid ring orientations, tile-boundary alignment checks that snap MVT coordinates to grid thresholds, and backward-compatibility enforcement using semantic versioning for every contract update.
 
@@ -184,6 +188,32 @@ These baselines are the contract the control plane is held to. Each metric carri
 | Watermark recovery after failover | < 30 s | > 120 s | Verify state-store replication and offset commit |
 
 For high-throughput environments, prioritize low-latency paths for real-time telemetry while batching historical updates during off-peak windows, and apply spatial-index caching, connection pooling, and protocol-buffer serialization to hold routing overhead under the 100 ms target. External consumer traffic should enter through [API Gateway Mapping for GIS Services](https://www.geospatialdatamesh.org/federated-ownership-routing-architecture/api-gateway-mapping-for-gis-services/), which translates REST/gRPC calls into internal sync topics while preserving spatial-context headers.
+
+## Ordering, Compaction, and What Replay Actually Restores
+
+A sync protocol is judged by what a consumer holds after a replay, and that depends on two properties most designs leave implicit: what ordering guarantee the feed provides, and whether the feed's history is complete or compacted.
+
+**Ordering is per-partition, never global**, and spatial feeds make this consequential in a way that generic event streams do not. If a topic is partitioned by bounding box, updates to one region arrive in order and updates to different regions have no defined relative order — which is correct and efficient, because two regions genuinely do not interact. But a consumer that maintains a global index and assumes total ordering will apply a later update to region A before an earlier one to region B and produce an index that never existed. The contract must state the partitioning key and the ordering it implies, and consumers must build state per partition rather than globally.
+
+**Compaction changes what replay means.** A compacted feed retains only the latest record per key, so replaying it reconstructs current state and nothing else — no history, no intermediate versions, no record that a feature was ever different. A retained feed keeps every record, so replay reconstructs any point in time at the cost of unbounded growth. Neither is wrong, but they answer different questions, and a consumer that needs point-in-time reproduction cannot get it from a compacted feed no matter how far back it seeks.
+
+| Feed shape | Replay reconstructs | Storage | Right for |
+| --- | --- | --- | --- |
+| Compacted by feature id | Current state only | Bounded by feature count | Cache and index rebuilds |
+| Retained, time-bounded | Any point within the window | Bounded by window × rate | Recent audit; late-joining consumers |
+| Retained, unbounded | Any point in history | Grows without limit | Regulatory reproduction |
+| Compacted + periodic snapshot | Current state, plus snapshot points | Bounded, with checkpoints | The usual compromise |
+
+<svg viewBox="-11 -11.7 563.52 227.7" role="img" aria-labelledby="sync-replay-t sync-replay-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="sync-replay-t">What a replay actually restores, by feed shape</title><desc id="sync-replay-d">Four feed shapes and what replaying each one reconstructs. A feed compacted by feature id restores current state only, with storage bounded by feature count, which suits cache and index rebuilds. A time-bounded retained feed restores any point inside its window. An unbounded retained feed restores any point in history at the cost of unbounded growth, which is what regulatory reproduction requires. Compaction plus periodic snapshots restores current state and the snapshot points, bounded, and is the usual compromise. A consumer needing point-in-time reproduction cannot get it from a compacted feed however far back it seeks.</desc><rect x="-11" y="-11.7" width="563.52" height="227.7" fill="var(--c-bg)"/><rect x="144.82" y="0" width="132" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="210.82" y="23" font-size="11.6" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Replay restores</text><rect x="276.82" y="0" width="132" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="342.82" y="23" font-size="11.6" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Storage</text><rect x="408.82" y="0" width="132" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="474.82" y="23" font-size="11.6" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Right for</text><text x="132.82" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Compacted by id</text><line x1="0" y1="85" x2="540.82" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="172.8" y="55" width="76.03" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.4"/><text x="210.82" y="69.5" font-size="9.8" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">current only</text><text x="342.82" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">bounded by features</text><text x="474.82" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">cache &amp; index rebuild</text><text x="132.82" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Retained, windowed</text><line x1="0" y1="125" x2="540.82" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="210.82" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">any point in window</text><text x="342.82" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">window × rate</text><text x="474.82" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">recent audit</text><text x="132.82" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Retained, unbounded</text><line x1="0" y1="165" x2="540.82" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="167.4" y="135" width="86.83" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="210.82" y="149.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">any point ever</text><rect x="301.94" y="135" width="81.74" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="342.82" y="149.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">grows forever</text><text x="474.82" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">regulatory reproduction</text><text x="132.82" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Compacted + snapshots</text><line x1="0" y1="205" x2="540.82" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="210.82" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">current + checkpoints</text><text x="342.82" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">bounded</text><text x="474.82" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">the usual compromise</text></svg>
+
+
+The tombstone question follows directly. A deleted feature must appear in the feed as an explicit deletion record, not as an absence — because absence is indistinguishable from "not yet delivered", and a consumer rebuilding from a compacted feed with no tombstone will resurrect every feature ever deleted. The tombstone's retention must then be at least as long as the longest permitted consumer lag, or a consumer that was offline across the retention window rebuilds with deleted features present and no way to know.
+
+**Late and out-of-order arrivals** need a declared policy rather than an implicit one. A sensor feed that delivers an observation timestamped an hour ago, after later observations have already been applied, forces a choice: apply it anyway and let the newest write win by arrival, or reject it as late and record the rejection. The first produces state that depends on network timing; the second loses data. The workable middle is a declared lateness window inside which out-of-order records are merged by event time, and outside which they are routed to a separate correction path that a human or a backfill can act on deliberately.
+
+A final note on consumer lag as a contract term. Because tombstone retention, compaction cadence, and the lateness window all bound how far behind a consumer may fall and still rebuild correctly, the maximum permitted lag is a published property of the feed rather than an operational detail. A consumer that exceeds it cannot resume from its last offset and must rebuild from a snapshot — which is a supported operation, but only if the feed says so in advance and the snapshot exists.
+
+None of these properties can be discovered by a consumer at runtime, which is the reason they belong in the feed's published contract rather than in an operations document. A consumer designing its rebuild strategy needs to know, before it writes any code, whether replay reconstructs history or only current state, what ordering it may assume within and across partitions, how long tombstones persist, and how far it may fall behind before a snapshot rebuild becomes mandatory. Every one of those is a property the producer chose and can state in a line; leaving them implicit means each consumer discovers them separately, usually during an incident, and usually by finding that their assumption was the wrong one.
 
 ## Governance & Compliance Notes
 

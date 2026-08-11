@@ -6,7 +6,7 @@ Encoding the lifecycle as a state machine with explicit guards turns governance 
 
 *Figure — A guarded lifecycle state machine advancing a spatial product from Experimental to Archived.*
 
-<svg viewBox="0 0 880 300" role="img" aria-labelledby="lc-title lc-desc" xmlns="http://www.w3.org/2000/svg" style="max-width:880px;width:100%;height:auto;margin:1.5rem auto;display:block;font-family:var(--font-sans)">
+<svg viewBox="4 86 842 170" role="img" aria-labelledby="lc-title lc-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin:1.5rem auto;display:block;font-family:var(--font-sans)">
   <title id="lc-title">Spatial product lifecycle state machine with transition guards</title>
   <desc id="lc-desc">Four states run left to right: Experimental (unstable, no SLA), Production (SLA enforced), Deprecated (read-only, consumer notice), and Archived (cold storage). An arrow from Experimental to Production is guarded by SLA met; an arrow from Production to Deprecated is guarded by consumer notice sent; an arrow from Deprecated to Archived is guarded by a 90-day sunset elapsed. Each transition is evaluated by an OPA policy and applied in CI.</desc>
   <defs>
@@ -14,11 +14,12 @@ Encoding the lifecycle as a state machine with explicit guards turns governance 
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="4" y="86" width="842" height="170" fill="var(--c-bg)"/>
   <!-- guard labels above the arrows -->
   <g text-anchor="middle" fill="var(--c-text-soft)">
-    <text x="205" y="112" font-size="11" font-weight="600">SLA met</text>
-    <text x="425" y="112" font-size="11" font-weight="600">notice sent</text>
-    <text x="645" y="112" font-size="11" font-weight="600">sunset elapsed</text>
+    <text x="205" y="112" font-size="11" font-weight="600" text-anchor="middle">SLA met</text>
+    <text x="425" y="112" font-size="11" font-weight="600" text-anchor="middle">notice sent</text>
+    <text x="645" y="112" font-size="11" font-weight="600" text-anchor="middle">sunset elapsed</text>
   </g>
   <!-- transition arrows -->
   <g fill="none" stroke="currentColor" stroke-width="1.7">
@@ -29,17 +30,17 @@ Encoding the lifecycle as a state machine with explicit guards turns governance 
   <!-- states -->
   <g text-anchor="middle">
     <rect x="20" y="132" width="150" height="62" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.8"/>
-    <text x="95" y="160" font-size="13" font-weight="700" fill="currentColor">Experimental</text>
-    <text x="95" y="180" font-size="10.5" fill="var(--c-text-soft)">unstable · no SLA</text>
+    <text x="95" y="160" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">Experimental</text>
+    <text x="95" y="180" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">unstable · no SLA</text>
     <rect x="240" y="132" width="150" height="62" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="315" y="160" font-size="13" font-weight="700" fill="currentColor">Production</text>
-    <text x="315" y="180" font-size="10.5" fill="var(--c-text-soft)">SLA enforced</text>
+    <text x="315" y="160" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">Production</text>
+    <text x="315" y="180" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">SLA enforced</text>
     <rect x="460" y="132" width="150" height="62" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.8"/>
-    <text x="535" y="160" font-size="13" font-weight="700" fill="currentColor">Deprecated</text>
-    <text x="535" y="180" font-size="10.5" fill="var(--c-text-soft)">read-only · notice</text>
+    <text x="535" y="160" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">Deprecated</text>
+    <text x="535" y="180" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">read-only · notice</text>
     <rect x="680" y="132" width="150" height="62" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="755" y="160" font-size="13" font-weight="700" fill="currentColor">Archived</text>
-    <text x="755" y="180" font-size="10.5" fill="var(--c-text-soft)">cold storage</text>
+    <text x="755" y="160" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle">Archived</text>
+    <text x="755" y="180" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">cold storage</text>
   </g>
   <text x="440" y="238" text-anchor="middle" font-size="11.5" fill="var(--c-text-soft)">each edge: guard evaluated by opa eval, applied in CI, written back to catalog lifecycle_stage</text>
 </svg>
@@ -97,6 +98,9 @@ allow if {
 
 Build the decision input from the catalog and SLA metrics, then let `opa eval` render the allow/deny. This is the gate that keeps a product out of production before its SLA is met:
 
+<svg viewBox="-11.7 -12 833.18 224.9" role="img" aria-labelledby="lc-guard-t lc-guard-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="lc-guard-t">The preconditions a transition guard evaluates, and which one blocks retirement</title><desc id="lc-guard-d">A proposed transition is checked against four preconditions: the transition is legal for the current state, the CI gates for the target state have passed, a named successor version exists where the target requires one, and the set of active callers of this version is empty. Only when all four hold does the catalog record the new state. Each precondition drops onto a rail ending in an unchanged state, because a transition is atomic — a failure leaves the product exactly where it was rather than in an intermediate state no rule describes.</desc><defs><marker id="lc-guard-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="lc-guard-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-12" width="833.18" height="224.9" fill="var(--c-bg)"/><rect x="0" y="0" width="125.05" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="62.52" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Legal transition</text><text x="62.52" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">for current state</text><rect x="171.05" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="229.05" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">CI gates</text><text x="229.05" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">target-state checks</text><rect x="340.93" y="0" width="136.05" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="408.95" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Successor named</text><text x="408.95" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">where required</text><rect x="528.67" y="0" width="118.77" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="588.05" y="31" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Callers = 0</text><text x="588.05" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">from access telemetry</text><rect x="693.44" y="0" width="116.04" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/><text x="751.46" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">State recorded</text><text x="751.46" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">atomic catalog write</text><line x1="129.05" y1="33" x2="167.05" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#lc-guard-a-muted)"/><text x="148.05" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">legal</text><line x1="291.05" y1="33" x2="336.93" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#lc-guard-a-muted)"/><text x="313.99" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">passed</text><line x1="480.98" y1="33" x2="524.67" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#lc-guard-a-muted)"/><text x="502.82" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">named</text><line x1="651.44" y1="33" x2="689.44" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#lc-guard-a-muted)"/><text x="670.44" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">quiet</text><line x1="62.52" y1="66" x2="62.52" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="68.52" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">illegal hop</text><line x1="408.95" y1="66" x2="408.95" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="414.95" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">no successor</text><line x1="588.05" y1="66" x2="588.05" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="594.05" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">still in use</text><line x1="62.52" y1="168" x2="653.48" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#lc-guard-a-warn)"/><rect x="659.48" y="135" width="150" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.9"/><text x="734.48" y="164" font-size="12.5" fill="var(--c-danger)" text-anchor="middle" font-weight="700">State unchanged</text><text x="734.48" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">no intermediate state exists</text></svg>
+
+
 ```bash
 cat > input.json <<'JSON'
 {
@@ -151,6 +155,9 @@ curl -sf "${CATALOG_API}/products/${PRODUCT_ID}" | jq -r '.properties.lifecycle_
 ### 4. Wire the transition into CI
 
 Run the guarded script on merge so a stage change is a reviewed, audited pull request rather than a console edit. The version bump that accompanies a promotion follows [Versioning Spatial Data Contracts with SemVer](https://www.geospatialdatamesh.org/geospatial-data-mesh-fundamentals/data-contracts-for-spatial-products/versioning-spatial-data-contracts-with-semver/):
+
+<svg viewBox="-8 -32.54 622.9 224.14" role="img" aria-labelledby="lc-callers-t lc-callers-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="lc-callers-t">Reading a deprecation from caller volume rather than from an announcement</title><desc id="lc-callers-d">Weekly call volume against a deprecated version across a sunset window, in thousands of requests. Week one carries 412 thousand calls, week four 288, week eight 96, week twelve 31, and week sixteen 4. The dashed line marks the threshold below which retirement is considered, but the decision is made on the caller count reaching zero rather than on volume alone — a single remaining integration issuing four thousand calls a week is still an integration that breaks on sunset day. The curve is the progress signal a mailing list cannot provide.</desc><rect x="-8" y="-32.54" width="622.9" height="224.14" fill="var(--c-bg)"/><text x="97.43" y="14.5" font-size="10.4" fill="currentColor" text-anchor="end">week 1 · deprecated</text><rect x="109.43" y="0" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="109.43" y="0" width="366.22" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="519.43" y="14.5" font-size="10" fill="var(--c-danger)" font-weight="700">412k</text><text x="97.43" y="52.5" font-size="10.4" fill="currentColor" text-anchor="end">week 4 · header live</text><rect x="109.43" y="38" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="109.43" y="38" width="256" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="519.43" y="52.5" font-size="10" fill="var(--c-danger)" font-weight="700">288k</text><text x="97.43" y="90.5" font-size="10.4" fill="currentColor" text-anchor="end">week 8 · review</text><rect x="109.43" y="76" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="109.43" y="76" width="85.33" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="519.43" y="90.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">96k</text><text x="97.43" y="128.5" font-size="10.4" fill="currentColor" text-anchor="end">week 12 · throttled</text><rect x="109.43" y="114" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="109.43" y="114" width="27.56" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="519.43" y="128.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">31k</text><text x="97.43" y="166.5" font-size="10.4" fill="currentColor" text-anchor="end">week 16 · sunset</text><rect x="109.43" y="152" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="109.43" y="152" width="3.56" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="519.43" y="166.5" font-size="10" fill="var(--c-green-text)" font-weight="700">4k</text><text x="555.75" y="166.5" font-size="9" fill="var(--c-text-soft)">1 caller left</text><line x1="127.21" y1="-10" x2="127.21" y2="180" stroke="var(--c-danger)" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><text x="127.21" y="-15" font-size="9.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">review threshold</text></svg>
+
 
 ```yaml
 # .github/workflows/lifecycle.yml
@@ -221,6 +228,14 @@ Deprecated is read-only, not gone: the product keeps serving so pinned consumers
 ### How do I roll a transition back if a promotion was wrong?
 
 Run the script with `TARGET_STAGE` set to the previous stage; the same guard evaluates the reverse edge, and the idempotency key on the reversed `from->to` pair makes the rollback safe to retry. Because every transition is a catalog write with a key, the lineage of stage changes is fully reconstructable for audit.
+
+### How does the transition job know whether anyone is still using the version it is about to retire?
+
+From access telemetry, not from a record of who was notified. Every request to an output port carries a caller identity from the zero-trust layer, so the set of active consumers of a specific version is a query over the last N days rather than an estimate — and that query belongs in the transition guard as a hard precondition. A move to `Archived` with a non-empty caller set should fail the guard and report the callers, so retirement cannot proceed on the assumption that an announcement was read. The same query, run continuously through the deprecation window, is the progress signal that tells you whether the sunset date is realistic while there is still time to change it.
+
+### Should a failed transition leave the product in its old state or an intermediate one?
+
+Its old state, always. A transition is a single guarded step with no partial outcome: either every precondition passed and the catalog now records the new state, or nothing changed and the product remains exactly where it was. Introducing an intermediate `promoting` or `deprecating` state to represent a transition in flight is tempting and creates a class of failure with no owner — a product stuck mid-transition that neither the old rules nor the new ones describe, and that no guard is written to move. Keep the state machine's states meaningful to consumers, keep transitions atomic, and let a failed transition be an ordinary retry rather than a recovery procedure.
 
 ## Related
 

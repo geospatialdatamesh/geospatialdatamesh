@@ -6,7 +6,7 @@ Enterprise geospatial operations require a disciplined transition from monolithi
 
 *Figure — The managed lifecycle of a spatial product; each transition is gated by quality checks and deprecation windows.*
 
-<svg viewBox="0 0 880 230" role="img" aria-labelledby="lc-title lc-desc" xmlns="http://www.w3.org/2000/svg" style="max-width:880px;margin:1.5rem auto;display:block;font-family:var(--font-sans)">
+<svg viewBox="10 76 871 98" role="img" aria-labelledby="lc-title lc-desc" xmlns="http://www.w3.org/2000/svg" style="margin:1.5rem auto;display:block;font-family:var(--font-sans)">
   <title id="lc-title">The managed lifecycle of a spatial product as a gated state machine</title>
   <desc id="lc-desc">A spatial product enters at an experimental state and advances left to right through four states — Experimental, Production, Deprecated, Archived — before retiring. Each transition is an explicit gated event: Experimental is promoted to Production after quality gates pass, Production becomes Deprecated when superseded by a successor version, and Deprecated becomes Archived once the deprecation window elapses.</desc>
   <defs>
@@ -14,6 +14,7 @@ Enterprise geospatial operations require a disciplined transition from monolithi
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="10" y="76" width="871" height="98" fill="var(--c-bg)"/>
   <!-- terminals -->
   <circle cx="34" cy="125" r="8" fill="currentColor"/>
   <circle cx="856" cy="125" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -28,40 +29,40 @@ Enterprise geospatial operations require a disciplined transition from monolithi
   </g>
   <!-- transition labels -->
   <g text-anchor="middle" fill="var(--c-text-soft)" font-size="10" font-weight="600">
-    <text x="232" y="112">promote</text>
-    <text x="232" y="149">gates pass</text>
-    <text x="442" y="112">superseded</text>
-    <text x="442" y="149">by successor</text>
-    <text x="652" y="112">window</text>
-    <text x="652" y="149">elapsed</text>
+    <text x="232" y="112" text-anchor="middle">promote</text>
+    <text x="232" y="149" text-anchor="middle">gates pass</text>
+    <text x="442" y="112" text-anchor="middle">superseded</text>
+    <text x="442" y="149" text-anchor="middle">by successor</text>
+    <text x="652" y="112" text-anchor="middle">window</text>
+    <text x="652" y="149" text-anchor="middle">elapsed</text>
   </g>
   <!-- Experimental -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="58" y="92" width="140" height="66" rx="10" fill="var(--c-surface-2)" stroke="var(--c-text-soft)" stroke-width="1.6"/>
-    <text x="128" y="117" font-size="13" font-weight="700">Experimental</text>
-    <text x="128" y="134" font-size="9.5" fill="var(--c-text-soft)">pre-production</text>
-    <text x="128" y="148" font-size="9.5" fill="var(--c-text-soft)">breaking changes ok</text>
+    <text x="128" y="117" font-size="13" font-weight="700" text-anchor="middle">Experimental</text>
+    <text x="128" y="134" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">pre-production</text>
+    <text x="128" y="148" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">breaking changes ok</text>
   </g>
   <!-- Production -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="268" y="92" width="140" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2.2"/>
-    <text x="338" y="117" font-size="13" font-weight="700">Production</text>
-    <text x="338" y="134" font-size="9.5" fill="var(--c-text-soft)">SLA-bound</text>
-    <text x="338" y="148" font-size="9.5" fill="var(--c-text-soft)">CI/CD writes only</text>
+    <text x="338" y="117" font-size="13" font-weight="700" text-anchor="middle">Production</text>
+    <text x="338" y="134" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">SLA-bound</text>
+    <text x="338" y="148" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">CI/CD writes only</text>
   </g>
   <!-- Deprecated -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="478" y="92" width="140" height="66" rx="10" fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="2.2"/>
-    <text x="548" y="117" font-size="13" font-weight="700">Deprecated</text>
-    <text x="548" y="134" font-size="9.5" fill="var(--c-text-soft)">read-only</text>
-    <text x="548" y="148" font-size="9.5" fill="var(--c-text-soft)">migration window</text>
+    <text x="548" y="117" font-size="13" font-weight="700" text-anchor="middle">Deprecated</text>
+    <text x="548" y="134" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">read-only</text>
+    <text x="548" y="148" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">migration window</text>
   </g>
   <!-- Archived -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="688" y="92" width="140" height="66" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/>
-    <text x="758" y="117" font-size="13" font-weight="700">Archived</text>
-    <text x="758" y="134" font-size="9.5" fill="var(--c-text-soft)">cold storage</text>
-    <text x="758" y="148" font-size="9.5" fill="var(--c-text-soft)">routes released</text>
+    <text x="758" y="117" font-size="13" font-weight="700" text-anchor="middle">Archived</text>
+    <text x="758" y="134" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">cold storage</text>
+    <text x="758" y="148" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">routes released</text>
   </g>
 </svg>
 
@@ -224,12 +225,13 @@ spec:
       <path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="880" height="400" fill="var(--c-bg)"/>
   <!-- Experimental artifact -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="20" y="58" width="150" height="66" rx="10" fill="var(--c-surface-2)" stroke="var(--c-text-soft)" stroke-width="1.6"/>
-    <text x="95" y="84" font-size="12.5" font-weight="700">Experimental</text>
-    <text x="95" y="100" font-size="12.5" font-weight="700">artifact</text>
-    <text x="95" y="116" font-size="9.5" fill="var(--c-text-soft)">candidate vN</text>
+    <text x="95" y="84" font-size="12.5" font-weight="700" text-anchor="middle">Experimental</text>
+    <text x="95" y="100" font-size="12.5" font-weight="700" text-anchor="middle">artifact</text>
+    <text x="95" y="116" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">candidate vN</text>
   </g>
   <!-- Promotion gates container -->
   <rect x="206" y="32" width="262" height="120" rx="12" fill="none" stroke="var(--c-teal)" stroke-width="1.8"/>
@@ -237,19 +239,19 @@ spec:
   <g font-size="10" font-weight="600" text-anchor="middle">
     <g>
       <rect x="220" y="66" width="112" height="30" rx="7" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.6"/>
-      <text x="276" y="85" fill="currentColor">Quality regression</text>
+      <text x="276" y="85" fill="currentColor" text-anchor="middle">Quality regression</text>
     </g>
     <g>
       <rect x="342" y="66" width="112" height="30" rx="7" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.6"/>
-      <text x="398" y="85" fill="currentColor">Topology valid</text>
+      <text x="398" y="85" fill="currentColor" text-anchor="middle">Topology valid</text>
     </g>
     <g>
       <rect x="220" y="106" width="112" height="30" rx="7" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.6"/>
-      <text x="276" y="125" fill="currentColor">CRS allowlist</text>
+      <text x="276" y="125" fill="currentColor" text-anchor="middle">CRS allowlist</text>
     </g>
     <g>
       <rect x="342" y="106" width="112" height="30" rx="7" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.6"/>
-      <text x="398" y="125" fill="currentColor">Cosign verify</text>
+      <text x="398" y="125" fill="currentColor" text-anchor="middle">Cosign verify</text>
     </g>
   </g>
   <!-- Immutable registry (cylinder) -->
@@ -259,9 +261,9 @@ spec:
     <text x="600" y="82" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">Immutable registry</text>
     <g text-anchor="middle" font-size="9.5" font-weight="600">
       <rect x="540" y="92" width="120" height="22" rx="5" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.6"/>
-      <text x="600" y="107" fill="currentColor">vN — newly promoted</text>
+      <text x="600" y="107" fill="currentColor" text-anchor="middle">vN — newly promoted</text>
       <rect x="540" y="120" width="120" height="22" rx="5" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.6"/>
-      <text x="600" y="135" fill="currentColor">vN-1 — kept (rollback)</text>
+      <text x="600" y="135" fill="currentColor" text-anchor="middle">vN-1 — kept (rollback)</text>
     </g>
   </g>
   <!-- forward arrows (top band) -->
@@ -270,23 +272,23 @@ spec:
     <line x1="468" y1="99" x2="518" y2="99" marker-end="url(#promo-arrow)"/>
   </g>
   <g text-anchor="middle" fill="var(--c-text-soft)" font-size="9.5" font-weight="600">
-    <text x="187" y="82">promote</text>
-    <text x="493" y="91">publish vN</text>
-    <text x="493" y="113">(append-only)</text>
+    <text x="187" y="82" text-anchor="middle">promote</text>
+    <text x="493" y="91" text-anchor="middle">publish vN</text>
+    <text x="493" y="113" text-anchor="middle">(append-only)</text>
   </g>
   <!-- GitOps controller -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="300" y="252" width="200" height="72" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="2.2"/>
-    <text x="400" y="282" font-size="12.5" font-weight="700">GitOps controller</text>
-    <text x="400" y="300" font-size="9.5" fill="var(--c-text-soft)">automated sync · self-heal</text>
-    <text x="400" y="314" font-size="9.5" fill="var(--c-text-soft)">prune · atomic swap</text>
+    <text x="400" y="282" font-size="12.5" font-weight="700" text-anchor="middle">GitOps controller</text>
+    <text x="400" y="300" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">automated sync · self-heal</text>
+    <text x="400" y="314" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">prune · atomic swap</text>
   </g>
   <!-- Production route -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="600" y="252" width="200" height="72" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2.2"/>
-    <text x="700" y="282" font-size="12.5" font-weight="700">Production route</text>
-    <text x="700" y="300" font-size="9.5" fill="var(--c-text-soft)">serves vN · SLA-bound</text>
-    <text x="700" y="314" font-size="9.5" fill="var(--c-text-soft)">consumer-facing</text>
+    <text x="700" y="282" font-size="12.5" font-weight="700" text-anchor="middle">Production route</text>
+    <text x="700" y="300" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">serves vN · SLA-bound</text>
+    <text x="700" y="314" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">consumer-facing</text>
   </g>
   <!-- registry -> controller -->
   <path d="M600 152 C 600 210, 470 200, 410 246" fill="none" stroke="currentColor" stroke-width="1.7" marker-end="url(#promo-arrow)"/>
@@ -296,7 +298,7 @@ spec:
   <text x="548" y="274" text-anchor="middle" fill="var(--c-text-soft)" font-size="9.5" font-weight="600">atomic swap</text>
   <!-- rollback path -->
   <path d="M700 324 C 700 372, 400 372, 400 328" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#promo-arrow-amber)"/>
-  <text x="550" y="368" text-anchor="middle" fill="#c2410c" font-size="9.5" font-weight="700">rollback — re-point route to vN-1 (still in registry)</text>
+  <text x="550" y="368" text-anchor="middle" fill="var(--c-amber-text)" font-size="9.5" font-weight="700">rollback — re-point route to vN-1 (still in registry)</text>
 </svg>
 
 ## Diagnostic Runbook
@@ -324,6 +326,32 @@ Spatial products instrument standardized telemetry — tile cache hit ratios, ra
 | Deprecation window honored | 100% | Any early archival | Halt archival job, restore read route |
 
 To diagnose an SLA breach, correlate `spatial_tile_latency_seconds` with `opa_evaluation_duration_seconds` — high latency in both points to a gateway policy misconfiguration. Confirm the declared manifest schema matches the live tile or vector payload via the contract validation pipeline, then apply automated scaling through a Horizontal Pod Autoscaler with custom metrics. If breaches persist beyond 15 minutes, trigger circuit-breaker routing to a fallback static tileset and notify the domain stewards.
+
+## Deprecation That Consumers Can Actually Act On
+
+Deprecation is the lifecycle state that most often exists in name only. A product is marked `Deprecated`, an announcement goes out, a sunset date is set — and on the sunset date half the consumers are still calling it, because nothing in the process ever told them they were consumers. Making deprecation work is less about policy than about knowing who is affected and giving them something specific to do.
+
+The first requirement is that **consumers are identified by telemetry, not by a mailing list**. Every request to an output port carries a caller identity from the zero-trust layer, so the set of active consumers of a version is a query, not an estimate. That query is what turns "we announced it" into "these eleven services called this version in the last 30 days, and these three still are". A deprecation whose consumer list is derived from a wiki page is a deprecation that will overrun.
+
+The second is that **the sunset window is a function of the consumer's release cadence, not the producer's convenience**. A consumer that ships weekly can migrate inside a month; one that ships quarterly under change control cannot, and setting a 30-day window for them guarantees either a breach or an emergency extension that teaches everyone that sunset dates are negotiable. Deriving the window from the slowest affected consumer's cadence — and publishing that derivation — makes the date credible.
+
+| Deprecation element | Weak form | Form that works |
+| --- | --- | --- |
+| Consumer identification | Announcement to a list | Query over caller identity in access telemetry |
+| Sunset window | Fixed 90 days for everything | Two cycles of the slowest affected consumer |
+| Migration target | "Use the new version" | Named successor version, with a diff |
+| Progress signal | Nothing until the date | Per-consumer call volume against the deadline |
+| Enforcement | Turn it off | Escalating: warning header, then throttle, then error |
+| Rollback | None | Successor stays parallel until the last caller moves |
+
+<svg viewBox="-15 -61.38 777.05 148.07" role="img" aria-labelledby="splm-sunset-t splm-sunset-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="splm-sunset-t">Graduated deprecation, so risk is spread across the window instead of landing on one date</title><desc id="splm-sunset-d">Five stages across a deprecation window. At day zero the successor publishes and both versions run in parallel. From day seven every response to the old version carries a deprecation header, so a consumer reading its own logs finds out without being told. At day thirty the per-consumer call volume is reviewed against the deadline and the window is extended if the slowest consumer cannot make it. From day sixty the old version is deliberately and visibly throttled, which is impossible to ignore and breaks nothing. Only at the sunset date does it return an error, and only once the caller set is empty.</desc><defs><marker id="splm-sunset-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker></defs><rect x="-15" y="-61.38" width="777.05" height="148.07" fill="var(--c-bg)"/><line x1="0" y1="0" x2="747.05" y2="0" stroke="var(--c-text-soft)" stroke-width="2" fill="none" marker-end="url(#splm-sunset-a-muted)"/><circle cx="72.91" cy="0" r="7" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="0"/><line x1="72.91" y1="-8" x2="72.91" y2="-22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="72.91" y="-30" font-size="11.2" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Day 0 · successor live</text><text x="72.91" y="-44" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">both versions parallel</text><circle cx="218.72" cy="0" r="7" fill="var(--c-teal)" stroke="var(--c-teal)" stroke-width="0"/><line x1="218.72" y1="8" x2="218.72" y2="22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="218.72" y="40" font-size="11.2" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Day 7 · header</text><text x="218.72" y="55" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">deprecation on every response</text><circle cx="364.53" cy="0" r="7" fill="var(--c-azure)" stroke="var(--c-azure)" stroke-width="0"/><line x1="364.53" y1="-8" x2="364.53" y2="-22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="364.53" y="-30" font-size="11.2" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Day 30 · review</text><text x="364.53" y="-44" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">callers vs deadline</text><circle cx="510.34" cy="0" r="7" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="0"/><line x1="510.34" y1="8" x2="510.34" y2="22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="510.34" y="40" font-size="11.2" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Day 60 · throttle</text><text x="510.34" y="55" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">visible, breaks nothing</text><circle cx="656.15" cy="0" r="7" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="0"/><line x1="656.15" y1="-8" x2="656.15" y2="-22" stroke="var(--c-text-soft)" stroke-width="1.2" fill="none"/><text x="656.15" y="-30" font-size="11.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Sunset · error</text><text x="656.15" y="-44" font-size="9" fill="var(--c-text-soft)" text-anchor="middle">only when callers = 0</text><text x="364.53" y="74" font-size="9.6" fill="var(--c-text-soft)" text-anchor="middle" font-weight="650">The window is two cycles of the slowest affected consumer, not a fixed 90 days</text></svg>
+
+
+The third requirement is **graduated enforcement**, because a hard cutover concentrates all risk into one moment. The sequence that works starts with a deprecation header on every response, so a consumer that reads its own logs finds out without being told; moves to deliberate, well-labelled throttling that makes the deprecation impossible to ignore but does not break anything; and only then returns an error. Each stage is announced and each is reversible, so a consumer who genuinely cannot move has a visible opportunity to say so before the outage rather than during it.
+
+Finally, deprecation must name a **successor with a diff**. "Migrate to v2" is not actionable; "v2 renames `parcel_id` to `parcel_ref`, adds a required `survey_date`, and changes the storage CRS from `EPSG:32633` to `EPSG:4326`" is a work item a consumer can estimate. Where the successor's contract has been generated from a structural diff of the two versions, that list already exists — publishing it is the cheapest thing a producer can do to make a deprecation land on time.
+
+One organisational note: deprecation only works when the producing domain is not the only party with an interest in it finishing. Where a successor version exists but consumers have no deadline pressure, migration reliably stalls at eighty percent, and the producer is left maintaining two versions indefinitely. Publishing the per-consumer migration progress somewhere both sides can see it — call volume against the deadline, by caller identity — turns a producer's request into a shared, visible commitment, which is generally enough without any escalation at all.
 
 ## Governance & Compliance Notes
 

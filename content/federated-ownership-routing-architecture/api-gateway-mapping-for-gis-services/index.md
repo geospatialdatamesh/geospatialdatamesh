@@ -14,6 +14,7 @@ In an enterprise geospatial platform, the API gateway is the single point where 
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="760" height="470" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <line x1="380" y1="62" x2="380" y2="86" marker-end="url(#gw-arrow)"/>
     <line x1="380" y1="148" x2="380" y2="172" marker-end="url(#gw-arrow)"/>
@@ -25,34 +26,34 @@ In an enterprise geospatial platform, the API gateway is the single point where 
   <g text-anchor="middle" fill="currentColor">
     <!-- Consumer request -->
     <rect x="290" y="16" width="180" height="46" rx="9" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="380" y="44" font-size="14" font-weight="600">Consumer request</text>
+    <text x="380" y="44" font-size="14" font-weight="600" text-anchor="middle">Consumer request</text>
     <!-- Gateway -->
     <rect x="238" y="88" width="284" height="60" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="380" y="112" font-size="14.5" font-weight="700">API gateway</text>
-    <text x="380" y="132" font-size="12" fill="var(--c-text-soft)">mTLS · JWT · rate limit</text>
+    <text x="380" y="112" font-size="14.5" font-weight="700" text-anchor="middle">API gateway</text>
+    <text x="380" y="132" font-size="12" fill="var(--c-text-soft)" text-anchor="middle">mTLS · JWT · rate limit</text>
     <!-- Validate -->
     <rect x="252" y="174" width="256" height="56" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="380" y="200" font-size="13.5" font-weight="600">Validate contract</text>
-    <text x="380" y="218" font-size="12" fill="var(--c-text-soft)">schema · CRS · bbox extent</text>
+    <text x="380" y="200" font-size="13.5" font-weight="600" text-anchor="middle">Validate contract</text>
+    <text x="380" y="218" font-size="12" fill="var(--c-text-soft)" text-anchor="middle">schema · CRS · bbox extent</text>
     <!-- Router -->
     <rect x="288" y="256" width="184" height="58" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="380" y="281" font-size="13.5" font-weight="700">Path-prefix router</text>
-    <text x="380" y="300" font-size="12" fill="var(--c-text-soft)">precedence-ordered</text>
+    <text x="380" y="281" font-size="13.5" font-weight="700" text-anchor="middle">Path-prefix router</text>
+    <text x="380" y="300" font-size="12" fill="var(--c-text-soft)" text-anchor="middle">precedence-ordered</text>
     <!-- Vector backend -->
     <rect x="40" y="354" width="200" height="96" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="2"/>
-    <text x="140" y="380" font-size="12" font-weight="700" fill="var(--c-teal)" font-family="ui-monospace,monospace">/api/v1/vector</text>
-    <text x="140" y="406" font-size="13.5" font-weight="600">Vector domain</text>
-    <text x="140" y="426" font-size="11.5" fill="var(--c-text-soft)">WFS feature engine</text>
+    <text x="140" y="380" font-size="12" font-weight="700" fill="var(--c-teal)" font-family="ui-monospace,monospace" text-anchor="middle">/api/v1/vector</text>
+    <text x="140" y="406" font-size="13.5" font-weight="600" text-anchor="middle">Vector domain</text>
+    <text x="140" y="426" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">WFS feature engine</text>
     <!-- Raster backend -->
     <rect x="280" y="354" width="200" height="96" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="380" y="380" font-size="12" font-weight="700" fill="#c2410c" font-family="ui-monospace,monospace">/api/v1/raster</text>
-    <text x="380" y="406" font-size="13.5" font-weight="600">Raster domain</text>
-    <text x="380" y="426" font-size="11.5" fill="var(--c-text-soft)">tile &amp; mosaic engine</text>
+    <text x="380" y="380" font-size="12" font-weight="700" fill="var(--c-amber-text)" font-family="ui-monospace,monospace" text-anchor="middle">/api/v1/raster</text>
+    <text x="380" y="406" font-size="13.5" font-weight="600" text-anchor="middle">Raster domain</text>
+    <text x="380" y="426" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">tile &amp; mosaic engine</text>
     <!-- Geocode backend -->
     <rect x="520" y="354" width="200" height="96" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="620" y="380" font-size="12" font-weight="700" fill="#166534" font-family="ui-monospace,monospace">/api/v1/geocode</text>
-    <text x="620" y="406" font-size="13.5" font-weight="600">Geocode domain</text>
-    <text x="620" y="426" font-size="11.5" fill="var(--c-text-soft)">resolver + fallback chain</text>
+    <text x="620" y="380" font-size="12" font-weight="700" fill="var(--c-green-text)" font-family="ui-monospace,monospace" text-anchor="middle">/api/v1/geocode</text>
+    <text x="620" y="406" font-size="13.5" font-weight="600" text-anchor="middle">Geocode domain</text>
+    <text x="620" y="426" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">resolver + fallback chain</text>
   </g>
 </svg>
 
@@ -86,6 +87,9 @@ Every route the gateway exposes is governed by an explicit contract: the headers
 | Path prefix | Route | Yes | `/api/v1/{vector,raster,geocode,jobs}`; unmatched → `404` |
 | Geometry precision | Body | Yes | Coordinate decimals capped at 7 (≈1 cm) per [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946) |
 | `X-Spatial-Partition-Key` | Injected | Auto | Tenant-scoped spatial index key added at the edge |
+
+<svg viewBox="-11 -11.7 408.02 267.7" role="img" aria-labelledby="agw-generated-t agw-generated-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="agw-generated-t">What generating the route table guarantees that hand editing cannot</title><desc id="agw-generated-d">Five properties compared between a generated route table and a hand-edited one. Generation is deterministic, because the same manifests always compile to the same table, whereas hand editing makes precedence depend on file order and edit history. Generation guarantees completeness and non-overlap, and makes rollback a rebuild from a prior registry state rather than an act of memory. The final row is the operational one: every generated route traces to a manifest and its owner, while hand-edited tables accumulate routes with no discoverable rationale.</desc><rect x="-11" y="-11.7" width="408.02" height="267.7" fill="var(--c-bg)"/><rect x="120" y="0" width="132.66" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-green)" stroke-width="1.7"/><text x="186.33" y="23" font-size="11.6" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Generated</text><rect x="252.66" y="0" width="132.66" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-danger)" stroke-width="1.7"/><text x="318.99" y="23" font-size="11.6" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Hand-edited</text><text x="108" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Determinism</text><line x1="0" y1="85" x2="385.32" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="150.45" y="55" width="71.77" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="186.33" y="69.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">guaranteed</text><text x="318.99" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">depends on file order</text><text x="108" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Completeness</text><line x1="0" y1="125" x2="385.32" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="120.48" y="95" width="131.71" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="186.33" y="109.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">every endpoint routable</text><text x="318.99" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">registered but unwired</text><text x="108" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Non-overlap</text><line x1="0" y1="165" x2="385.32" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="140.21" y="135" width="92.24" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="186.33" y="149.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">compile failure</text><rect x="269.55" y="135" width="98.88" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="318.99" y="149.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">silent shadowing</text><text x="108" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Rollback</text><line x1="0" y1="205" x2="385.32" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="186.33" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">rebuild prior state</text><text x="318.99" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">remember what changed</text><text x="108" y="229.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Audit</text><line x1="0" y1="245" x2="385.32" y2="245" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="186.33" y="229.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">route → manifest → owner</text><rect x="280.98" y="215" width="76.03" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="318.99" y="229.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">no rationale</text></svg>
+
 
 Contract validation happens at the edge, before payloads traverse internal service boundaries. Middleware enforces strict JSON Schema validation for OGC API Features responses, GeoJSON geometry compliance, and protobuf-encoded tile payloads, intercepting malformed coordinates, invalid EPSG codes, and out-of-bounds tile requests with standardized `422` responses carrying machine-readable diagnostics. These checks are not duplicated guesswork — they reference the same versioned definitions enforced by [Schema Contracts for Vector/Tile Data](https://www.geospatialdatamesh.org/federated-ownership-routing-architecture/schema-contracts-for-vectortile-data/), so a geometry that passes producer-side CI also passes at the gateway. Transformation rules are compiled into declarative policies that strip sensitive metadata (PII, internal tracking IDs), normalize timestamps to ISO 8601 UTC, inject the tenant-scoped `X-Spatial-Partition-Key`, and enforce geometry validity before the request is routed.
 
@@ -195,6 +199,31 @@ The gateway carries thin, predictable overhead; the heavy work belongs to the do
 | 5xx rate (gateway-origin) | `< 0.1%` | `> 1%` for 5m | Trip breaker to fallback tier; page on-call |
 
 Holding these baselines relies on geographic affinity routing, HTTP/2 connection multiplexing, and edge caching for tile-matrix metadata. Cache invalidation must stay event-driven, triggered by domain-ownership registry updates or schema-contract version bumps rather than fixed expiry, so that a stale route is corrected within the sync-drift budget above.
+
+## Route Table Generation, Not Route Table Editing
+
+The failure mode that defines a mature gateway layer is not a wrong route; it is a route table that nobody dares change. Hand-maintained gateway configuration accumulates entries whose purpose is forgotten, overlapping matches whose precedence is accidental, and a growing reluctance to touch any of it — at which point adding a domain becomes a change-management exercise rather than a deployment.
+
+The remedy is that **the route table is generated from the registry, never edited**. Each domain publishes a manifest declaring the endpoints it serves, the CRS and tile matrix sets it supports, and its SLA tier. A build step compiles those manifests into gateway configuration, and that configuration is the only thing deployed. A new domain becomes routable by registering, not by a pull request against a shared file — which removes both the coordination cost and the class of error where a hand edit routes one domain's traffic to another's backend.
+
+Generation buys three properties that hand editing cannot.
+
+<svg viewBox="-11.7 -12 718.05 224.9" role="img" aria-labelledby="agw-compile-t agw-compile-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="agw-compile-t">The route table is compiled from domain manifests, never edited in place</title><desc id="agw-compile-d">Each domain publishes a manifest declaring its endpoints, supported CRS and tile matrix sets, and SLA tier. A compile step collects every manifest, checks that no two domains match the same request, confirms each declared endpoint has a backing service, and emits the gateway configuration, which is deployed as a full replacement. Two checks drop onto a rail ending in a build failure that names both offending manifests — so an overlapping match or an endpoint with no backend is a compile error rather than a production ambiguity.</desc><defs><marker id="agw-compile-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="agw-compile-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-12" width="718.05" height="224.9" fill="var(--c-bg)"/><rect x="0" y="0" width="139.36" height="66" rx="10" fill="var(--c-surface-2)" stroke="var(--c-text-soft)" stroke-width="1.7"/><text x="69.68" y="31" font-size="12.5" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">Domain manifests</text><text x="69.68" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">endpoints · CRS · tier</text><rect x="203.4" y="0" width="129.81" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="268.31" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Overlap check</text><text x="268.31" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">no two match one request</text><rect x="385.01" y="0" width="119.88" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="444.95" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Backend check</text><text x="444.95" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">service exists</text><rect x="571.02" y="0" width="123.33" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/><text x="632.69" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Generated table</text><text x="632.69" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">deployed whole</text><line x1="143.36" y1="33" x2="199.4" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#agw-compile-a-muted)"/><text x="171.38" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">collected</text><line x1="337.22" y1="33" x2="381.01" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#agw-compile-a-muted)"/><text x="359.11" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">unique</text><line x1="508.89" y1="33" x2="567.02" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#agw-compile-a-muted)"/><text x="537.96" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">reachable</text><line x1="268.31" y1="66" x2="268.31" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="274.31" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">two domains match</text><line x1="444.95" y1="66" x2="444.95" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="450.95" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">endpoint has no backend</text><line x1="268.31" y1="168" x2="482.61" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#agw-compile-a-warn)"/><rect x="488.61" y="135" width="205.74" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.9"/><text x="591.48" y="164" font-size="12.5" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Build fails, manifests named</text><text x="591.48" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">never a runtime surprise</text></svg>
+
+
+| Property | What generation guarantees | What hand editing produces |
+| --- | --- | --- |
+| Determinism | Same manifests always compile to the same table | Precedence depends on file order and edit history |
+| Completeness | Every registered endpoint is routable | Endpoints registered but never wired |
+| Non-overlap | Compile fails on two domains matching one request | Silent shadowing; the first match wins |
+| Reversibility | Roll back by rebuilding from a prior registry state | Roll back by remembering what was changed |
+| Auditability | Every route traces to a manifest and its owner | Routes with no discoverable rationale |
+
+The compile step is where enforcement belongs, because it is the only place with a global view. Two domains declaring overlapping match conditions is a build failure with both manifests named, not a runtime ambiguity resolved by ordering. A domain declaring an endpoint whose backing service does not exist is a build failure rather than a `503` in production. And because compilation is deterministic, the generated table can be diffed in review: a reviewer sees "these four routes change, these two are removed" rather than a YAML patch whose effect must be reasoned about.
+
+Rollout follows from the same discipline. Because the table is generated, a deployment is a full replacement rather than an incremental edit, which makes it idempotent — reapplying the same registry state is a no-op, and reverting is a rebuild from a previous state rather than a hand-crafted undo. This is what makes gateway changes safe to make routinely instead of quarterly, and routine gateway changes are the precondition for domains being able to evolve independently at all.
+
+A generated table also makes capacity planning tractable, because the compile step knows every route and its declared SLA tier before a single request arrives. Aggregating the tiers gives the gateway's expected concurrency budget as a derived number rather than an estimate, and a domain registering an endpoint whose tier the gateway cannot currently serve is a build-time conversation instead of a production incident.
 
 ## Governance & Compliance Notes
 

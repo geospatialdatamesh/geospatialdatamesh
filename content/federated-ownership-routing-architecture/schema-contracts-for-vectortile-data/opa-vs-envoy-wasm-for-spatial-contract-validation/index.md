@@ -7,6 +7,7 @@ Choosing where spatial contract validation runs — an Open Policy Agent sidecar
 <svg viewBox="0 0 720 360" role="img" aria-labelledby="cmp-title cmp-desc" xmlns="http://www.w3.org/2000/svg" style="max-width:720px;width:100%;height:auto;margin:1.5rem auto;display:block;font-family:var(--font-sans)">
   <title id="cmp-title">Comparison matrix: OPA/Rego versus Envoy WASM for spatial contract validation</title>
   <desc id="cmp-desc">A six-row comparison table. Latency: OPA adds an external ext_authz hop while WASM runs in-process, favouring WASM. Language: OPA uses declarative Rego while WASM uses compiled C++, Rust, Go or AssemblyScript, favouring OPA for policy simplicity. Hot-reload: OPA supports live bundle push while WASM needs rebuild and redeploy, favouring OPA. Data access: OPA can consult external documents while WASM is request-scoped, favouring OPA for richness. Geometry checks: OPA is limited to set and JSON logic while WASM can run full numeric compute, favouring WASM. Ops burden: OPA needs an extra sidecar service while WASM is mesh-native, favouring WASM.</desc>
+  <rect x="0" y="0" width="720" height="360" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1">
     <rect x="20" y="20" width="680" height="46" rx="6" fill="var(--c-surface-2)" stroke-width="1.4"/>
     <rect x="20" y="66" width="680" height="46"/>
@@ -19,27 +20,27 @@ Choosing where spatial contract validation runs — an Open Policy Agent sidecar
     <line x1="460" y1="20" x2="460" y2="342"/>
   </g>
   <g text-anchor="middle" fill="currentColor">
-    <text x="120" y="49" font-size="12.5" font-weight="700">Criterion</text>
-    <text x="340" y="49" font-size="12.5" font-weight="700">OPA / Rego</text>
-    <text x="580" y="49" font-size="12.5" font-weight="700">Envoy WASM</text>
-    <text x="120" y="95" font-size="12" font-weight="600">Latency</text>
-    <text x="340" y="95" font-size="11.5" fill="var(--c-text-soft)">external ext_authz hop</text>
-    <text x="580" y="95" font-size="11.5" font-weight="600" fill="var(--c-teal)">in-process filter</text>
-    <text x="120" y="141" font-size="12" font-weight="600">Language</text>
-    <text x="340" y="141" font-size="11.5" font-weight="600" fill="var(--c-teal)">Rego (declarative)</text>
-    <text x="580" y="141" font-size="11.5" fill="var(--c-text-soft)">C++ / Rust / Go / AS</text>
-    <text x="120" y="187" font-size="12" font-weight="600">Hot-reload</text>
-    <text x="340" y="187" font-size="11.5" font-weight="600" fill="var(--c-teal)">live bundle push</text>
-    <text x="580" y="187" font-size="11.5" fill="var(--c-text-soft)">rebuild + redeploy</text>
-    <text x="120" y="233" font-size="12" font-weight="600">Data access</text>
-    <text x="340" y="233" font-size="11.5" font-weight="600" fill="var(--c-teal)">external documents</text>
-    <text x="580" y="233" font-size="11.5" fill="var(--c-text-soft)">request-scoped only</text>
-    <text x="120" y="279" font-size="12" font-weight="600">Geometry checks</text>
-    <text x="340" y="279" font-size="11.5" fill="var(--c-text-soft)">set / JSON logic</text>
-    <text x="580" y="279" font-size="11.5" font-weight="600" fill="var(--c-teal)">full numeric compute</text>
-    <text x="120" y="325" font-size="12" font-weight="600">Ops burden</text>
-    <text x="340" y="325" font-size="11.5" fill="var(--c-text-soft)">extra sidecar service</text>
-    <text x="580" y="325" font-size="11.5" font-weight="600" fill="var(--c-teal)">mesh-native, no dep</text>
+    <text x="120" y="49" font-size="12.5" font-weight="700" text-anchor="middle">Criterion</text>
+    <text x="340" y="49" font-size="12.5" font-weight="700" text-anchor="middle">OPA / Rego</text>
+    <text x="580" y="49" font-size="12.5" font-weight="700" text-anchor="middle">Envoy WASM</text>
+    <text x="120" y="95" font-size="12" font-weight="600" text-anchor="middle">Latency</text>
+    <text x="340" y="95" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">external ext_authz hop</text>
+    <text x="580" y="95" font-size="11.5" font-weight="600" fill="var(--c-teal)" text-anchor="middle">in-process filter</text>
+    <text x="120" y="141" font-size="12" font-weight="600" text-anchor="middle">Language</text>
+    <text x="340" y="141" font-size="11.5" font-weight="600" fill="var(--c-teal)" text-anchor="middle">Rego (declarative)</text>
+    <text x="580" y="141" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">C++ / Rust / Go / AS</text>
+    <text x="120" y="187" font-size="12" font-weight="600" text-anchor="middle">Hot-reload</text>
+    <text x="340" y="187" font-size="11.5" font-weight="600" fill="var(--c-teal)" text-anchor="middle">live bundle push</text>
+    <text x="580" y="187" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">rebuild + redeploy</text>
+    <text x="120" y="233" font-size="12" font-weight="600" text-anchor="middle">Data access</text>
+    <text x="340" y="233" font-size="11.5" font-weight="600" fill="var(--c-teal)" text-anchor="middle">external documents</text>
+    <text x="580" y="233" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">request-scoped only</text>
+    <text x="120" y="279" font-size="12" font-weight="600" text-anchor="middle">Geometry checks</text>
+    <text x="340" y="279" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">set / JSON logic</text>
+    <text x="580" y="279" font-size="11.5" font-weight="600" fill="var(--c-teal)" text-anchor="middle">full numeric compute</text>
+    <text x="120" y="325" font-size="12" font-weight="600" text-anchor="middle">Ops burden</text>
+    <text x="340" y="325" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">extra sidecar service</text>
+    <text x="580" y="325" font-size="11.5" font-weight="600" fill="var(--c-teal)" text-anchor="middle">mesh-native, no dep</text>
   </g>
 </svg>
 
@@ -69,6 +70,9 @@ Both validators must be deterministic and idempotent: the same request yields th
 | A pragmatic default for most spatial contracts | Both, layered | WASM for cheap structural/geometry checks at the edge; OPA for policy that needs external context |
 
 The common production answer is layered: a WASM filter does the cheap, high-frequency structural and geometry-precision checks in-process, and rejects fast; OPA handles the lower-frequency, context-rich policy (residency, scope claims, revocation) where expressiveness and hot-reload matter more than the extra hop.
+
+<svg viewBox="-104.29 -11.4 435.69 366.2" role="img" aria-labelledby="oew-fit-t oew-fit-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="oew-fit-t">Where each option sits against change frequency and per-request cost sensitivity</title><desc id="oew-fit-d">A two-axis map. The horizontal axis runs from rules that change rarely to rules tuned weekly; the vertical axis from cost-insensitive to hot-path cost-sensitive. A compiled WASM filter sits high and left: lowest per-request cost, but every change is a proxy configuration rollout. An OPA sidecar policy sits low and right: a bundle reload takes effect in seconds, at a slightly higher per-request cost. Running both sits high and right, paying two evaluation costs, and is justified only where a stable hot-path rule and a frequently-tuned rule genuinely coexist.</desc><rect x="-104.29" y="-11.4" width="435.69" height="366.2" fill="var(--c-bg)"/><rect x="0" y="0" width="320" height="320" rx="10" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1.4"/><line x1="160" y1="6" x2="160" y2="314" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="5 5"/><line x1="6" y1="160" x2="314" y2="160" stroke="var(--c-border)" stroke-width="1.2" fill="none" stroke-dasharray="5 5"/><text x="160" y="342" font-size="10" fill="var(--c-text-soft)" text-anchor="middle" font-weight="650">change frequency</text><text x="6" y="342" font-size="9.2" fill="var(--c-text-soft)">rules change rarely</text><text x="314" y="342" font-size="9.2" fill="var(--c-text-soft)" text-anchor="end">rules tuned weekly</text><text x="-14" y="314" font-size="9.2" fill="var(--c-text-soft)" text-anchor="end">cost-insensitive</text><text x="-14" y="12" font-size="9.2" fill="var(--c-text-soft)" text-anchor="end">hot-path sensitive</text><text x="-14" y="164" font-size="10" fill="var(--c-text-soft)" text-anchor="end" font-weight="650">per-request cost</text><rect x="20.22" y="44.6" width="87.57" height="26" rx="13" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.6"/><text x="64" y="61.6" font-size="10" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Envoy WASM</text><rect x="215.03" y="230.2" width="81.95" height="26" rx="13" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.6"/><text x="256" y="247.2" font-size="10" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">OPA sidecar</text><rect x="227.86" y="51" width="43.47" height="26" rx="13" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.6"/><text x="249.6" y="68" font-size="10" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Both</text></svg>
+
 
 ## Configuration Reference — OPA / Rego
 
@@ -110,6 +114,9 @@ opa eval -d spatial_contract.rego -i sample_input.json \
 ## Configuration Reference — Envoy WASM Filter
 
 The WASM path compiles the same intent into a filter Envoy loads in-process. The `EnvoyFilter` sketch below pins the module by SHA-256 so a tampered binary is refused at load.
+
+<svg viewBox="-8 -32.54 700.72 186.14" role="img" aria-labelledby="oew-latency-t oew-latency-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="oew-latency-t">Added per-request latency, against the change cost each option carries</title><desc id="oew-latency-d">Added p99 latency per request in milliseconds for four validation placements, against a 5 millisecond budget line. An in-process WASM filter adds about 0.4 milliseconds. An OPA sidecar over a local socket adds about 1.8. A remote OPA service adds about 12 and breaches the budget. No validation at all adds nothing and is included as the baseline the other three are paying for. The numbers matter less than their ordering: the difference between WASM and a local sidecar is small enough that policy reload speed usually decides, while a remote policy service is a different category.</desc><rect x="-8" y="-32.54" width="700.72" height="186.14" fill="var(--c-bg)"/><text x="102.63" y="14.5" font-size="10.4" fill="currentColor" text-anchor="end">no validation</text><rect x="114.63" y="0" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="114.63" y="0" width="3" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="524.63" y="14.5" font-size="10" fill="var(--c-danger)" font-weight="700">0 ms</text><text x="571.02" y="14.5" font-size="9" fill="var(--c-text-soft)">the baseline being paid for</text><text x="102.63" y="52.5" font-size="10.4" fill="currentColor" text-anchor="end">WASM, in-process</text><rect x="114.63" y="38" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="114.63" y="38" width="10.67" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="524.63" y="52.5" font-size="10" fill="var(--c-green-text)" font-weight="700">0.4 ms</text><text x="571.02" y="52.5" font-size="9" fill="var(--c-text-soft)">rollout to change</text><text x="102.63" y="90.5" font-size="10.4" fill="currentColor" text-anchor="end">OPA, local socket</text><rect x="114.63" y="76" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="114.63" y="76" width="48" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="524.63" y="90.5" font-size="10" fill="var(--c-green-text)" font-weight="700">1.8 ms</text><text x="571.02" y="90.5" font-size="9" fill="var(--c-text-soft)">bundle reload</text><text x="102.63" y="128.5" font-size="10.4" fill="currentColor" text-anchor="end">OPA, remote service</text><rect x="114.63" y="114" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="114.63" y="114" width="320" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="524.63" y="128.5" font-size="10" fill="var(--c-danger)" font-weight="700">12 ms</text><text x="571.02" y="128.5" font-size="9" fill="var(--c-text-soft)">a network hop per request</text><line x1="247.97" y1="-10" x2="247.97" y2="142" stroke="var(--c-danger)" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><text x="247.97" y="-15" font-size="9.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">latency budget</text></svg>
+
 
 ```yaml
 # spatial-contract-wasm.yaml — bind a WASM validator to the ingress listener
@@ -186,6 +193,10 @@ No — they complement them. The format-level structural gate in [Enforcing Sche
 ### Is it wrong to run both OPA and WASM?
 
 No — layering both is the common production answer. A WASM filter rejects malformed structure and bad geometry precision fast and in-process; OPA evaluates the policy that needs external context and frequent change. Derive both from one contract manifest and add a conformance test so they never disagree.
+
+### How do the two options differ when the policy itself has to change under load?
+
+This is usually the deciding factor in practice, more than raw latency. An OPA policy is data that the sidecar reloads: pushing a corrected rule is a bundle update that takes effect within seconds, with no proxy restart and no connection churn. A WASM filter is code compiled into the proxy's configuration, so changing it is a configuration rollout with the usual rolling-restart and connection-draining behaviour. For a validation rule that is tuned as producers reveal new edge cases — which is most spatial contract rules in their first year — the reload path is worth more than the microseconds the compiled filter saves. Once a rule has stabilised and its cost is genuinely on the hot path, moving it into WASM is a targeted optimisation rather than an architectural choice.
 
 ## Related
 

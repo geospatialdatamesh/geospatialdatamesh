@@ -4,7 +4,7 @@ Protecting shared OGC API and tile endpoints with token-bucket and quota limits 
 
 *Figure — Each consumer draws from its own token bucket at ingress; a request with tokens available is admitted, an empty bucket returns 429 with Retry-After.*
 
-<svg viewBox="0 0 760 400" role="img" aria-labelledby="rl-title rl-desc" xmlns="http://www.w3.org/2000/svg" style="max-width:760px;width:100%;height:auto;margin:1.5rem auto;display:block;font-family:var(--font-sans)">
+<svg viewBox="4 24 752 262" role="img" aria-labelledby="rl-title rl-desc" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin:1.5rem auto;display:block;font-family:var(--font-sans)">
   <title id="rl-title">Per-consumer token-bucket rate limiting at ingress</title>
   <desc id="rl-desc">Two consumers send tile requests to the ingress rate limiter. Each consumer has its own token bucket keyed by API key. When a bucket has tokens, the request is admitted and forwarded to the tile domain endpoint and one token is consumed. When a bucket is empty, the ingress returns HTTP 429 Too Many Requests with a Retry-After header rather than contacting the backend. Deeper zoom tiles weigh more tokens than shallow ones.</desc>
   <defs>
@@ -12,6 +12,7 @@ Protecting shared OGC API and tile endpoints with token-bucket and quota limits 
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="4" y="24" width="752" height="262" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <line x1="170" y1="80" x2="250" y2="80" marker-end="url(#rl-arrow)"/>
     <line x1="170" y1="230" x2="250" y2="230" marker-end="url(#rl-arrow)"/>
@@ -21,32 +22,32 @@ Protecting shared OGC API and tile endpoints with token-bucket and quota limits 
   <g text-anchor="middle" fill="currentColor">
     <!-- Consumer A -->
     <rect x="20" y="52" width="150" height="56" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="95" y="78" font-size="12.5" font-weight="700">Consumer A</text>
-    <text x="95" y="97" font-size="11" fill="var(--c-text-soft)">interactive map</text>
+    <text x="95" y="78" font-size="12.5" font-weight="700" text-anchor="middle">Consumer A</text>
+    <text x="95" y="97" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">interactive map</text>
     <!-- Consumer B -->
     <rect x="20" y="202" width="150" height="56" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="95" y="228" font-size="12.5" font-weight="700">Consumer B</text>
-    <text x="95" y="247" font-size="11" fill="var(--c-text-soft)">bulk tile crawl</text>
+    <text x="95" y="228" font-size="12.5" font-weight="700" text-anchor="middle">Consumer B</text>
+    <text x="95" y="247" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">bulk tile crawl</text>
     <!-- Ingress limiter box -->
     <rect x="250" y="40" width="200" height="230" rx="12" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.8"/>
-    <text x="350" y="66" font-size="13" font-weight="700">Ingress rate limiter</text>
-    <text x="350" y="84" font-size="10.5" fill="var(--c-text-soft)">bucket keyed by API key</text>
+    <text x="350" y="66" font-size="13" font-weight="700" text-anchor="middle">Ingress rate limiter</text>
+    <text x="350" y="84" font-size="10.5" fill="var(--c-text-soft)" text-anchor="middle">bucket keyed by API key</text>
     <!-- Bucket A (tokens) -->
     <rect x="272" y="98" width="156" height="60" rx="9" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.8"/>
-    <text x="350" y="122" font-size="11.5" font-weight="600" fill="var(--c-teal)">bucket A: tokens left</text>
-    <text x="350" y="142" font-size="11" fill="var(--c-text-soft)">admit + consume 1</text>
+    <text x="350" y="122" font-size="11.5" font-weight="600" fill="var(--c-teal)" text-anchor="middle">bucket A: tokens left</text>
+    <text x="350" y="142" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">admit + consume 1</text>
     <!-- Bucket B (empty) -->
     <rect x="272" y="176" width="156" height="60" rx="9" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.8"/>
-    <text x="350" y="200" font-size="11.5" font-weight="600" fill="#c2410c">bucket B: empty</text>
-    <text x="350" y="220" font-size="11" fill="var(--c-text-soft)">reject at edge</text>
+    <text x="350" y="200" font-size="11.5" font-weight="600" fill="var(--c-amber-text)" text-anchor="middle">bucket B: empty</text>
+    <text x="350" y="220" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">reject at edge</text>
     <!-- Admit -> endpoint -->
     <rect x="540" y="52" width="200" height="56" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="640" y="78" font-size="12.5" font-weight="700" fill="#166534">Tile domain endpoint</text>
-    <text x="640" y="97" font-size="11" fill="var(--c-text-soft)">200 OK</text>
+    <text x="640" y="78" font-size="12.5" font-weight="700" fill="var(--c-green-text)" text-anchor="middle">Tile domain endpoint</text>
+    <text x="640" y="97" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">200 OK</text>
     <!-- Reject -> 429 -->
     <rect x="540" y="202" width="200" height="56" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="640" y="228" font-size="12.5" font-weight="700" fill="#c2410c">429 Too Many Requests</text>
-    <text x="640" y="247" font-size="11" fill="var(--c-text-soft)">Retry-After header</text>
+    <text x="640" y="228" font-size="12.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">429 Too Many Requests</text>
+    <text x="640" y="247" font-size="11" fill="var(--c-text-soft)" text-anchor="middle">Retry-After header</text>
   </g>
 </svg>
 
@@ -110,6 +111,9 @@ typed_config:
   local_rate_limit_per_downstream_connection: false
 ```
 
+<svg viewBox="-11.7 -12 696.69 224.9" role="img" aria-labelledby="rl-charge-t rl-charge-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="rl-charge-t">Where the cost is estimated, charged and reported back to the caller</title><desc id="rl-charge-d">A resolved request has its cost estimated from properties available before execution — the area of the requested extent, the requested zoom or resolution, and the number of layers joined. The estimate is charged against the caller per-domain bucket, the remaining balance is written into the response headers, and the request is served. Two failure rails leave the flow: a cost that cannot be estimated without touching data is refused and redirected to the async path, and an exhausted bucket returns a 429 whose Retry-After comes from the actual refill schedule rather than a constant.</desc><defs><marker id="rl-charge-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="rl-charge-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-12" width="696.69" height="224.9" fill="var(--c-bg)"/><rect x="0" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="58" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Estimate cost</text><text x="58" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">extent · zoom · layers</text><rect x="183.33" y="0" width="116.38" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="241.52" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Charge bucket</text><text x="241.52" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">per caller, per domain</text><rect x="380.9" y="0" width="118.82" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="440.31" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Report balance</text><text x="440.31" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">in response headers</text><rect x="556.99" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/><text x="614.99" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Served</text><text x="614.99" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">caller can pace itself</text><line x1="120" y1="33" x2="179.33" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#rl-charge-a-muted)"/><text x="149.67" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">estimated</text><line x1="303.71" y1="33" x2="376.9" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#rl-charge-a-muted)"/><text x="340.3" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">within budget</text><line x1="503.72" y1="33" x2="552.99" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#rl-charge-a-muted)"/><text x="528.35" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">charged</text><line x1="58" y1="66" x2="58" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="64" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">unestimable → async path</text><line x1="241.52" y1="66" x2="241.52" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="247.52" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">429 + real Retry-After</text><line x1="58" y1="168" x2="502.58" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#rl-charge-a-warn)"/><rect x="508.58" y="135" width="164.4" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.9"/><text x="590.79" y="164" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Refused, with a reason</text><text x="590.79" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">quota vs burst distinguished</text></svg>
+
+
 For exact cross-replica fairness, the same policy is expressed as a global limit backed by a shared Redis-based rate-limit service, so a consumer's bucket is authoritative no matter which ingress replica it hits. The Istio `EnvoyFilter` below attaches the global rate-limit action and keys the descriptor on the consumer's API key and the owning domain.
 
 ```yaml
@@ -166,6 +170,35 @@ The limiter must add negligible, predictable overhead while holding fairness und
 | Quota sync drift (global) | `< 1s` | `> 10s` | Reconcile Redis; check rate-limit service GC pauses |
 
 Holding these baselines depends on keeping the hot path local where exact fairness is not required and reserving the global Redis-backed service for tenants whose quotas must be enforced to the token. `Retry-After` values should reflect the real refill interval so consumers back off by exactly the right amount rather than guessing.
+
+## Cost-Weighted Limits, Because Spatial Requests Are Not Interchangeable
+
+Conventional rate limiting counts requests, which works when requests cost roughly the same. Spatial requests do not: a zoom-3 tile covering a continent and a zoom-18 tile covering a street corner are one request each and differ in server cost by orders of magnitude, and a bbox query over a whole country and one over a city block differ similarly. A limit expressed in requests per second is therefore a limit on nothing in particular — it permits a client to consume an unbounded share of capacity while remaining perfectly compliant.
+
+The correction is to charge requests **tokens proportional to their estimated cost**, and to make that estimate from properties available before execution. Three inputs cover most of the space: the area of the requested extent, the zoom or resolution requested, and the number of layers or joins involved. A request's token cost is then a declared function of those, published alongside the limit so consumers can predict their own consumption rather than discovering it.
+
+| Request | Requests-per-second view | Cost-weighted view |
+| --- | --- | --- |
+| Zoom-18 tile | 1 | 1 token |
+| Zoom-10 tile | 1 | 8 tokens |
+| Zoom-3 tile | 1 | 64 tokens |
+| Point feature lookup | 1 | 1 token |
+| Bbox query, city block | 1 | 2 tokens |
+| Bbox query, national extent | 1 | 240 tokens |
+| Cross-domain join | 1 | Refused — async path |
+
+<svg viewBox="-8 -32.54 649.06 262.14" role="img" aria-labelledby="rl-cost-t rl-cost-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="rl-cost-t">Why counting requests is not a limit: server cost across seven identical request counts</title><desc id="rl-cost-d">Seven requests, each counting as exactly one under a requests-per-second limit, charged instead by estimated server cost in tokens. A zoom-18 tile and a point lookup cost one token each. A zoom-10 tile costs eight and a zoom-3 tile sixty-four. A city-block bounding-box query costs two; a national-extent one costs 240, against a 100-token burst ceiling drawn as a dashed line. A cross-domain join is not priced at all because its cost cannot be estimated before execution, which is what sends it to the async path regardless of how many tokens the caller holds.</desc><rect x="-8" y="-32.54" width="649.06" height="262.14" fill="var(--c-bg)"/><text x="85.26" y="14.5" font-size="10.4" fill="currentColor" text-anchor="end">zoom-18 tile</text><rect x="97.26" y="0" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="97.26" y="0" width="3" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="507.26" y="14.5" font-size="10" fill="var(--c-green-text)" font-weight="700">1 tok</text><text x="85.26" y="52.5" font-size="10.4" fill="currentColor" text-anchor="end">point lookup</text><rect x="97.26" y="38" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="97.26" y="38" width="3" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="507.26" y="52.5" font-size="10" fill="var(--c-green-text)" font-weight="700">1 tok</text><text x="85.26" y="90.5" font-size="10.4" fill="currentColor" text-anchor="end">bbox — city block</text><rect x="97.26" y="76" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="97.26" y="76" width="3" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="507.26" y="90.5" font-size="10" fill="var(--c-green-text)" font-weight="700">2 tok</text><text x="85.26" y="128.5" font-size="10.4" fill="currentColor" text-anchor="end">zoom-10 tile</text><rect x="97.26" y="114" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="97.26" y="114" width="11.43" height="22" rx="5" fill="var(--c-teal)" stroke="var(--c-teal)" stroke-width="1"/><text x="507.26" y="128.5" font-size="10" fill="var(--c-teal-text)" font-weight="700">8 tok</text><text x="85.26" y="166.5" font-size="10.4" fill="currentColor" text-anchor="end">zoom-3 tile</text><rect x="97.26" y="152" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="97.26" y="152" width="91.43" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="507.26" y="166.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">64 tok</text><text x="85.26" y="204.5" font-size="10.4" fill="currentColor" text-anchor="end">bbox — national</text><rect x="97.26" y="190" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="97.26" y="190" width="342.86" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="507.26" y="204.5" font-size="10" fill="var(--c-danger)" font-weight="700">240 tok</text><text x="555.99" y="204.5" font-size="9" fill="var(--c-text-soft)">still &quot;one request&quot;</text><line x1="240.12" y1="-10" x2="240.12" y2="218" stroke="var(--c-danger)" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><text x="240.12" y="-15" font-size="9.2" fill="var(--c-danger)" text-anchor="middle" font-weight="700">burst ceiling</text></svg>
+
+
+Reading the table's last row: some requests should not have a price at all on the synchronous path. Cost weighting is a mechanism for allocating bounded capacity fairly, not a mechanism for admitting unbounded work slowly, and a request whose cost cannot be estimated before execution belongs on the async path regardless of how many tokens the caller holds.
+
+Two implementation points decide whether this is workable. First, **the cost function must be cheap and deterministic**, computed from the request alone without touching the data — an estimate that requires a query has already spent the resource it was protecting. Second, **the cost must be visible in the response**, as a header stating tokens charged and tokens remaining. Without it, a client cannot tell an expensive request from a cheap one, cannot pace itself, and will discover the limit by being throttled — which is the outcome the limit exists to make unnecessary.
+
+Refusal semantics matter as much as the limit. A `429` should carry a `Retry-After` derived from the actual refill schedule rather than a constant, and it should distinguish exhausting a quota from exceeding a burst — the first needs the consumer to slow down over hours, the second only over seconds, and a single undifferentiated response teaches clients to retry at the wrong cadence for one of the two.
+
+Limits should also be attributed to the resolved domain rather than to the estate, which is why rate limiting sits after domain resolution in the routing order. A single shared bucket lets a burst against one domain consume the headroom every other domain depends on, and the resulting throttling appears, to the affected consumers, as an unexplained failure originating somewhere they have no visibility into.
+
+Publishing the cost function alongside the limit is what makes the whole scheme cooperative rather than adversarial. A consumer that can compute a request's token cost before issuing it will restructure its access pattern to fit — batching, requesting a coarser zoom, or moving to a bulk port — because doing so is now visibly in its own interest. A consumer that can only discover cost by being throttled has no such signal and will simply retry, which is the behaviour the limit was meant to prevent.
 
 ## Governance & Compliance Notes
 

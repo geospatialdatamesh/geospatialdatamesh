@@ -10,6 +10,7 @@ In a federated geospatial estate, an unvalidated vector payload is the single mo
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="0" width="720" height="410" fill="var(--c-bg)"/>
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M360 62 V84"/>
     <path d="M170 84 H550"/>
@@ -25,38 +26,38 @@ In a federated geospatial estate, an unvalidated vector payload is the single mo
   <g text-anchor="middle" fill="currentColor">
     <!-- Entry -->
     <rect x="250" y="16" width="220" height="46" rx="10" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.4"/>
-    <text x="360" y="36" font-size="13.5" font-weight="700">Vector payload</text>
-    <text x="360" y="53" font-size="11.5" fill="var(--c-text-soft)">GeoJSON or Shapefile</text>
+    <text x="360" y="36" font-size="13.5" font-weight="700" text-anchor="middle">Vector payload</text>
+    <text x="360" y="53" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">GeoJSON or Shapefile</text>
     <!-- GeoJSON branch -->
     <rect x="60" y="104" width="220" height="70" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="170" y="127" font-size="13" font-weight="700">GeoJSON branch</text>
-    <text x="170" y="146" font-size="11.5" fill="var(--c-text-soft)">JSON Schema validation</text>
-    <text x="170" y="163" font-size="11.5" fill="var(--c-text-soft)">+ CRS84 axis-order check</text>
+    <text x="170" y="127" font-size="13" font-weight="700" text-anchor="middle">GeoJSON branch</text>
+    <text x="170" y="146" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">JSON Schema validation</text>
+    <text x="170" y="163" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">+ CRS84 axis-order check</text>
     <!-- Shapefile branch -->
     <rect x="440" y="104" width="220" height="70" rx="10" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="550" y="127" font-size="13" font-weight="700">Shapefile branch</text>
-    <text x="550" y="146" font-size="11.5" fill="var(--c-text-soft)">OGR field-map diff</text>
-    <text x="550" y="163" font-size="11.5" fill="var(--c-text-soft)">+ geometry-type check</text>
+    <text x="550" y="127" font-size="13" font-weight="700" text-anchor="middle">Shapefile branch</text>
+    <text x="550" y="146" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">OGR field-map diff</text>
+    <text x="550" y="163" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">+ geometry-type check</text>
     <!-- Decision diamond -->
     <polygon points="360,210 446,250 360,290 274,250" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="360" y="246" font-size="12" font-weight="600">Schema, CRS &amp;</text>
-    <text x="360" y="262" font-size="12" font-weight="600">field map valid?</text>
+    <text x="360" y="246" font-size="12" font-weight="600" text-anchor="middle">Schema, CRS &amp;</text>
+    <text x="360" y="262" font-size="12" font-weight="600" text-anchor="middle">field map valid?</text>
     <!-- Branch labels -->
     <text x="232" y="238" font-size="11" font-weight="600" text-anchor="end" fill="var(--c-text-soft)">fail</text>
     <text x="488" y="238" font-size="11" font-weight="600" text-anchor="start" fill="var(--c-text-soft)">parse error</text>
     <text x="372" y="312" font-size="11" font-weight="600" text-anchor="start" fill="var(--c-text-soft)">pass</text>
     <!-- Dead-letter (fail) -->
-    <rect x="80" y="330" width="180" height="64" rx="10" fill="var(--c-surface)" stroke="#b91c1c" stroke-width="2"/>
-    <text x="170" y="354" font-size="12.5" font-weight="700" fill="#b91c1c">exit 1 — HTTP 422</text>
-    <text x="170" y="373" font-size="11.5" fill="var(--c-text-soft)">error_code to dead-letter</text>
+    <rect x="80" y="330" width="180" height="64" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="2"/>
+    <text x="170" y="354" font-size="12.5" font-weight="700" fill="var(--c-danger)" text-anchor="middle">exit 1 — HTTP 422</text>
+    <text x="170" y="373" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">error_code to dead-letter</text>
     <!-- Signed manifest (pass) -->
     <rect x="270" y="330" width="180" height="64" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="360" y="354" font-size="12.5" font-weight="700" fill="#166534">exit 0 — signed manifest</text>
-    <text x="360" y="373" font-size="11.5" fill="var(--c-text-soft)">to consumer</text>
+    <text x="360" y="354" font-size="12.5" font-weight="700" fill="var(--c-green-text)" text-anchor="middle">exit 0 — signed manifest</text>
+    <text x="360" y="373" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">to consumer</text>
     <!-- Parser fault -->
     <rect x="460" y="330" width="180" height="64" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="2"/>
-    <text x="550" y="354" font-size="12.5" font-weight="700">exit 2 — parser fault</text>
-    <text x="550" y="373" font-size="11.5" fill="var(--c-text-soft)">infrastructure retry</text>
+    <text x="550" y="354" font-size="12.5" font-weight="700" text-anchor="middle">exit 2 — parser fault</text>
+    <text x="550" y="373" font-size="11.5" fill="var(--c-text-soft)" text-anchor="middle">infrastructure retry</text>
   </g>
 </svg>
 
@@ -97,6 +98,9 @@ jq -e '(.crs == null) and ([.features[].geometry | select(. == null)] | length =
 
 GDAL/OGR introspection is the authoritative read for Shapefile `.dbf`/`.shp` alignment. Confirm the layer geometry type and feature count match the contract before any field-level checks.
 
+<svg viewBox="-11 -11.7 548.96 267.7" role="img" aria-labelledby="esc-formats-t esc-formats-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="esc-formats-t">What each format lets a producer get wrong, and which check catches it</title><desc id="esc-formats-d">Four defect classes across GeoJSON and Shapefile inputs, with the tool that detects each. A CRS mismatch is invisible in GeoJSON, whose specification fixes the coordinate reference system, and appears in a Shapefile as a projection sidecar disagreeing with the coordinates. Attribute drift shows up as unexpected JSON keys or as changed dbf column names and widths. Geometry type violations and invalid geometry are caught by JSON Schema and by OGR respectively. The final row is the one that needs both: a Shapefile field name silently truncated to ten characters, which no GeoJSON check would ever encounter.</desc><rect x="-11" y="-11.7" width="548.96" height="267.7" fill="var(--c-bg)"/><rect x="130.26" y="0" width="132" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="196.26" y="23" font-size="11.6" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">GeoJSON</text><rect x="262.26" y="0" width="132" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="328.26" y="23" font-size="11.6" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">Shapefile</text><rect x="394.26" y="0" width="132" height="38" rx="8" fill="var(--c-surface-2)" stroke="var(--c-green)" stroke-width="1.7"/><text x="460.26" y="23" font-size="11.6" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Caught by</text><text x="118.26" y="69.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">CRS mismatch</text><line x1="0" y1="85" x2="526.26" y2="85" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="154.61" y="55" width="83.3" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="196.26" y="69.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">fixed by spec</text><rect x="285.94" y="55" width="84.65" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="328.26" y="69.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">.prj vs coords</text><text x="460.26" y="69.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">ogrinfo</text><text x="118.26" y="109.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Attribute drift</text><line x1="0" y1="125" x2="526.26" y2="125" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="196.26" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">unexpected keys</text><text x="328.26" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">.dbf columns</text><text x="460.26" y="109.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">pinned field map</text><text x="118.26" y="149.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Wrong geometry type</text><line x1="0" y1="165" x2="526.26" y2="165" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="196.26" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">type field</text><text x="328.26" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">layer geometry</text><text x="460.26" y="149.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">JSON Schema / OGR</text><text x="118.26" y="189.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Invalid geometry</text><line x1="0" y1="205" x2="526.26" y2="205" stroke="var(--c-border)" stroke-width="1" fill="none"/><text x="196.26" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">not detected</text><text x="328.26" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">not detected</text><text x="460.26" y="189.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">ST_IsValid</text><text x="118.26" y="229.5" font-size="10.4" fill="currentColor" text-anchor="end" font-weight="650">Name truncation</text><line x1="0" y1="245" x2="526.26" y2="245" stroke="var(--c-border)" stroke-width="1" fill="none"/><rect x="178.19" y="215" width="36.14" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.4"/><text x="196.26" y="229.5" font-size="9.8" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">n/a</text><rect x="298.4" y="215" width="59.72" height="21" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.4"/><text x="328.26" y="229.5" font-size="9.8" fill="var(--c-danger)" text-anchor="middle" font-weight="700">10 chars</text><text x="460.26" y="229.5" font-size="9.8" fill="var(--c-text-soft)" text-anchor="middle" font-weight="500">field-map compare</text></svg>
+
+
 ```bash
 # Geometry type, layer name, and feature count from the OGR driver.
 ogrinfo -so -al input.shp | grep -E "Geometry|Layer name|Feature Count"
@@ -130,6 +134,9 @@ If the WKT does not resolve to WGS 84, route the payload to reprojection rather 
 ### 5. Wrap the gate in a deterministic CI/CD script
 
 The gate returns `0` for pass, `1` for contract violation, and `2` for parser/runtime failure, and emits structured JSON keyed by a correlation id so logs correlate across the pipeline.
+
+<svg viewBox="-11.7 -11.7 551.4 89.4" role="img" aria-labelledby="esc-exit-t esc-exit-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="esc-exit-t">The gate’s three exit codes, and why they are not interchangeable</title><desc id="esc-exit-d">The validation gate runs schema, geometry and CRS checks and exits with one of three codes. Zero means the artifact conforms and publication proceeds. One means the artifact was read successfully and violates the contract, which is a producer problem and should block the pipeline. Two means the gate itself could not run — a missing file, an unreadable projection, a tool failure — which is a platform problem and must not be reported as a contract violation, or a broken validator silently becomes an approval.</desc><defs><marker id="esc-exit-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker></defs><rect x="-11.7" y="-11.7" width="551.4" height="89.4" fill="var(--c-bg)"/><rect x="0" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="1.7"/><text x="58" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">exit 0</text><text x="58" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">conforms</text><rect x="206" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="264" y="31" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">exit 1</text><text x="264" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">contract violated</text><rect x="412" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.7"/><text x="470" y="31" font-size="12.5" fill="var(--c-danger)" text-anchor="middle" font-weight="700">exit 2</text><text x="470" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">gate could not run</text><line x1="120" y1="33" x2="202" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#esc-exit-a-muted)"/><text x="161" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">producer fixes</text><line x1="326" y1="33" x2="408" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#esc-exit-a-muted)"/><text x="367" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">platform fixes</text></svg>
+
 
 ```bash
 #!/usr/bin/env bash

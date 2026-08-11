@@ -4,7 +4,7 @@ Metadata cataloging is where a federated spatial estate becomes discoverable: it
 
 *Figure — Metadata is validated at ingestion and registered idempotently, turning the catalog into the discovery and routing control plane.*
 
-<svg viewBox="0 0 860 300" role="img" aria-labelledby="ingest-title ingest-desc" xmlns="http://www.w3.org/2000/svg" style="max-width:860px;margin:1.5rem auto;display:block;font-family:var(--font-sans)">
+<svg viewBox="0 64 860 218" role="img" aria-labelledby="ingest-title ingest-desc" xmlns="http://www.w3.org/2000/svg" style="margin:1.5rem auto;display:block;font-family:var(--font-sans)">
   <title id="ingest-title">Metadata ingestion and registration control plane</title>
   <desc id="ingest-desc">A new raster or vector asset flows left to right: metadata such as extent, CRS, lineage and quality is extracted, then validated against ISO 19115 and OGC schema. If validation fails the asset is rejected as a pipeline failure; if it passes it is registered idempotently into the federated catalog, which consumers then discover and query.</desc>
   <defs>
@@ -12,6 +12,7 @@ Metadata cataloging is where a federated spatial estate becomes discoverable: it
       <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
     </marker>
   </defs>
+  <rect x="0" y="64" width="860" height="218" fill="var(--c-bg)"/>
   <!-- connectors -->
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <line x1="146" y1="124" x2="174" y2="124" marker-end="url(#ingest-arrow)"/>
@@ -22,46 +23,46 @@ Metadata cataloging is where a federated spatial estate becomes discoverable: it
   </g>
   <!-- branch labels -->
   <g text-anchor="middle" fill="var(--c-text-soft)" font-size="11" font-weight="700">
-    <text x="510" y="113">yes</text>
-    <text x="448" y="194">no</text>
+    <text x="510" y="113" text-anchor="middle">yes</text>
+    <text x="448" y="194" text-anchor="middle">no</text>
   </g>
   <!-- asset -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="16" y="96" width="130" height="56" rx="9" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.5"/>
-    <text x="81" y="120" font-size="12.5" font-weight="600">New raster or</text>
-    <text x="81" y="138" font-size="12.5" font-weight="600">vector asset</text>
+    <text x="81" y="120" font-size="12.5" font-weight="600" text-anchor="middle">New raster or</text>
+    <text x="81" y="138" font-size="12.5" font-weight="600" text-anchor="middle">vector asset</text>
   </g>
   <!-- extract -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="176" y="96" width="150" height="56" rx="9" fill="var(--c-surface-2)" stroke="currentColor" stroke-width="1.6"/>
-    <text x="251" y="119" font-size="12.5" font-weight="700">Extract metadata</text>
-    <text x="251" y="137" font-size="10" fill="var(--c-text-soft)">extent · CRS · lineage · quality</text>
+    <text x="251" y="119" font-size="12.5" font-weight="700" text-anchor="middle">Extract metadata</text>
+    <text x="251" y="137" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">extent · CRS · lineage · quality</text>
   </g>
   <!-- decision diamond -->
   <g fill="var(--c-surface-2)" stroke="var(--c-amber)" stroke-width="2">
     <path d="M430 80 L494 124 L430 168 L366 124 Z"/>
   </g>
   <g text-anchor="middle" fill="currentColor">
-    <text x="430" y="120" font-size="12" font-weight="700">Schema valid?</text>
-    <text x="430" y="137" font-size="9.5" fill="var(--c-text-soft)">ISO 19115 · OGC</text>
+    <text x="430" y="120" font-size="12" font-weight="700" text-anchor="middle">Schema valid?</text>
+    <text x="430" y="137" font-size="9.5" fill="var(--c-text-soft)" text-anchor="middle">ISO 19115 · OGC</text>
   </g>
   <!-- catalog -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="530" y="96" width="150" height="56" rx="9" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="2"/>
-    <text x="605" y="119" font-size="12.5" font-weight="700">Federated catalog</text>
-    <text x="605" y="137" font-size="10" fill="var(--c-text-soft)">idempotent register</text>
+    <text x="605" y="119" font-size="12.5" font-weight="700" text-anchor="middle">Federated catalog</text>
+    <text x="605" y="137" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">idempotent register</text>
   </g>
   <!-- discover -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="710" y="96" width="134" height="56" rx="9" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/>
-    <text x="777" y="119" font-size="12.5" font-weight="600">Consumers</text>
-    <text x="777" y="137" font-size="10" fill="var(--c-text-soft)">discover · query</text>
+    <text x="777" y="119" font-size="12.5" font-weight="600" text-anchor="middle">Consumers</text>
+    <text x="777" y="137" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">discover · query</text>
   </g>
   <!-- reject -->
   <g text-anchor="middle" fill="currentColor">
     <rect x="362" y="216" width="136" height="50" rx="9" fill="var(--c-surface)" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
-    <text x="430" y="240" font-size="12.5" font-weight="700">Reject</text>
-    <text x="430" y="257" font-size="10" fill="var(--c-text-soft)">pipeline failure</text>
+    <text x="430" y="240" font-size="12.5" font-weight="700" text-anchor="middle">Reject</text>
+    <text x="430" y="257" font-size="10" fill="var(--c-text-soft)" text-anchor="middle">pipeline failure</text>
   </g>
 </svg>
 
@@ -212,6 +213,9 @@ def register_metadata(payload: dict, db) -> dict:
     return db.execute(query, (idempotency_key, json.dumps(payload), payload['domain_id']))
 ```
 
+<svg viewBox="-11.7 -12 870 224.9" role="img" aria-labelledby="mc-gate-t mc-gate-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="mc-gate-t">The catalog gate: an entry is a byproduct of a validated run, never an independent write</title><desc id="mc-gate-d">A publish request enters the catalog gate and passes four checks in order: the manifest validates against the schema, the extent is recomputed from source coverage geometry rather than accepted as submitted, the extent is tested for overlap against every other registered product, and the artifact is confirmed to exist at the advertised location. Only then is the entry written. Three of the checks drop onto a rail ending in rejection, which is what prevents the failure the gate exists for — a catalog advertising a product no run ever materialized.</desc><defs><marker id="mc-gate-a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-text-soft)"/></marker><marker id="mc-gate-a-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--c-amber)"/></marker></defs><rect x="-11.7" y="-12" width="870" height="224.9" fill="var(--c-bg)"/><rect x="0" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-teal)" stroke-width="1.7"/><text x="58" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Schema valid</text><text x="58" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">manifest structure</text><rect x="162" y="0" width="142.27" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-azure)" stroke-width="1.7"/><text x="233.14" y="31" font-size="12.5" fill="var(--c-teal-text)" text-anchor="middle" font-weight="700">Extent recomputed</text><text x="233.14" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">from source geometry</text><rect x="379.18" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-violet)" stroke-width="1.7"/><text x="437.18" y="31" font-size="12.5" fill="var(--c-violet-soft)" text-anchor="middle" font-weight="700">No overlap</text><text x="437.18" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">checked registry-wide</text><rect x="546.97" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-amber)" stroke-width="1.7"/><text x="604.97" y="31" font-size="12.5" fill="var(--c-amber-text)" text-anchor="middle" font-weight="700">Artifact exists</text><text x="604.97" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">at advertised URL</text><rect x="730.3" y="0" width="116" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-green)" stroke-width="2"/><text x="788.3" y="31" font-size="12.5" fill="var(--c-green-text)" text-anchor="middle" font-weight="700">Catalog entry</text><text x="788.3" y="48" font-size="9.2" fill="var(--c-text-soft)" text-anchor="middle">written</text><line x1="120" y1="33" x2="158" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#mc-gate-a-muted)"/><text x="139" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">valid</text><line x1="308.27" y1="33" x2="375.18" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#mc-gate-a-muted)"/><text x="341.73" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">recomputed</text><line x1="499.18" y1="33" x2="542.97" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#mc-gate-a-muted)"/><text x="521.07" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">unique</text><line x1="666.97" y1="33" x2="726.3" y2="33" stroke="var(--c-text-soft)" stroke-width="1.8" fill="none" marker-end="url(#mc-gate-a-muted)"/><text x="696.64" y="24" font-size="9.4" fill="var(--c-text-soft)" text-anchor="middle" font-weight="700">confirmed</text><line x1="58" y1="66" x2="58" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="64" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">malformed</text><line x1="437.18" y1="66" x2="437.18" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="443.18" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">claims a neighbour</text><line x1="604.97" y1="66" x2="604.97" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none"/><text x="610.97" y="100" font-size="9.2" fill="var(--c-amber-text)" font-weight="700">advertises nothing</text><line x1="58" y1="168" x2="690.3" y2="168" stroke="var(--c-amber)" stroke-width="1.5" fill="none" marker-end="url(#mc-gate-a-warn)"/><rect x="696.3" y="135" width="150" height="66" rx="10" fill="var(--c-surface)" stroke="var(--c-danger)" stroke-width="1.9"/><text x="771.3" y="164" font-size="12.5" fill="var(--c-danger)" text-anchor="middle" font-weight="700">Publish rejected</text><text x="771.3" y="181" font-size="8.6" fill="var(--c-text-soft)" text-anchor="middle">no entry written</text></svg>
+
+
 Every mutation is then evaluated against an [OPA/Rego policy](https://www.geospatialdatamesh.org/federated-ownership-routing-architecture/cross-domain-routing-strategies/) before persistence. The policy validates tenant ownership (the caller's `domain_id` must equal the body's `domain_id`), enforces the CRS allowlist, blocks restricted data classifications, and restricts write roles — a `default allow = false` posture means anything not explicitly permitted is denied.
 
 ```rego
@@ -276,6 +280,27 @@ Catalog SLAs are first-class product guarantees, not best-effort metrics. The fo
 | Idempotency convergence | 100% | any forked `product_id` | Enforce `schema_version` bump; dedupe records |
 | Policy evaluation latency | < 25 ms | > 75 ms for 10 min | Cache compiled Rego bundle; co-locate OPA sidecar |
 | Cross-domain leak attempts | 0 successful | any `RBAC_DENIED` bypass | Page on-call; audit boundary policy |
+
+## Extent Precision and the Cost of an Approximate Bounding Box
+
+Every catalog entry advertises a bounding box, and almost every catalog treats it as a rounding-tolerant convenience. It is not. The extent is the field the routing plane uses to decide which domain owns a request, so its precision is a correctness property of the whole estate, not a display detail.
+
+Two failure directions, with opposite symptoms. An extent that is **too generous** — rounded outward, or computed from a coarse envelope of a sparse dataset — makes a domain claim coverage it does not have. Requests route to it, it returns an empty result, and the consumer reads that as "there are no features here" when the truth is "this domain does not cover here and the one that does was never asked". This is the more dangerous direction, because an empty result is indistinguishable from a genuine absence of data. An extent that is **too tight** — clipped to the current data rather than the declared coverage — makes a domain disclaim area it will in fact serve, so requests near the edge return `404` even though the data exists.
+
+| Extent computed from | Typical error | Consequence |
+| --- | --- | --- |
+| Declared coverage polygon | None — it is the contract | Correct routing; the intended source |
+| Convex hull of features | Over-claims concave regions | Empty results read as absence of data |
+| Envelope rounded to whole degrees | Up to 111 km over-claim | Routes an entire neighbouring domain's traffic |
+| Current data only | Under-claims planned coverage | Edge requests 404 despite coverage |
+| Reprojected envelope of an envelope | Compounds outward each time | Silent, monotonic over-claim across republishes |
+
+<svg viewBox="-8 -11 737.3 196" role="img" aria-labelledby="mc-extent-error-t mc-extent-error-d" xmlns="http://www.w3.org/2000/svg" class="figure" style="display:block;margin:1.6rem auto;font-family:var(--font-sans)"><title id="mc-extent-error-t">How far each way of computing an extent over-claims, and what that costs</title><desc id="mc-extent-error-d">Five methods of deriving a catalog extent and the over-claim each produces in kilometres. Computing from the declared coverage polygon over-claims nothing and is the intended source. A convex hull of the features over-claims about 8 kilometres on a concave region. Rounding an envelope to whole degrees over-claims up to 111 kilometres, enough to route a neighbouring domain traffic. Repeatedly reprojecting the previous entry box adds about 2 kilometres per republish, which compounds monotonically. The consequence of every over-claim is the same: a request routes to a domain that answers with an empty result, which a consumer reads as an absence of data.</desc><rect x="-8" y="-11" width="737.3" height="196" fill="var(--c-bg)"/><text x="146.52" y="14.5" font-size="10.4" fill="currentColor" text-anchor="end">declared coverage polygon</text><rect x="158.52" y="0" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="158.52" y="0" width="3" height="22" rx="5" fill="var(--c-green)" stroke="var(--c-green)" stroke-width="1"/><text x="568.52" y="14.5" font-size="10" fill="var(--c-green-text)" font-weight="700">0 km</text><text x="617.14" y="14.5" font-size="9" fill="var(--c-text-soft)">the contract itself</text><text x="146.52" y="52.5" font-size="10.4" fill="currentColor" text-anchor="end">convex hull of features</text><rect x="158.52" y="38" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="158.52" y="38" width="24.62" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="568.52" y="52.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">8 km</text><text x="617.14" y="52.5" font-size="9" fill="var(--c-text-soft)">over-claims concavities</text><text x="146.52" y="90.5" font-size="10.4" fill="currentColor" text-anchor="end">reprojected box, per republish</text><rect x="158.52" y="76" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="158.52" y="76" width="6.15" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="568.52" y="90.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">2 km</text><text x="617.14" y="90.5" font-size="9" fill="var(--c-text-soft)">compounds every cycle</text><text x="146.52" y="128.5" font-size="10.4" fill="currentColor" text-anchor="end">envelope rounded to 1°</text><rect x="158.52" y="114" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="158.52" y="114" width="341.54" height="22" rx="5" fill="var(--c-danger)" stroke="var(--c-danger)" stroke-width="1"/><text x="568.52" y="128.5" font-size="10" fill="var(--c-danger)" font-weight="700">111 km</text><text x="617.14" y="128.5" font-size="9" fill="var(--c-text-soft)">claims a neighbour</text><text x="146.52" y="166.5" font-size="10.4" fill="currentColor" text-anchor="end">current data only</text><rect x="158.52" y="152" width="400" height="22" rx="5" fill="var(--c-surface-2)" stroke="var(--c-border)" stroke-width="1"/><rect x="158.52" y="152" width="3" height="22" rx="5" fill="var(--c-amber)" stroke="var(--c-amber)" stroke-width="1"/><text x="568.52" y="166.5" font-size="10" fill="var(--c-amber-text)" font-weight="700">0 km</text><text x="617.14" y="166.5" font-size="9" fill="var(--c-text-soft)">under-claims instead</text></svg>
+
+
+That last row deserves emphasis because it is a genuinely subtle bug. Reprojecting a bounding box is not the same as bounding the reprojected geometry: transforming the four corners of a rectangle in one CRS and taking their envelope in another produces a box slightly larger than the true extent, because the edges between the corners curve. Do that repeatedly — each republish reprojecting the previous entry's box rather than recomputing from the source geometry — and the advertised extent creeps outward on every cycle, silently and monotonically, until a domain claims a region it has never held. The rule is to compute the extent from the **source coverage geometry in its native CRS**, densify the boundary before transforming it, and never derive an extent from another extent.
+
+The catalog should also distinguish **coverage** from **currency**. A domain may legitimately declare coverage of a whole administrative region while currently holding data for two thirds of it. Collapsing those into one bounding box forces a choice between over-claiming and under-claiming; keeping them as separate fields lets the routing plane resolve ownership from coverage while a consumer checks fitness against currency, and lets an empty response say which of the two it is.
 
 ## Governance & Compliance Notes
 
